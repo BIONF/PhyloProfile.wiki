@@ -3,7 +3,7 @@ There are some known reasons why *PhyloProfile* might give you an error message.
 # I get an error while parsing an *orthoXML* input file
 *OrthoXML* files are parsed by a script (`scripts/orthoxmlParser.py`). For now this is still a *Python* script and requires two libraries, *bs4* and *lxml*. Make sure these are installed if you want to use *OrthoXML* (`pip install bs4` and `pip install lxml` should do the trick).
 
-If it still does not, please try to run the `scripts/orthoxmlParser.py -i yourInput.orthoxml` from the command line and save the output. If it still crashes please report a bug or open an issue on GitHub so that we can fix it. 
+If it still does not, please try to run the `scripts/orthoxmlParser.py -i yourInput.orthoxml` from the command line and save the output. If it still crashes please report a bug or [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) so that we can fix it. 
 
 As a last resort there is an alternative perl script (`perl scripts/orthoxmlParser.pl -i yourInput.orthoxml`) that you can try and which does not require any special libraries.
 
@@ -38,4 +38,4 @@ Please check whether the ID of the selected sequence (that is shown as orthoID i
 
 
 # My bug is missing!
-Please open an issue on GitHub or contact us via email.
+Please [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) or contact us via email at tran@bio.uni-frankfurt.de.
