@@ -1,5 +1,19 @@
 There are some known reasons why *PhyloProfile* might give you an error message. Most often this will be related to input data that is not complete or cannot be fully read by R. Find some potential errors and solutions to them below.
 
+- [I get an error while parsing an *orthoXML* input file](#i-get-an-error-while-parsing-an-orthoxml-input-file)
+- [The download function does not work](#the-download-function-does-not-work)
+- [Errors while plotting](#errors-while-plotting)
+  * [Error: arguments imply differing number of rows: 0, 1](#error-arguments-imply-differing-number-of-rows-0-1)
+  * [Error: id variables not found in data: geneID](#error-id-variables-not-found-in-data-geneid)
+  * [Error: no rows to aggregate](#error-no-rows-to-aggregate)
+  * [Error: second argument must be a list](#error-second-argument-must-be-a-list)
+  * [Error in if: missing value where TRUE/FALSE needed](#error-in-if-missing-value-where-truefalse-needed)
+- [Errors by showing Point\'s info](#errors-by-showing-points-info)
+  * [Error: argument is of length zero](#error-argument-is-of-length-zero)
+- [Errors by plotting domain architecture](#errors-by-plotting-domain-architecture)
+  * [Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend](#error-aesthetics-must-be-either-length-1-or-the-same-as-the-data-1-x-y-yend-xend)
+- [My bug is missing!](#my-bug-is-missing
+
 # I get an error while parsing an *orthoXML* input file
 *OrthoXML* files are parsed by a script (`scripts/orthoxmlParser.py`). For now this is still a *Python* script and requires two libraries, *bs4* and *lxml*. Make sure these are installed if you want to use *OrthoXML* (`pip install bs4` and `pip install lxml` should do the trick).
 
