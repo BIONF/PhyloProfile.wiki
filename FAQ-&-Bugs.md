@@ -12,7 +12,7 @@ There are some known reasons why *PhyloProfile* might give you an error message.
   * [Error: argument is of length zero](#error-argument-is-of-length-zero)
 - [Errors by plotting domain architecture](#errors-by-plotting-domain-architecture)
   * [Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend](#error-aesthetics-must-be-either-length-1-or-the-same-as-the-data-1-x-y-yend-xend)
-- [My bug is missing!](#my-bug-is-missing
+- [My bug is missing!](#my-bug-is-missing)
 
 # I get an error while parsing an *orthoXML* input file
 *OrthoXML* files are parsed by a script (`scripts/orthoxmlParser.py`). For now this is still a *Python* script and requires two libraries, *bs4* and *lxml*. Make sure these are installed if you want to use *OrthoXML* (`pip install bs4` and `pip install lxml` should do the trick).
