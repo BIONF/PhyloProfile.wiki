@@ -1,3 +1,15 @@
+# Table of Contents
+- [How should my input look like?](#how-should-my-input-look-like)
+  * [OrthoXML](#orthoxml)
+    + [OrthoXML from OMA](#orthoxml-from-oma)
+      - [OMA Standalone](#oma-standalone)
+      - [OMA Browser](#oma-browser)
+    + [Other OrthoXML inputs?](#other-orthoxml-inputs)
+  * [Long format](#long-format)
+  * [Wide format](#wide-format)
+  * [Additional ortholog annotations (e.g. domains)](#additional-ortholog-annotations-eg-domains)
+  * [Examples](#examples)
+
 # How should my input look like?
 
 PhyloProfile accepts 3 kinds of input file: *OrthoXML*, a long-format and a matrix-format. 
