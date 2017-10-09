@@ -1,5 +1,5 @@
 ---
-**A complete walkthrough can be found <a href="http://bionf.github.io/PhyloProfile/slides/#/" target="_blank">here</a>**
+**If you need more information, please read our [complete walkthrough slides](http://bionf.github.io/PhyloProfile/slides/#/).**
 
 ---
 
@@ -26,3 +26,5 @@ After we explore our initial phylogenetic profile we want to subselect only a li
 If we have new taxa, for which we don't have the NCBI Taxonomy-IDs yet, as given in `test.taxaList`, we can try to automatically resolve these new names using the R-package `taxize`. Navigating to the `Function` tab we select `Search for NCBI Taxonomy IDs` and upload the file. `taxize` will then retrieve the corresponding NCBI-Taxonomy IDs, resolving typos and ambiguities as good as possible. This will allow us to use new taxa in *PhyloProfile*
 
 ![](https://github.com/BIONF/PhyloProfile/blob/master/www/pic_taxaIDsearch.png)
+
+## [Read the complete walkthrough for more detail](http://bionf.github.io/PhyloProfile/slides/#/)
