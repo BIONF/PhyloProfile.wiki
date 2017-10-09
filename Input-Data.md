@@ -69,7 +69,7 @@ A matrix where rows represent genes and columns represent taxa. Each cell in the
 
 An additional sequence annotation file can be provided to further enrich the phylogenetic profiles. Since the tool was initially designed to work with protein architecture annotations, the annotation file has to have 6 columns separated by tab: 
 ```
-pairID # formatted as groupID#orthologID#seedID
+pairID # formatted as groupID#orthologID
 orthologID/seedID
 feature name # pfam domain, smart domain,etc. 
 start position
@@ -78,4 +78,4 @@ weight value # only available for the seed protein
 ```
 
 ## Examples
-Please take a look at the example files at `/data/demo/test.main`, `/data/demo//test.main.long` or `/data/demo/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `data/demo/domains` you can find examples for the additional ortholog annotations with domains.
+Please take a look at the example files at `/data/demo/test.main.wide`, `/data/demo/test.main.long` or `/data/demo/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `data/demo/domain_files` you can find examples for the additional ortholog annotations with domains.
