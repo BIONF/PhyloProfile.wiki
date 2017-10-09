@@ -31,7 +31,7 @@ This happens if you run `phyloprofile.R` directly in *RStudio*. Click on `Open i
 This can happen if your input matrix only contains one line. Check that your input data is formatted correctly.
 
 ## Error: id variables not found in data: geneID
-The header of gene column in your input file (*only in long or wide format*, [click here to learn more about input format](https://github.com/BIONF/PhyloProfile/wiki/Input-Data)) has to be "geneID" for *PhyloProfile* to recognize it.
+The header of gene column in your input file (*only in long or wide [format](https://github.com/BIONF/PhyloProfile/wiki/Input-Data#long-format)*,) has to be "geneID" for *PhyloProfile* to recognize it.
 
 ## Error: no rows to aggregate
 This can happen if (1) one column of the additional information in your *long* input data is completely empty or full of `NA`s; or (2) all cells in the *wide* input are `orthoID#NA#someValue` or `orthoID#someValue#NA`. 
