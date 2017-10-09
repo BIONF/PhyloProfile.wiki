@@ -1,5 +1,5 @@
 ---
-**If you need more information, please read our [complete walkthrough slides](http://bionf.github.io/PhyloProfile/slides/#/).**
+**\* If you need more information, please read our [complete walkthrough slides](http://bionf.github.io/PhyloProfile/slides/#/).**
 
 ---
 
