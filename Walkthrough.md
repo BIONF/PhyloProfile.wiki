@@ -9,7 +9,7 @@ In `data/demo/` you can find some test data to see how the files should look lik
 - `test.taxaList`: This contains list of taxon names. Use this to test the function of fetching NCBI taxonomy IDs, which can be found in *Function* tab.
 
 ## Starting PhyloProfile
-For a start we can upload our `test.main.xml` as shown below. As we also have domain annotations we can specify the folder `data/demo/domains` where to find them as well on the main page of the application.
+For a start we can upload our `test.main.long` as shown below. As we also have domain annotations we can specify the folder `data/demo/domain_files` where to find them as well on the main page of the application.
 
 ![](https://github.com/BIONF/PhyloProfile/blob/master/www/pic_input.png)
 
