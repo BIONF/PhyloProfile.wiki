@@ -31,24 +31,28 @@ This happens if you run `phyloprofile.R` directly in *RStudio*. Click on `Open i
 This can happen if your input matrix only contains one line. Check that your input data is formatted correctly.
 
 ## Error: id variables not found in data: geneID
-The header of gene column in your input file has to be "geneID" for *PhyloProfile* to recognize it.
+The header of gene column in your input file (*only in long or wide format*, [click here to learn more about input format](https://github.com/BIONF/PhyloProfile/wiki/Input-Data)) has to be "geneID" for *PhyloProfile* to recognize it.
 
 ## Error: no rows to aggregate
-This can happen if your input data contains a column for additional information that is completely empty or full of `NA`s. If that is the case, please remove the column or replace the NA with other values. If this is not the problem, you have found a new bug. Please be in touch ;)
+This can happen if (1) one column of the additional information in your *long* input data is completely empty or full of `NA`s; or (2) all cells in the *wide* input are `orthoID#NA#someValue` or `orthoID#someValue#NA`. 
+If that is the case, please remove the column (for *long* input) or all the NAs (for *wide* input, e.g. `orthoID#NA#someValue` -> `orthoID#someValue` or `orthoID#someValue#NA` -> `orthoID#someValue`) or replace the NAs with other values. 
+If this is not the problem, you have found a new bug. Please be in touch ;)
 
 ## Error: second argument must be a list
-Please check if any of input genes are absent in all taxa, i.e. the complete row is filled with NA. The tool, unfortunately, does not accept these genes. Remove the corresponding rows and try again.
+Please check if any of input genes are absent in all taxa, i.e. the complete row is filled with NA in *wide* input. The tool, unfortunately, does not accept these genes. Please remove those genes and try again.
 
 ## Error in if: missing value where TRUE/FALSE needed
-This happens if we fail to fetch the taxonomy information. This problem is mostly caused by missing taxonomy information in the data/taxonID.list.fullRankID file. One solution could be: remove data/taxonID.list.fullRankID file and restart the tool in order to reset that taxonomy file.
+This happens if we fail to fetch the taxonomy information. This problem is mostly caused by missing taxonomy information in one/some of the new input taxa and it leads to am empty row in the `data/taxonomyMatrix.txt` file.
+One solution could be: remove `data/idList.txt`, `data/rankList.txt` and `data/taxonomyMatrix.txt` files -> restart the tool  -> those taxonomy info files will be reset.
+Since the validity of taxon IDs are now being checked before processing, this error shouldn't be exist any more. However, if it happens to you, please let us know.
 
-# Errors by showing Point\'s info
+# Errors by showing Point's info
 ## Error: argument is of length zero
 Sometimes things go weird. Reselect the taxon/supertaxon that you want to highlight and it will work again.
 
 # Errors by plotting domain architecture
 ## Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend
-Please check whether the ID of the selected sequence (that is shown as orthoID in the *Detailed Plot*) is present in the domain input file. This error is usually caused by the missing ID in the domain input file.
+Please check whether the ID of the selected sequence (that is shown as orthoID in the *Detailed Plot*) is present in the domain input file. This error is usually caused by the missing ID in the domain input file. [Click here](https://github.com/BIONF/PhyloProfile/wiki/Input-Data#additional-ortholog-annotations-eg-domains) to see the valid format for domain files.
 
 
 # My bug is missing!
