@@ -67,7 +67,7 @@ A matrix where rows represent genes and columns represent taxa. Each cell in the
 
 ## Additional ortholog annotations (e.g. domains)
 
-An additional sequence annotation file can be provided to further enrich the phylogenetic profiles. Since the tool was initially designed to work with protein architecture annotations, the annotation file has to have 6 columns separated by tab: 
+An additional sequence annotation file/folder can be provided to further enrich the phylogenetic profiles. Since the tool was initially designed to work with protein architecture annotations, the annotation file has to have 6 columns separated by tab: 
 ```
 pairID # formatted as groupID#orthologID
 orthologID/seedID
@@ -77,5 +77,9 @@ end position
 weight value # only available for the seed protein
 ```
 
+## Additional FASTA sequences
+
+Sequences in FASTA format can be optionally given. Each taxon has it own multiple FASTA file. The extension of FASTA files is limited with either *.fa*, *.fasta*, *.fas* or *.txt*. The description (header line) of each sequence must have the format `taxonID:sequenceID` (or `taxonID@sequenceID`, `taxonID|sequenceID`), example: **taxon ID** `homsa_8_41`, `H.sapiens`, `H.sapiens@9606`; **sequence ID** `149340`, `Eint_030020`.
+
 ## Examples
-Please take a look at the example files at `/data/demo/test.main.wide`, `/data/demo/test.main.long` or `/data/demo/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `data/demo/domain_files` you can find examples for the additional ortholog annotations with domains.
+Please take a look at the example files at `/data/demo/test.main.wide`, `/data/demo/test.main.long` or `/data/demo/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `data/demo/domain_files` and `data/demo/fasta_files` you can find examples for the additional ortholog annotations with domains and sequence files in FASTA format.
