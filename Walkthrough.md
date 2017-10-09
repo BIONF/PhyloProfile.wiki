@@ -1,3 +1,8 @@
+---
+**A complete walkthrough can be found <a href="http://bionf.github.io/PhyloProfile/slides/#/" target="_blank">here</a>**
+
+---
+
 *PhyloProfile* comes with some test data that you can use to fully explore the functionality. 
 
 In `data/demo/` you can find some test data to see how the files should look like:
