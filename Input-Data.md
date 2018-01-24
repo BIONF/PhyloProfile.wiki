@@ -114,7 +114,28 @@ We provide scripts in **scripts/** folder for converting outputs from hmmscan (*
 
 Sequences in FASTA format can be optionally given. Each taxon has it own multiple FASTA file. The extension of FASTA files is limited with either *.fa*, *.fasta*, *.fas* or *.txt*. The description (header line) of each sequence must have the format `taxonID:sequenceID` (or `taxonID@sequenceID`, `taxonID|sequenceID`), example: **taxon ID** `homsa_8_41`, `H.sapiens`, `H.sapiens@9606`; **sequence ID** `149340`, `Eint_030020`.
 
+If input file is already in [FASTA format](## FASTA format), the sequences will be directly parsed from the main input file.
+
 ## User-defined species tree
+PhyloProfile allow users to upload their species tree in order to (1) sort taxa based on their defined tree instead of using NCBI taxonomy common tree, (2) filter input taxa by the taxa present in the species tree.
+
+Input species tree has to be in [newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html) and should not contain singletons(\*). The same as other input files, tree nodes must have **ncbi+taxonID** format.
+
+Example:
+```
+(ncbi3702,(ncbi2234,ncbi329726,(ncbi3711,ncbi7029)));
+```
+(\*) A singleton node is a node with only one descendant. These are created by extra left & right parentheses in our Newick string. For example:
+```
+(((A,B),(C,D)),E);
+```
+has no singletons; whereas:
+```
+((((A),B),(C,D))),E);
+```
+has two singletons - one on the edge leading from the common ancestor of A & B to tip A, and another below the clade containing A, B, C, and D.
+
+[(reference)](http://blog.phytools.org/2013/06/robust-newick-tree-reader.html)
 
 # How PhyloProfile get taxonomy information
 ## Input taxa can be found in NCBI taxonomy database
