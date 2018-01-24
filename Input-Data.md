@@ -1,24 +1,33 @@
 # Table of Contents
-- [How should my input look like?](#how-should-my-input-look-like)
-  * [OrthoXML](#orthoxml)
-    + [OrthoXML from OMA](#orthoxml-from-oma)
-      - [OMA Standalone](#oma-standalone)
-      - [OMA Browser](#oma-browser)
-    + [Other OrthoXML inputs?](#other-orthoxml-inputs)
-  * [Long format](#long-format)
-  * [Wide format](#wide-format)
-  * [Additional ortholog annotations (e.g. domains)](#additional-ortholog-annotations-eg-domains)
-  * [Examples](#examples)
+
+* [How should my input look like?](#how-should-my-input-look-like)
+	 * [OrthoXML](#orthoxml)
+		 - [OrthoXML from OMA](#orthoxml-from-oma)
+		 - [OMA Standalone](#oma-standalone)
+		 - [OMA Browser](#oma-browser)
+		 - [Other OrthoXML inputs?](#other-orthoxml-inputs)
+	 * [FASTA format](#fasta-format)
+	 * [Long format](#long-format)
+	 * [Wide format](#wide-format)
+* [Additional input files](#additional-input-files)
+	 * [Ortholog annotations (e.g. domains)](#ortholog-annotations-eg-domains)
+	 * [Ortholog FASTA sequences](#ortholog-fasta-sequences)
+	 * [User-defined species tree](#user-defined-species-tree)
+* [How PhyloProfile get taxonomy information](#how-phyloprofile-get-taxonomy-information)
+	 * [Input taxa can be found in NCBI taxonomy database](#input-taxa-can-be-found-in-ncbi-taxonomy-database)
+	 * [Input taxa does not exist in NCBI](#input-taxa-does-not-exist-in-ncbi)
+* [Examples](#examples)
+
 
 # How should my input look like?
 
-PhyloProfile accepts 3 kinds of input file: *OrthoXML*, a long-format and a matrix-format. 
+PhyloProfile accepts 4 kinds of input file: *OrthoXML*, fasta format, a long-format and a matrix-format.
 
 ## OrthoXML
 The OrthoXML format is a standardized format that is used by many popular orthology prediction tools and databases like OMA, InParanoid, Hieranoid, OrthoMCL, Panther or Roundup.
 
 ### OrthoXML from OMA
-PhyloProfile provides basic Python scripts to make use of OrthoXML that is provided by OMA. If you calculate your own orthologous groups via *OMA Standalone* this will add the NCBI taxonomy IDs the generated OrthoXML file. If you want to use the precalculated orthologous groups from *OMA Browser* you can easily download the corresponding OrthoXML files from the command line. 
+PhyloProfile provides basic Python scripts to make use of OrthoXML that is provided by OMA. If you calculate your own orthologous groups via *OMA Standalone* this will add the NCBI taxonomy IDs the generated OrthoXML file. If you want to use the precalculated orthologous groups from *OMA Browser* you can easily download the corresponding OrthoXML files from the command line.
 
 #### OMA Standalone
 By default, the output of [*OMA Standalone*](http://omabrowser.org/standalone/) does not include the correct `NCBITaxId` (c.f. `data/demo/oma_example.orthoxml`) but rather gives these as `<species name="Dipodomys_ordii" NCBITaxId="-1">`. With `scripts/convert_oma_standalone_orthoxml.py` we provide a basic Python script to enable the use of *OMA Standalone*.
@@ -48,15 +57,37 @@ will yield a single, merged *OrthoXML* files that contains the four *HOGs* for t
 
 PhyloProfile was tested with an example OrthoXML from their website and converted OrthoXML as given by OMA. If it does not work with your XML file, please let us know!
 
+## FASTA format
+Ortholog groups can be stored as a multiple FASTA file. The sequence header has to be formatted as follow:
+```
+>geneID|ncbiID|orthoID|var1|var2
+```
+where
+- *geneID* is an unique ID for each ortholog group
+- *ncbiID* is taxonomy ID of taxon contains ortholog (ncbi+taxonID. e.g. ncbi7029, ncbi3702)
+- *orthoID* is ID of ortholog
+- *var1* and *var2* are values for additional layers of information (optional)
+
+For example:
+```
+>DIM1|ncbi83332|P9WH07|0.996778465
+MCCTSGCALTIRLLGRTEIRRLAKELDFRPRKSLGQNFVHDANTVRRVVAASGVSRSDLVLEVGPGLGSLTLALLDRGATVTAVEIDPLLASRLQQTVAEHSHSEVHRLTVVNRDVLALRREDLAAAPTAVVANLPYNVAVPALLHLLVEFPSIRVVTVMVQAEVAERLAAEPGSKEYGVPSVKLRFFGRVRRCGMVSPTVFWPIPRVYSGLVRIDRYETSPWPTDDAFRRRVFELVDIAFAQRRKTSRNAFVQWAGSGSESANRLLAASIDPARRGETLSIDDFVRLLRRSGGSDEATSTGRDARAPDISGHASAS
+>DIM1|ncbi284812|Q9USU2|0.99994315
+MGKIRVRNNNAASDAEVRNTVFKFNKDFGQHILKNPLVAQGIVDKADLKQSDTVLEVGPGTGNLTVRMLEKARKVIAVEMDPRMAAEITKRVQGTPKEKKLQVVLGDVIKTDLPYFDVCVSNTPYQISSPLVFKLLQQRPAPRAAILMFQREFALRLVARPGDPLYCRLSANVQMWAHVKHIMKVGKNNFRPPPLVESSVVRIEPKNPPPPLAFEEWDGLLRIVFLRKNKTIGACFKTSSIIEMVENNYRTWCSQNERMVEEDFDVKSLIDGVLQQCNLQDARASKCGQTEFLSLLHAFHQVGVHFA
+>DIM2|ncbi237631|A0A0D1C927|0.994407412
+MPRAVSAKLSRQHEPSAGLRSGSARSAASSSSSVHASNQNSSATTKNPIFNTDKFGQHILKNPLVAQGIVDKANLKPTDMVLEVGPGTGNLTVRILEKAKKTTVVEMDPRMAAELSKRVQGKPEQRKLDIMLGDFCKTDLPYFDVCISNTPYQISSPLVFKLLSHRPLFRCAILMFQREFALRLIARPGDNLWCRLSANVQLYSKVDHIMKVSRNSFRPPPQVESSVVRITPLNPPPAIPFEEFDGLTRIVFSRRNKTVRASFFDARGVIDMLESNYKTYCAVKEIMPEQGSFADMVKQVLVETGSAENRAAKMDIDDLLTLLAAFHEKGIHFS
+
+```
+
 ## Long format
-The long format is a tab delimited file containing 5 columns: 
+The long format is a tab delimited file containing 5 columns:
 
 ```
 1. geneID
 2. ncbiID # (<ncbi>+taxonID. e.g. ncbi7029, ncbi3702)
 3. orthoID
 4. var1
-5. var2. 
+5. var2.
 ```
 The `geneID` gives the name of the orthologous group or the seed gene to which you searched orthologs to. The `ncbiID` gives the taxon's NCBI taxonomy ID for a given ortholog. `orthoID` gives the sequence-name of the found ortholog and `var1` and `var2` are the values for two additional information layers.
 
@@ -65,21 +96,47 @@ A matrix where rows represent genes and columns represent taxa. Each cell in the
 
 *Note for matrix format*:  the header of first column has to be `geneID`. The header of each taxon must have this format `ncbi12345`, in which `12345` is its NCBI taxon ID.
 
-## Additional ortholog annotations (e.g. domains)
+# Additional input files
+## Ortholog annotations (e.g. domains)
 
-An additional sequence annotation file/folder can be provided to further enrich the phylogenetic profiles. Since the tool was initially designed to work with protein architecture annotations, the annotation file has to have 6 columns separated by tab: 
+An additional sequence annotation file/folder can be provided to further enrich the phylogenetic profiles. Since the tool was initially designed to work with protein architecture annotations, the annotation file has to have 6 columns separated by tab:
 ```
 pairID # formatted as groupID#orthologID
 orthologID/seedID
-feature name # pfam domain, smart domain,etc. 
+feature name # pfam domain, smart domain,etc.
 start position
 end position
 weight value # only available for the seed protein
 ```
+We provide scripts in **scripts/** folder for converting outputs from hmmscan (*hmmscanParser.py*) or pfamscan (*pfamscanParser.py*) into PhyloProfile compatible domain files. A HOWTO is described in in `data/demo/README.md`. To keep the consistent IDs with sequences in main input file, please [format the sequence header of FASTA file](##FASTA format)  before using it as input for hmmscan or pfamscan.
 
-## Additional FASTA sequences
+## Ortholog FASTA sequences
 
 Sequences in FASTA format can be optionally given. Each taxon has it own multiple FASTA file. The extension of FASTA files is limited with either *.fa*, *.fasta*, *.fas* or *.txt*. The description (header line) of each sequence must have the format `taxonID:sequenceID` (or `taxonID@sequenceID`, `taxonID|sequenceID`), example: **taxon ID** `homsa_8_41`, `H.sapiens`, `H.sapiens@9606`; **sequence ID** `149340`, `Eint_030020`.
 
-## Examples
+## User-defined species tree
+
+# How PhyloProfile get taxonomy information
+## Input taxa can be found in NCBI taxonomy database
+PhyloProfile required NCBI taxonomy IDs to work. In all kinds of input, taxonomy IDs must have this format **ncbi+taxonID** (e.g. ncbi7029, ncbi3702). We use those IDs to fetch the complete taxonomy ranks and the corresponding scientific names for input taxa.
+
+To convert species names into **ncbi+taxonID** format, we provide a function called `Search for NCBI taxonomy IDs`, which can be found in *Function* menu of the tool.
+
+For some performance advantages, we deliver a parsed taxonomy information file (`data/taxonNamesFull.txt`) together with PhyloProfile. We will regularly update this taxonomy file. However, if you find a newer version of taxonomy database, you can update the taxonomy file by yourself by running
+```
+perl scripts/ncbiTaxonomyParser.pl -i <dmp_folder>
+```
+where, `dmp_folder` is the folder where you save dmp files obtained from [ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy//taxdmp.zip](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy//taxdmp.zip). Then you can replace the old `data/taxonNamesFull.txt` by the new one and you are at the most up-to-date status.
+
+## Input taxa does not exist in NCBI
+If your input taxa are not in the taxonomy file `data/taxonNamesFull.txt`, PhyloProfile will inform users about the missing taxa. There are two possible reasons for this. First, either the missing IDs or the taxonomy file are out-of-date. Second, your taxa are not present in NCBI taxonomy database. In the second case, you have two options to add new taxa to taxonomy file.
+- Using the UI to input manually the missing taxa.
+- Putting the missing taxa into `data/newTaxa.txt` file. By that, PhyloProfile will automatically append the new information into taxonomy file.
+```
+ncbiID	fullName	rank	parentID
+2000001	abcdef	species	3702
+```
+where, `2000001` is taxon ID defined by you (be make sure that *20000001* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon (*NOTE: set* `norank` *for* **strain**), `7451` is the already known ID of the next higher rank.
+
+# Examples
 Please take a look at the example files at `/data/demo/test.main.wide`, `/data/demo/test.main.long` or `/data/demo/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `data/demo/domain_files` and `data/demo/fasta_files` you can find examples for the additional ortholog annotations with domains and sequence files in FASTA format.
