@@ -108,7 +108,7 @@ start position
 end position
 weight value # only available for the seed protein
 ```
-We provide scripts in **scripts/** folder for converting outputs from hmmscan (*hmmscanParser.py*) or pfamscan (*pfamscanParser.py*) into PhyloProfile compatible domain files. A HOWTO is described in in `data/demo/README.md`. To keep the consistent IDs with sequences in main input file, please [format the sequence header of FASTA file](##FASTA format)  before using it as input for hmmscan or pfamscan.
+We provide 2 scripts in `scripts/` folder for converting outputs from **hmmscan** (*hmmscanParser.py*) or **pfamscan** (*pfamscanParser.py*) into PhyloProfile compatible domain files. A HOWTO is described in in `data/demo/README.md`. To keep the consistent IDs with sequences in main input file, please [format the sequence header of FASTA file](##FASTA format)  before using it as input for hmmscan or pfamscan.
 
 ## Ortholog FASTA sequences
 
