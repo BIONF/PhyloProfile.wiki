@@ -8,7 +8,7 @@ The calculated running times for each data set are depicted in Figure 1.
 
 The time required for both importing and plotting the full data scales linearly with the input data size. Plotting of the first 30 genes is independent for the data size.
 
-[[images/benchmark1.pdf]]
+[[images/benchmark1.jpg]]
 
 Figure 2 shows the RAM usage for the same test data sets used above.
 
