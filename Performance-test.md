@@ -4,8 +4,11 @@ Starting from a phylogenetic profile of **1605 Microsporidia** proteins across *
 
 The calculated running times for each data set are depicted in Figure 1.
 
+[[images/benchmark1.pdf]]
 
 The time required for both importing and plotting the full data scales linearly with the input data size. Plotting of the first 30 genes is independent for the data size.
+
+[[images/benchmark1.pdf]]
 
 Figure 2 shows the RAM usage for the same test data sets used above.
 
