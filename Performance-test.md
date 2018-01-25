@@ -5,10 +5,12 @@ Starting from a phylogenetic profile of **1605 Microsporidia** proteins across *
 The calculated running times for each data set are depicted in Figure 1.
 
 [[images/benchmark1.jpg]]
+*Figure 1. Running times for different data sets, which either have the same number of taxa (a) or the same number of proteins (b). Yellow line is the time for reading and processing input file. Red line is the time for plotting the first 30 genes (default number of genes for the initial profile plot). Green line is the total time for obtaining the profile of full set of sequences.*
 
 The time required for both importing and plotting the full data scales linearly with the input data size. Plotting of the first 30 genes is independent for the data size.
 
-[[images/benchmark1.jpg]]
+[[images/benchmark2.jpg]]
+*Figure 2. Memory usage for different data sets, which either have the same number of taxa (a) or the same number of proteins (b). PhyloProfile needs about 260MB of RAM for starting. Depend on the number of proteins and genes, the required memory will be increased.*
 
 Figure 2 shows the RAM usage for the same test data sets used above.
 
