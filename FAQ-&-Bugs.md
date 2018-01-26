@@ -1,6 +1,6 @@
 There are some known reasons why *PhyloProfile* might give you an error message. Most often this will be related to input data that is not complete or cannot be fully read by R. Find some potential errors and solutions to them below.
 
-- [ERROR: Rows have unequal length](#ERROR:-Rows-have-unequal-length)
+- [ERROR: Rows have unequal length](#error-rows-have-unequal-length)
 - [I get an error while parsing an *orthoXML* input file](#i-get-an-error-while-parsing-an-orthoxml-input-file)
 - [The download function does not work](#the-download-function-does-not-work)
 - [Errors while plotting](#errors-while-plotting)
@@ -15,7 +15,7 @@ There are some known reasons why *PhyloProfile* might give you an error message.
   * [Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend](#error-aesthetics-must-be-either-length-1-or-the-same-as-the-data-1-x-y-yend-xend)
 - [My bug is missing!](#my-bug-is-missing)
 
-# ERROR: Rows have unequal length
+# ERROR Rows have unequal length
 If you upload input file in long or wide format, please make sure that all the rows have the same length!!
 
 # I get an error while parsing an *orthoXML* input file
