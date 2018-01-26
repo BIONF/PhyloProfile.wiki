@@ -1,5 +1,6 @@
 There are some known reasons why *PhyloProfile* might give you an error message. Most often this will be related to input data that is not complete or cannot be fully read by R. Find some potential errors and solutions to them below.
 
+- [ERROR: Rows have unequal length](#ERROR:-Rows-have-unequal-length)
 - [I get an error while parsing an *orthoXML* input file](#i-get-an-error-while-parsing-an-orthoxml-input-file)
 - [The download function does not work](#the-download-function-does-not-work)
 - [Errors while plotting](#errors-while-plotting)
@@ -14,10 +15,13 @@ There are some known reasons why *PhyloProfile* might give you an error message.
   * [Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend](#error-aesthetics-must-be-either-length-1-or-the-same-as-the-data-1-x-y-yend-xend)
 - [My bug is missing!](#my-bug-is-missing)
 
+# ERROR: Rows have unequal length
+If you upload input file in long or wide format, please make sure that all the rows have the same length!!
+
 # I get an error while parsing an *orthoXML* input file
 *OrthoXML* files are parsed by a script (`scripts/orthoxmlParser.py`). For now this is still a *Python* script and requires two libraries, *bs4* and *lxml*. Make sure these are installed if you want to use *OrthoXML* (`pip install bs4` and `pip install lxml` should do the trick).
 
-If it still does not, please try to run the `scripts/orthoxmlParser.py -i yourInput.orthoxml` from the command line and save the output. If it still crashes please report a bug or [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) so that we can fix it. 
+If it still does not, please try to run the `scripts/orthoxmlParser.py -i yourInput.orthoxml` from the command line and save the output. If it still crashes please report a bug or [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) so that we can fix it.
 
 As a last resort there is an alternative perl script (`perl scripts/orthoxmlParser.pl -i yourInput.orthoxml`) that you can try and which does not require any special libraries.
 
@@ -34,8 +38,8 @@ This can happen if your input matrix only contains one line. Check that your inp
 The header of gene column in your input file (*only in long or wide [format](https://github.com/BIONF/PhyloProfile/wiki/Input-Data#long-format)*,) has to be "geneID" for *PhyloProfile* to recognize it.
 
 ## Error: no rows to aggregate
-This can happen if (1) one column of the additional information in your *long* input data is completely empty or full of `NA`s; or (2) all cells in the *wide* input are `orthoID#NA#someValue` or `orthoID#someValue#NA`. 
-If that is the case, please remove the column (for *long* input) or all the NAs (for *wide* input, e.g. `orthoID#NA#someValue` -> `orthoID#someValue` or `orthoID#someValue#NA` -> `orthoID#someValue`) or replace the NAs with other values. 
+This can happen if (1) one column of the additional information in your *long* input data is completely empty or full of `NA`s; or (2) all cells in the *wide* input are `orthoID#NA#someValue` or `orthoID#someValue#NA`.
+If that is the case, please remove the column (for *long* input) or all the NAs (for *wide* input, e.g. `orthoID#NA#someValue` -> `orthoID#someValue` or `orthoID#someValue#NA` -> `orthoID#someValue`) or replace the NAs with other values.
 If this is not the problem, you have found a new bug. Please be in touch ;)
 
 ## Error: second argument must be a list
