@@ -9,16 +9,16 @@ This should automatically install all *R*-dependencies that *PhyloProfile* needs
 **If for any reasons some packages cannot be installed automatically, please do the installation by yourself using the instruction:*
 
 - To check missing packages, in **R terminal** run:
-```
-packages <- c("shiny","shinyBS","shinyjs","colourpicker","ggplot2","reshape2","DT","plyr","dplyr","tidyr","scales","grid","gridExtra","ape","stringr","gtable","dendextend","ggdendro","gplots","data.table","taxize","zoo","RCurl","markdown")
-missingPkg <- packages[!packages %in% rownames(installed.packages())]
-missingPkg
-```
+	```
+	packages <- c("shiny","shinyBS","shinyjs","colourpicker","ggplot2","reshape2","DT","plyr","dplyr","tidyr","scales","grid","gridExtra","ape","stringr","gtable","dendextend","ggdendro","gplots","data.table","taxize","zoo","RCurl","markdown")
+	missingPkg <- packages[!packages %in% rownames(installed.packages())]
+	missingPkg
+	```
 - then install missing packages:
-```
-install.packages(missingPkg, dependencies = TRUE, repos="http://cran.us.r-project.org")
-```
-(or install each single package by `install.packages("packageName")`)
+	```
+	install.packages(missingPkg, dependencies = TRUE, repos="http://cran.us.r-project.org")
+	```
+	(or install each single package by `install.packages("packageName")`)
 
 
 ## Further dependencies
