@@ -2,7 +2,7 @@
 
    * [Table of Contents](#table-of-contents)
    * [What should be included in my main input?](#what-should-be-included-in-my-main-input)
-   * [What kind of input format does PhyloProfile support?](#what-kind-of-input-format-does-phyloprofile-support)
+   * [What kinds of input format does PhyloProfile support?](#what-kinds-of-input-format-does-phyloprofile-support)
       * [Multi-FASTA format](#multi-fasta-format)
       * [OrthoXML](#orthoxml)
       * [Long format](#long-format)
@@ -31,7 +31,7 @@
 
 and up to two other values (**var1** and **var2**) for two additional information layers (optional).
 
-# What kind of input format does PhyloProfile support?
+# What kinds of input format does PhyloProfile support?
 
 PhyloProfile accepts 4 kinds of input format: multi-fasta format, OrthoXML,  a long-format and a matrix-format.
 
