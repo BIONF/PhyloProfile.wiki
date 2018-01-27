@@ -1,35 +1,119 @@
 # Table of Contents
 
-* [How should my input look like?](#how-should-my-input-look-like)
-	 * [OrthoXML](#orthoxml)
-		 - [OrthoXML from OMA](#orthoxml-from-oma)
-		 - [OMA Standalone](#oma-standalone)
-		 - [OMA Browser](#oma-browser)
-		 - [Other OrthoXML inputs?](#other-orthoxml-inputs)
-	 * [FASTA format](#fasta-format)
-	 * [Long format](#long-format)
-	 * [Wide format](#wide-format)
-* [Additional input files](#additional-input-files)
-	 * [Ortholog annotations (e.g. domains)](#ortholog-annotations-eg-domains)
-	 * [Ortholog FASTA sequences](#ortholog-fasta-sequences)
-	 * [User-defined species tree](#user-defined-species-tree)
-* [How PhyloProfile get taxonomy information](#how-phyloprofile-get-taxonomy-information)
-	 * [Input taxa can be found in NCBI taxonomy database](#input-taxa-can-be-found-in-ncbi-taxonomy-database)
-	 * [Input taxa does not exist in NCBI](#input-taxa-does-not-exist-in-ncbi)
-* [Examples](#examples)
+   * [Table of Contents](#table-of-contents)
+   * [What should be included in my main input?](#what-should-be-included-in-my-main-input)
+   * [What kind of input format does PhyloProfile support?](#what-kind-of-input-format-does-phyloprofile-support)
+      * [Multi-FASTA format](#multi-fasta-format)
+      * [OrthoXML](#orthoxml)
+      * [Long format](#long-format)
+      * [Wide (matrix) format](#wide-matrix-format)
+   * [How can I generate input files?](#how-can-i-generate-input-files)
+      * [Using HaMStR tool](#using-hamstr-tool)
+      * [Using orthoXML output files from OMA](#using-orthoxml-output-files-from-oma)
+         * [OMA Standalone](#oma-standalone)
+         * [OMA Browser](#oma-browser)
+         * [Other OrthoXML inputs?](#other-orthoxml-inputs)
+      * [Manually prepare input files](#manually-prepare-input-files)
+   * [Additional input files](#additional-input-files)
+      * [Ortholog annotations (e.g. domains)](#ortholog-annotations-eg-domains)
+      * [Ortholog FASTA sequences](#ortholog-fasta-sequences)
+      * [User-defined species tree](#user-defined-species-tree)
+   * [How PhyloProfile get taxonomy information](#how-phyloprofile-get-taxonomy-information)
+      * [Input taxa can be found in NCBI taxonomy database](#input-taxa-can-be-found-in-ncbi-taxonomy-database)
+      * [Input taxa does not exist in NCBI](#input-taxa-does-not-exist-in-ncbi)
+   * [Examples](#examples)
 
+# What should be included in my main input?
+*PhyloProfile* requires three basic information for each pair of seed-ortholog protein:
+1. ID of seed protein or ortholog group (**geneID**)
+2. ID of orthologous proteins (**orthoID**)
+2. NCBI ID of taxon that contains ortholog (**ncbiID**)
 
-# How should my input look like?
+and up to two other values (**var1** and **var2**) for two additional information layers (optional).
 
-PhyloProfile accepts 4 kinds of input file: *OrthoXML*, fasta format, a long-format and a matrix-format.
+# What kind of input format does PhyloProfile support?
+
+PhyloProfile accepts 4 kinds of input format: multi-fasta format, OrthoXML,  a long-format and a matrix-format.
+
+## Multi-FASTA format
+Ortholog groups can be stored as a multiple FASTA file. The sequence header has to be formatted as follow:
+```
+>geneID|ncbiID|orthoID|var1|var2
+```
+where
+- *geneID* is an unique ID for each ortholog group
+- *ncbiID* is taxonomy ID of taxon contains ortholog (ncbi+taxonID. e.g. ncbi7029, ncbi3702)
+- *orthoID* is ID of ortholog
+- *var1* and *var2* are values for additional layers of information (optional)
+
+For example: [data/demo/test.main.fasta](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.fasta)
+```
+>DIM1|ncbi83332|P9WH07|0.996778465
+MCCTSGCALTIRLLGRTEIRRLAKELDFRPRKSLGQNFVHDANTVRRVVAASGVSRSDLVLEVGPGLGSLTLALLDRGATVTAVEIDPLLASRLQQTVAEHSHSEVHRLTVVNRDVLALRREDLAAAPTAVVANLPYNVAVPALLHLLVEFPSIRVVTVMVQAEVAERLAAEPGSKEYGVPSVKLRFFGRVRRCGMVSPTVFWPIPRVYSGLVRIDRYETSPWPTDDAFRRRVFELVDIAFAQRRKTSRNAFVQWAGSGSESANRLLAASIDPARRGETLSIDDFVRLLRRSGGSDEATSTGRDARAPDISGHASAS
+>DIM1|ncbi284812|Q9USU2|0.99994315
+MGKIRVRNNNAASDAEVRNTVFKFNKDFGQHILKNPLVAQGIVDKADLKQSDTVLEVGPGTGNLTVRMLEKARKVIAVEMDPRMAAEITKRVQGTPKEKKLQVVLGDVIKTDLPYFDVCVSNTPYQISSPLVFKLLQQRPAPRAAILMFQREFALRLVARPGDPLYCRLSANVQMWAHVKHIMKVGKNNFRPPPLVESSVVRIEPKNPPPPLAFEEWDGLLRIVFLRKNKTIGACFKTSSIIEMVENNYRTWCSQNERMVEEDFDVKSLIDGVLQQCNLQDARASKCGQTEFLSLLHAFHQVGVHFA
+>DIM2|ncbi237631|A0A0D1C927|0.994407412
+MPRAVSAKLSRQHEPSAGLRSGSARSAASSSSSVHASNQNSSATTKNPIFNTDKFGQHILKNPLVAQGIVDKANLKPTDMVLEVGPGTGNLTVRILEKAKKTTVVEMDPRMAAELSKRVQGKPEQRKLDIMLGDFCKTDLPYFDVCISNTPYQISSPLVFKLLSHRPLFRCAILMFQREFALRLIARPGDNLWCRLSANVQLYSKVDHIMKVSRNSFRPPPQVESSVVRITPLNPPPAIPFEEFDGLTRIVFSRRNKTVRASFFDARGVIDMLESNYKTYCAVKEIMPEQGSFADMVKQVLVETGSAENRAAKMDIDDLLTLLAAFHEKGIHFS
+
+```
 
 ## OrthoXML
-The OrthoXML format is a standardized format that is used by many popular orthology prediction tools and databases like OMA, InParanoid, Hieranoid, OrthoMCL, Panther or Roundup.
+The [OrthoXML format](http://www.orthoxml.org/xml/Main.html) is a standardized format that is used by many popular orthology prediction tools and databases like OMA, InParanoid, Hieranoid, OrthoMCL, Panther or Roundup.
 
-### OrthoXML from OMA
+Example: [data/demo/test.main.xml](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.xml)
+
+## Long format
+The long format is a tab delimited file containing 5 columns:
+
+```
+1. geneID
+2. ncbiID
+3. orthoID
+4. var1
+5. var2
+```
+
+Example:
+```
+geneID	ncbiID	orthoID	FAS	traceability
+OG_1017	ncbi272557	NA	NA	0.963660510229
+OG_1017	ncbi176299	A.fabrum@176299@1582	0.99904467475	0.962110129973
+OG_1017	ncbi3702	A.thaliana@3702@252561	0.99420505647	0.970055633243
+OG_1017	ncbi876142	E.intestinalis@876142@Eint_050240	1.0	0.217721321958503
+OG_1017	ncbi9606	H.sapiens@9606@149340	0.9991125988	0.97056087274
+OG_1017	ncbi10090	M.musculus@10090@112934	0.9992383882	0.970475008934
+OG_1017	ncbi586133	N.parisii@586133@NEPG_02124	0.999537811	0.865887168304603
+```
+*\*use `NA` for any missing value!*
+
+## Wide (matrix) format
+A matrix where rows represent genes and columns represent taxa. Each cell in the matrix contains `<orthoID>#<var1>#<var2>`. Absent values is written as `NA`, e.g. `arath_2339_31:248814#NA#0.2`, or `homsa_8_41:119370#NA` or only `NA` (leads to the same result as `NA#NA#NA`).
+
+The header of first column has to be `geneID`. The header of each taxon must have this format `ncbi12345`, in which `12345` is its NCBI taxon ID.
+
+Example:
+```
+geneID	ncbi272557	ncbi176299	ncbi3702	ncbi876142	ncbi9606	ncbi10090	ncbi586133	ncbi4837	ncbi4081	ncbi7668
+OG_1017	NA#NA#0.963660510229	A.fabrum@176299@1582#0.99904467475#0.962110129973	A.thaliana@3702@252561#0.99420505647#0.970055633243	E.intestinalis@876142@Eint_050240#1.0#0.217721321958503	H.sapiens@9606@149340#0.9991125988#0.97056087274	M.musculus@10090@112934#0.9992383882#0.970475008934	N.parisii@586133@NEPG_02124#0.999537811#0.865887168304603	NA#NA#0.969937583896	NA#NA#0.970897505007	NA#NA#0.971396609443
+OG_1019	A.pernix@272557@1942#0.99968773663#1	NA#NA#1	A.thaliana@3702@247509#0.99942067306#1	E.intestinalis@876142@Eint_111470#0.99984830527#0.351918260358449	H.sapiens@9606@131231#0.99941631235#1	M.musculus@10090@72026#0.99942634894#1	N.parisii@586133@NEPG_02025#0.99929028115#0.576080895539263	P.blakesleeanus@4837@2023#0.99942142624#1	S.lycopersicum@4081@15365#0.9997286185#1	S.purpuratus@7668@161#0.999799012#1
+OG_1020	NA#NA#1	NA#NA#1	A.thaliana@3702@243417#0.999920242#1	E.intestinalis@876142@Eint_051570#1.0#0.209834190564059	H.sapiens@9606@106204#0.999839662#1	M.musculus@10090@97389#0.999314626#1	N.parisii@586133@NEPG_00242#0.999879679#0.574228258376227	P.blakesleeanus@4837@12159#0.999973516#1	S.lycopersicum@4081@24239#0.999776104#1	NA#NA#1
+OG_1023	NA#NA#0.871939716429	NA#NA#0.86683810271	NA#NA#0.893358887125	E.intestinalis@876142@Eint_061440#1.0#0.271616002558503	H.sapiens@9606@109429#0.995954221#0.895076764175	M.musculus@10090@68883#0.997224544#0.894784552862	N.parisii@586133@NEPG_02149#0.999997996#0.83226924426614	P.blakesleeanus@4837@1117#0.99875561095#0.892958043873	NA#NA#0.896223430018	S.purpuratus@7668@8192#0.99922606933#0.897926570173
+OG_1024	A.pernix@272557@1694#0.98373085665#0.957890571002	NA#NA#0.956189828978	A.thaliana@3702@253525#0.98362698628#0.964951063327	E.intestinalis@876142@Eint_061350#0.99968588504#0.923773511804587	H.sapiens@9606@149706#0.98325730005#0.965512227736	M.musculus@10090@60168#0.9839481254#0.965416822528	N.parisii@586133@NEPG_02355#0.99625187461#0.222323679187767	P.blakesleeanus@4837@63#0.99872664087#0.964820022573	S.lycopersicum@4081@33226#0.974997601#0.965886415483
+```
+**NOTE: wide format is not suitable for profiles containing paralogs (co-orthologs).*
+
+# How can I generate input files?
+
+## Using HaMStR tool
+The newest version of our ortholog prediction tool [HaMStR](https://github.com/BIONF/HaMStR) can generate  phylogenetic profiles together with domain architecture files for directly uploading into PhyloProfile.
+
+## Using orthoXML output files from OMA
+
+The Orthologous Matrix [OMA](https://omabrowser.org/oma/about/) is one of the most commonly used approaches for ortholog search. OMA provide ortholog groups in orthoXML format for both online database and standalone tool.
+
 PhyloProfile provides basic Python scripts to make use of OrthoXML that is provided by OMA. If you calculate your own orthologous groups via *OMA Standalone* this will add the NCBI taxonomy IDs the generated OrthoXML file. If you want to use the precalculated orthologous groups from *OMA Browser* you can easily download the corresponding OrthoXML files from the command line.
 
-#### OMA Standalone
+### OMA Standalone
 By default, the output of [*OMA Standalone*](http://omabrowser.org/standalone/) does not include the correct `NCBITaxId` (c.f. `data/demo/oma_example.orthoxml`) but rather gives these as `<species name="Dipodomys_ordii" NCBITaxId="-1">`. With `scripts/convert_oma_standalone_orthoxml.py` we provide a basic Python script to enable the use of *OMA Standalone*.
 
 Besides the *OrthoXML* of *OMA Standalone* it only requires a simple, tab-separated mapping-file that maps the species names as generated by *OMA Standalone* to the *NCBI Taxonomy ID*. *OMA Standalone* uses the filenames of the protein sets you put into the `DB` folder as the species names, with `Dipodomys_ordii.fa` being transformed into the species name `Dipodomys_ordii`. An example mapping file should look like this:
@@ -42,79 +126,72 @@ Rattus_norvegicus	10116
 
 To convert the *OrthoXML* of *OMA Standalone* to a PhyloProfile compatible *OrthoXML* you can simply run
 
-`./scripts/convert_oma_standalone_orthoxml.py -x data/demo/oma_example.orthoxml -m data/demo/taxon_mapping_oma_orthoxml.csv > data/demo/oma_example_phyloprofile_compatible.orthoxml`
+`python ./scripts/convert_oma_standalone_orthoxml.py -x data/demo/oma_example.orthoxml -m data/demo/taxon_mapping_oma_orthoxml.csv > data/demo/oma_example_phyloprofile_compatible.orthoxml`
 
-#### OMA Browser
+### OMA Browser
 If you prefer to use precalculated *Hierarchical Orthologous Groups* (HOGs) from the [*OMA Browser*](http://omabrowser.org/oma/home/) you can download your HOGs of interest right away from the commandline. To this end we provide `scripts/get_oma_hogs.py`. The input for this script is a list of *OMA* protein IDs (e.g. `RATNO03710`) or *Uniprot* IDs (e.g. `P53_HUMAN`). The types of IDs can be mixed.
 
 Running
 
-`./scripts/get_oma_hogs.py -i RATNO03709 RATNO03710 RATNO03711 P53_HUMAN`
+`python ./scripts/get_oma_hogs.py -i RATNO03709 RATNO03710 RATNO03711 P53_HUMAN`
 
 will yield a single, merged *OrthoXML* files that contains the four *HOGs* for the corresponding proteins.
 
 ### Other OrthoXML inputs?
-
 PhyloProfile was tested with an example OrthoXML from their website and converted OrthoXML as given by OMA. If it does not work with your XML file, please let us know!
 
-## FASTA format
-Ortholog groups can be stored as a multiple FASTA file. The sequence header has to be formatted as follow:
-```
->geneID|ncbiID|orthoID|var1|var2
-```
-where
-- *geneID* is an unique ID for each ortholog group
-- *ncbiID* is taxonomy ID of taxon contains ortholog (ncbi+taxonID. e.g. ncbi7029, ncbi3702)
-- *orthoID* is ID of ortholog
-- *var1* and *var2* are values for additional layers of information (optional)
-
-For example:
-```
->DIM1|ncbi83332|P9WH07|0.996778465
-MCCTSGCALTIRLLGRTEIRRLAKELDFRPRKSLGQNFVHDANTVRRVVAASGVSRSDLVLEVGPGLGSLTLALLDRGATVTAVEIDPLLASRLQQTVAEHSHSEVHRLTVVNRDVLALRREDLAAAPTAVVANLPYNVAVPALLHLLVEFPSIRVVTVMVQAEVAERLAAEPGSKEYGVPSVKLRFFGRVRRCGMVSPTVFWPIPRVYSGLVRIDRYETSPWPTDDAFRRRVFELVDIAFAQRRKTSRNAFVQWAGSGSESANRLLAASIDPARRGETLSIDDFVRLLRRSGGSDEATSTGRDARAPDISGHASAS
->DIM1|ncbi284812|Q9USU2|0.99994315
-MGKIRVRNNNAASDAEVRNTVFKFNKDFGQHILKNPLVAQGIVDKADLKQSDTVLEVGPGTGNLTVRMLEKARKVIAVEMDPRMAAEITKRVQGTPKEKKLQVVLGDVIKTDLPYFDVCVSNTPYQISSPLVFKLLQQRPAPRAAILMFQREFALRLVARPGDPLYCRLSANVQMWAHVKHIMKVGKNNFRPPPLVESSVVRIEPKNPPPPLAFEEWDGLLRIVFLRKNKTIGACFKTSSIIEMVENNYRTWCSQNERMVEEDFDVKSLIDGVLQQCNLQDARASKCGQTEFLSLLHAFHQVGVHFA
->DIM2|ncbi237631|A0A0D1C927|0.994407412
-MPRAVSAKLSRQHEPSAGLRSGSARSAASSSSSVHASNQNSSATTKNPIFNTDKFGQHILKNPLVAQGIVDKANLKPTDMVLEVGPGTGNLTVRILEKAKKTTVVEMDPRMAAELSKRVQGKPEQRKLDIMLGDFCKTDLPYFDVCISNTPYQISSPLVFKLLSHRPLFRCAILMFQREFALRLIARPGDNLWCRLSANVQLYSKVDHIMKVSRNSFRPPPQVESSVVRITPLNPPPAIPFEEFDGLTRIVFSRRNKTVRASFFDARGVIDMLESNYKTYCAVKEIMPEQGSFADMVKQVLVETGSAENRAAKMDIDDLLTLLAAFHEKGIHFS
-
-```
-
-## Long format
-The long format is a tab delimited file containing 5 columns:
-
-```
-1. geneID
-2. ncbiID # (<ncbi>+taxonID. e.g. ncbi7029, ncbi3702)
-3. orthoID
-4. var1
-5. var2.
-```
-The `geneID` gives the name of the orthologous group or the seed gene to which you searched orthologs to. The `ncbiID` gives the taxon's NCBI taxonomy ID for a given ortholog. `orthoID` gives the sequence-name of the found ortholog and `var1` and `var2` are the values for two additional information layers.
-
-## Wide format
-A matrix where rows represent genes and columns represent taxa. Each cell in the matrix contains `<orthoID>#<var1>#<var2>`. Absent values is written as `NA`, e.g. `arath_2339_31:248814#NA#0.2`, or `homsa_8_41:119370#NA#NA` or only `NA` (leads to the same result as `NA#NA#NA`).
-
-*Note for matrix format*:  the header of first column has to be `geneID`. The header of each taxon must have this format `ncbi12345`, in which `12345` is its NCBI taxon ID.
+## Manually prepare input files
+in [Multi-FASTA](#multi-fasta-format), [long](#long-format) or [wide](#wide-matrix-format) format :)
 
 # Additional input files
 ## Ortholog annotations (e.g. domains)
 
 An additional sequence annotation file/folder can be provided to further enrich the phylogenetic profiles. Since the tool was initially designed to work with protein architecture annotations, the annotation file has to have 6 columns separated by tab:
 ```
-pairID # formatted as groupID#orthologID
-orthologID/seedID
-feature name # pfam domain, smart domain,etc.
-start position
-end position
-weight value # only available for the seed protein
+1. pairID # formatted as geneID#orthologID
+2. orthologID/seedID
+3. feature name # pfam domain, smart domain,etc.
+4. start position
+5. end position
+6. weight value # set as NA if unavailable
 ```
-We provide 2 scripts in `scripts/` folder for converting outputs from **hmmscan** (*hmmscanParser.py*) or **pfamscan** (*pfamscanParser.py*) into PhyloProfile compatible domain files. A HOWTO is described in in `data/demo/README.md`. To keep the consistent IDs with sequences in main input file, please [format the sequence header of FASTA file](##FASTA format)  before using it as input for hmmscan or pfamscan.
+
+Example:
+```
+OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	pfam_DUF5092	5	350	0.66666667
+OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	seg_low complexity regions	178	189	0.16666667
+OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	seg_low complexity regions	296	309	0.16666667
+OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	seg_low complexity regions	313	323	0.16666667
+OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	tmhmm_transmembrane	288	310	0.16666667
+OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	tmhmm_transmembrane	314	336	0.16666667
+OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	pfam_DUF5092	25	311	0.56
+OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	coils_coiled_coil	191	211	0.16
+OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	seg_low complexity regions	295	314	0.14
+OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	seg_low complexity regions	263	272	0.14
+OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	tmhmm_transmembrane	286	308	0.14
+```
+
+Beside accepting domain files generated directly from [HaMStR](https://github.com/BIONF/HaMStR), we also provide 2 python scripts for converting outputs from **hmmscan** or **pfamscan** into PhyloProfile compatible domain files.
+1. Do PFAM annotation by using hmmscan or pfamscan:
+
+	`hmmscan -E 0.001 --noali --domtblout hmmscanOut.txt path_to_Pfam_A_files/Pfam-A.hmm data/demo/test.input.fasta`
+
+	`perl pfamscan.pl -fasta data/demo/test.input.fasta -dir hmmscanOut.txt path_to_Pfam_A_files/ > pfamscanOut.txt`
+
+2. Parse output files into compatible domain files:
+
+	`python ./scripts/hmmscanParser.pl -i hmmscanOut.txt > hmmscanOut.domains`
+
+	`python ./scripts/pfamscanParser.pl -i pfamscanOut.txt > pfamscanOut.domains`
+
+
+**NOTE: Two examples for hmmscan and pfamscan output files can be found in `data/demo/pfamAnno/`. To keep the consistent IDs with sequences in main input file, please [format the sequence header of FASTA file](##multi-fasta format)  before using it as input for hmmscan or pfamscan.*
 
 ## Ortholog FASTA sequences
 
 Sequences in FASTA format can be optionally given. Each taxon has it own multiple FASTA file. The extension of FASTA files is limited with either *.fa*, *.fasta*, *.fas* or *.txt*. The description (header line) of each sequence must have the format `taxonID:sequenceID` (or `taxonID@sequenceID`, `taxonID|sequenceID`), example: **taxon ID** `homsa_8_41`, `H.sapiens`, `H.sapiens@9606`; **sequence ID** `149340`, `Eint_030020`.
 
-If input file is already in [FASTA format](## FASTA format), the sequences will be directly parsed from the main input file.
+*If input file is already in [FASTA format](##multi-fasta-format), the sequences will be directly parsed from the main input file.*
 
 ## User-defined species tree
 PhyloProfile allow users to upload their species tree in order to (1) sort taxa based on their defined tree instead of using NCBI taxonomy common tree, (2) filter input taxa by the taxa present in the species tree.
@@ -160,4 +237,4 @@ ncbiID	fullName	rank	parentID
 where, `2000001` is taxon ID defined by you (be make sure that *20000001* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon (*NOTE: set* `norank` *for* **strain**), `7451` is the already known ID of the next higher rank.
 
 # Examples
-Please take a look at the example files at `/data/demo/test.main.wide`, `/data/demo/test.main.long` or `/data/demo/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `data/demo/domain_files` and `data/demo/fasta_files` you can find examples for the additional ortholog annotations with domains and sequence files in FASTA format.
+Please take a look at the example files at `/data/demo/test.main.fasta`, `/data/demo/test.main.wide`, `/data/demo/test.main.long` or `/data/demo/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `data/demo/domain_files` and `data/demo/fasta_files` you can find examples for the additional ortholog annotations with domains and sequence files in FASTA format.
