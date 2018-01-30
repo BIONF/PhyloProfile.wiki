@@ -1,6 +1,5 @@
 # Table of Contents
 
-   * [Table of Contents](#table-of-contents)
    * [What should be included in my main input?](#what-should-be-included-in-my-main-input)
    * [What kinds of input format does PhyloProfile support?](#what-kinds-of-input-format-does-phyloprofile-support)
       * [Multi-FASTA format](#multi-fasta-format)
@@ -77,7 +76,7 @@ The long format is a tab delimited file containing 5 columns:
 5. var2
 ```
 
-Example:
+Example: [data/demo/test.main.long](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.long)
 ```
 geneID	ncbiID	orthoID	FAS	traceability
 OG_1017	ncbi272557	NA	NA	0.963660510229
@@ -95,7 +94,7 @@ A matrix where rows represent genes and columns represent taxa. Each cell in the
 
 The header of first column has to be `geneID`. The header of each taxon must have this format `ncbi12345`, in which `12345` is its NCBI taxon ID.
 
-Example:
+Example: [data/demo/test.main.wide](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.long)
 ```
 geneID	ncbi272557	ncbi176299	ncbi3702	ncbi876142	ncbi9606	ncbi10090	ncbi586133	ncbi4837	ncbi4081	ncbi7668
 OG_1017	NA#NA#0.963660510229	A.fabrum@176299@1582#0.99904467475#0.962110129973	A.thaliana@3702@252561#0.99420505647#0.970055633243	E.intestinalis@876142@Eint_050240#1.0#0.217721321958503	H.sapiens@9606@149340#0.9991125988#0.97056087274	M.musculus@10090@112934#0.9992383882#0.970475008934	N.parisii@586133@NEPG_02124#0.999537811#0.865887168304603	NA#NA#0.969937583896	NA#NA#0.970897505007	NA#NA#0.971396609443
@@ -130,14 +129,14 @@ Rattus_norvegicus	10116
 
 To convert the *OrthoXML* of *OMA Standalone* to a PhyloProfile compatible *OrthoXML* you can simply run
 
-`python ./scripts/convert_oma_standalone_orthoxml.py -x data/demo/oma_example.orthoxml -m data/demo/taxon_mapping_oma_orthoxml.csv > data/demo/oma_example_phyloprofile_compatible.orthoxml`
+`python ./scripts/convert_oma_standalone_orthoxml.py -x data/demo/oma/oma_example.orthoxml -m data/demo/oma/taxon_mapping_oma_orthoxml.csv > oma_example_phyloprofile_compatible.orthoxml`
 
 ### OMA Browser
 If you prefer to use precalculated *Hierarchical Orthologous Groups* (HOGs) from the [*OMA Browser*](http://omabrowser.org/oma/home/) you can download your HOGs of interest right away from the commandline. To this end we provide `scripts/get_oma_hogs.py`. The input for this script is a list of *OMA* protein IDs (e.g. `RATNO03710`) or *Uniprot* IDs (e.g. `P53_HUMAN`). The types of IDs can be mixed.
 
 Running
 
-`python ./scripts/get_oma_hogs.py -i RATNO03709 RATNO03710 RATNO03711 P53_HUMAN`
+`python ./scripts/get_oma_hogs.py -i data/demo/oma/omaIDs.list`
 
 will yield a single, merged *OrthoXML* files that contains the four *HOGs* for the corresponding proteins.
 
@@ -163,7 +162,7 @@ An additional sequence annotation file/folder can be provided to further enrich 
 6. weight value # set as NA if unavailable
 ```
 
-Example:
+Example: (see domain files in `data/demo/domain_files`)
 ```
 OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	pfam_DUF5092	5	350	0.66666667
 OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	seg_low complexity regions	178	189	0.16666667
@@ -198,12 +197,14 @@ Beside accepting domain files generated directly from [HaMStR](https://github.co
 
 Sequences in FASTA format can be optionally given. Each taxon has it own multiple FASTA file. The extension of FASTA files is limited with either *.fa*, *.fasta*, *.fas* or *.txt*. The description (header line) of each sequence must have the format `taxonID:sequenceID` (or `taxonID@sequenceID`, `taxonID|sequenceID`), example: **taxon ID** `homsa_8_41`, `H.sapiens`, `H.sapiens@9606`; **sequence ID** `149340`, `Eint_030020`.
 
+Demo fasta files can be found in `data/demo/fasta_files`.
+
 *If input file is already in [FASTA format](##multi-fasta-format), the sequences will be directly parsed from the main input file.*
 
 ## User-defined species tree
 PhyloProfile allow users to upload their species tree in order to (1) sort taxa based on their defined tree instead of using NCBI taxonomy common tree, (2) filter input taxa by the taxa present in the species tree.
 
-Input species tree has to be in [newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html) and should not contain singletons(\*). The same as other input files, tree nodes must have **ncbi+taxonID** format.
+Input species tree has to be in [newick format](http://evolution.genetics.washington.edu/phylip/newicktree.html) and *should not contain singletons*(\*). The same as other input files, tree nodes must have **ncbi+taxonID** format.
 
 Example:
 ```
@@ -223,7 +224,7 @@ has two singletons - one on the edge leading from the common ancestor of A & B t
 
 # How PhyloProfile get taxonomy information
 ## Input taxa can be found in NCBI taxonomy database
-PhyloProfile required NCBI taxonomy IDs to work. In all kinds of input, taxonomy IDs must have this format **ncbi+taxonID** (e.g. ncbi7029, ncbi3702). We use those IDs to fetch the complete taxonomy ranks and the corresponding scientific names for input taxa.
+PhyloProfile required NCBI taxonomy IDs to work. In all kinds of input (*except orthoXML*), taxonomy IDs must have this format **ncbi+taxonID** (e.g. ncbi7029, ncbi3702). We use those IDs to fetch the complete taxonomy ranks and the corresponding scientific names for input taxa.
 
 To convert species names into **ncbi+taxonID** format, we provide a function called `Search for NCBI taxonomy IDs`, which can be found in *Function* menu of the tool.
 
@@ -236,12 +237,12 @@ where, `dmp_folder` is the folder where you save dmp files obtained from [ftp://
 ## Input taxa does not exist in NCBI
 If your input taxa are not in the taxonomy file `data/taxonNamesFull.txt`, PhyloProfile will inform users about the missing taxa. There are two possible reasons for this. First, either the missing IDs or the taxonomy file are out-of-date. Second, your taxa are not present in NCBI taxonomy database. In the second case, you have two options to add new taxa to taxonomy file.
 - Using the UI to input manually the missing taxa.
-- Putting the missing taxa into `data/newTaxa.txt` file. By that, PhyloProfile will automatically append the new information into taxonomy file.
+- Putting the missing taxa into `data/newTaxa.txt` file. By that, PhyloProfile will automatically append the new information into taxonomy file. For example:
 ```
 ncbiID	fullName	rank	parentID
 2000001	abcdef	species	3702
 ```
-where, `2000001` is taxon ID defined by you (be make sure that *20000001* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon (*NOTE: set* `norank` *for* **strain**), `7451` is the already known ID of the next higher rank.
+where, `2000001` is taxon ID defined by you (be make sure that *2000001* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon (*NOTE: set* `norank` *for* **strain**), `7451` is the already known ID of the next higher rank.
 
 # Examples
 Please take a look at the example files at `/data/demo/test.main.fasta`, `/data/demo/test.main.wide`, `/data/demo/test.main.long` or `/data/demo/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `data/demo/domain_files` and `data/demo/fasta_files` you can find examples for the additional ortholog annotations with domains and sequence files in FASTA format.
