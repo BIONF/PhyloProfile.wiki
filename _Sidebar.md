@@ -2,17 +2,18 @@
 
 ## Introduction
 
-[[Home]]
+#### [[Home]]
 
-[[Functionality]]
+#### [[Functionality]]
 
-[[Performance Test]]
+#### [[Performance Test]]
 
 ## User Guide
-[[Walkthrough]]
 
-[[Installation]]
+#### [[Walkthrough]]
 
-[[Input Data]]
+#### [[Installation]]
 
-[FAQ & Bugs](https://github.com/BIONF/PhyloProfile/wiki/FAQ-&-Bugs)
+#### [[Input Data]]
+
+#### [FAQ & Bugs](https://github.com/BIONF/PhyloProfile/wiki/FAQ-&-Bugs)
