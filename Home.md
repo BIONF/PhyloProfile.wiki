@@ -1,6 +1,6 @@
-Welcome to *PhyloProfile*, a tool for integrating, visualizing and exploring multi-layered phylogenetic profiles.
-
 [[images/logo.png]]
+
+Welcome to *PhyloProfile*, a tool for integrating, visualizing and exploring multi-layered phylogenetic profiles.
 
 With *PhyloProfile* you can **integrate up to two additional information layers** into the traditional presence/absence phylogenetic profile. With the **support of several kinds of [input formats](https://github.com/BIONF/PhyloProfile/wiki/Input-Data)**, users can choose their best way to prepare the required information for PhyloProfile.
 
@@ -12,7 +12,7 @@ The tool allows **dynamically changing the resolution of the analysis** by subse
 
 All **plots and filtered data can be downloaded** for downstream anaylsis.
 
-[[images/posterSub.png]](https://f1000research.com/posters/6-1782)
+[![](images/posterSub.png)](https://f1000research.com/posters/6-1782)
 [Click for the full PDF version of the poster](https://f1000research.com/posters/6-1782)
 
 If you just want to dive in and try *PhyloProfile*, [there is an online demo version that you can use](https://phyloprofile.shinyapps.io/phyloprofile/). *(Please check the limitation of the online version in the [performance test](https://github.com/BIONF/PhyloProfile/wiki/Performance-test)).*
