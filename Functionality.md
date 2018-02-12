@@ -1,4 +1,14 @@
 
+Table of Contents
+=================
+
+   * [Capability](#capability)
+   * [Dynamic visualization](#dynamic-visualization)
+   * [Dynamic analysis functions](#dynamic-analysis-functions)
+   * [Optional data representation](#optional-data-representation)
+   * [Interoperable output](#interoperable-output)
+   * [More](#more)
+
 # Capability
 **_PhyloProfile_** can **<span style="color:red">dynamically</span>** visualize and **<span style="color:blue">explore</span>** multi-layered phylogenetic profiles.
 
@@ -44,6 +54,8 @@ The phylogenetic profile plots (`Main profile` & `Customized profile`) and analy
 
 In adddition to display the basic information of a protein including the protein ID, the taxon it belongs to and the values of two integrated information layers, _**PhyloProfile**_ is able to represent its FASTA sequence as well as a plot (`Domain architecture plot`) showing the feature architecture comparison between two proteins (seed and ortholog) (*).
 
+[[images/detail_domain_plot.png]]
+
 _(*) if only the architecture of selected protein is present, the `Domain architecture plot` will show only the domain annotation for that protein._
 
 # Interoperable output
@@ -53,4 +65,4 @@ All plots generated in _**PhyloProfile**_ can be exported as PDF files.
 Filtered data of `Main profile` and `Customized profile` can be downloaded for further downstream analysis, e.g. phylogenomic tree reconstruction or metabolic pathway reconstruction.
 
 # More
-Read <a href="http://bionf.github.io/PhyloProfile/slides/#/" target="_blank">the walkthrough slides</a> to explore the functionality of *PhyloProfile*.
+Read <a href="http://bionf.github.io/PhyloProfile/slides/#/" target="_blank">the walkthrough slides</a> to explore the full functionality of *PhyloProfile*.
