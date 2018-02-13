@@ -9,6 +9,7 @@ There are some known reasons why *PhyloProfile* might give you an error message.
   * [Error: no rows to aggregate](#error-no-rows-to-aggregate)
   * [Error: second argument must be a list](#error-second-argument-must-be-a-list)
   * [Error in if: missing value where TRUE/FALSE needed](#error-in-if-missing-value-where-truefalse-needed)
+  * [Plots keep refreshing constantly](#plots keep refreshing constantly)
 - [Errors by showing Point\'s info](#errors-by-showing-points-info)
   * [Error: argument is of length zero](#error-argument-is-of-length-zero)
 - [Errors by plotting domain architecture](#errors-by-plotting-domain-architecture)
@@ -49,6 +50,9 @@ Please check if any of input genes are absent in all taxa, i.e. the complete row
 This happens if we fail to fetch the taxonomy information. This problem is mostly caused by missing taxonomy information in one/some of the new input taxa and it leads to am empty row in the `data/taxonomyMatrix.txt` file.
 One solution could be: remove `data/idList.txt`, `data/rankList.txt` and `data/taxonomyMatrix.txt` files -> restart the tool  -> those taxonomy info files will be reset.
 Since the validity of taxon IDs are now being checked before processing, this error shouldn't be exist any more. However, if it happens to you, please let us know.
+
+## Plots keep refreshing constantly
+Due to unknown reasons, sometimes the profile (normally with customized profile) will keep refreshing constantly when you change the *"% of present taxa"*. In this case, we recommend you to turn off the _**Auto update plot**_ function (*on bottom left of the parameter panel*) until we find a better solution.
 
 # Errors by showing Point's info
 ## Error: argument is of length zero
