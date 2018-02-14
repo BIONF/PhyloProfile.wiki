@@ -16,4 +16,4 @@
 
 **[[Input Data]]**
 
-**[FAQ & Bugs](https://github.com/BIONF/PhyloProfile/wiki/FAQ-&-Bugs)**
+**[[FAQ]]**
