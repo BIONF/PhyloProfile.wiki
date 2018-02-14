@@ -2,14 +2,14 @@
 Table of Contents
 =================
 
-   * [Capability](#capability)
+   * [Why using PhyloProfile?](#why-using-phyloprofile-?)
    * [Dynamic visualization](#dynamic-visualization)
    * [Dynamic analysis functions](#dynamic-analysis-functions)
    * [Optional data representation](#optional-data-representation)
    * [Interoperable output](#interoperable-output)
    * [More](#more)
 
-# Capability
+# Why using PhyloProfile?
 **_PhyloProfile_** can **<span style="color:red">dynamically</span>** visualize and **<span style="color:blue">explore</span>** multi-layered phylogenetic profiles.
 
 **Two addtional layers of information** can be integrated into a presence/absence phylogenetic profile could be any comparable value between seed protein and its ortholog, e.g. sequence similarity, domain architecture similarity, semantic similartiy of Gene Ontology terms, taxonomic distances, 3D structure similarity, etc.
