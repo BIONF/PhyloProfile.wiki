@@ -1,5 +1,4 @@
 # Table of Contents
-
    * [What should be included in my main input?](#what-should-be-included-in-my-main-input)
    * [What kinds of input format does PhyloProfile support?](#what-kinds-of-input-format-does-phyloprofile-support)
       * [Multi-FASTA format](#multi-fasta-format)
@@ -7,17 +6,17 @@
       * [Long format](#long-format)
       * [Wide (matrix) format](#wide-matrix-format)
    * [How can I generate input files?](#how-can-i-generate-input-files)
-      * [Using HaMStR tool](#using-hamstr-tool)
       * [Using orthoXML output files from OMA](#using-orthoxml-output-files-from-oma)
          * [OMA Standalone](#oma-standalone)
          * [OMA Browser](#oma-browser)
          * [Other OrthoXML inputs?](#other-orthoxml-inputs)
+      * [Using HaMStR tool](#using-hamstr-tool)
       * [Manually prepare input files](#manually-prepare-input-files)
    * [Additional input files](#additional-input-files)
       * [Ortholog annotations (e.g. domains)](#ortholog-annotations-eg-domains)
       * [Ortholog FASTA sequences](#ortholog-fasta-sequences)
       * [User-defined species tree](#user-defined-species-tree)
-   * [How PhyloProfile get taxonomy information](#how-phyloprofile-get-taxonomy-information)
+   * [How PhyloProfile retrieves taxonomy information](#how-phyloprofile-retrieves-taxonomy-information)
       * [Input taxa can be found in NCBI taxonomy database](#input-taxa-can-be-found-in-ncbi-taxonomy-database)
       * [Input taxa does not exist in NCBI](#input-taxa-does-not-exist-in-ncbi)
    * [Examples](#examples)
@@ -107,9 +106,6 @@ OG_1024	A.pernix@272557@1694#0.98373085665#0.957890571002	NA#NA#0.956189828978	A
 
 # How can I generate input files?
 
-## Using HaMStR tool
-The newest version of our ortholog prediction tool [HaMStR](https://github.com/BIONF/HaMStR) can generate  phylogenetic profiles together with domain architecture files for directly uploading into PhyloProfile.
-
 ## Using orthoXML output files from OMA
 
 The Orthologous Matrix [OMA](https://omabrowser.org/oma/about/) is one of the most commonly used approaches for ortholog search. OMA provide ortholog groups in orthoXML format for both online database and standalone tool.
@@ -132,7 +128,7 @@ To convert the *OrthoXML* of *OMA Standalone* to a PhyloProfile compatible *Orth
 `python ./scripts/convert_oma_standalone_orthoxml.py -x data/demo/oma/oma_example.orthoxml -m data/demo/oma/taxon_mapping_oma_orthoxml.csv > oma_example_phyloprofile_compatible.orthoxml`
 
 ### OMA Browser
-If you prefer to use precalculated *Hierarchical Orthologous Groups* (HOGs) from the [*OMA Browser*](http://omabrowser.org/oma/home/) you can download your HOGs of interest right away from the commandline. To this end we provide `scripts/get_oma_hogs.py`. The input for this script is a list of *OMA* protein IDs (e.g. `RATNO03710`) or *Uniprot* IDs (e.g. `P53_HUMAN`). The types of IDs can be mixed.
+If you prefer to use precalculated *Hierarchical Orthologous Groups* (HOGs) from the [*OMA Browser*](http://omabrowser.org/oma/home/) you can download your HOGs of interest right away from the commandline. To this end we provide `scripts/get_oma_hogs.py`, which can connect to the online OMA Databse and outputs the required information in compatible format for PhyloProfile. The input for this script is a list of *OMA* protein IDs (e.g. `RATNO03710`) or *Uniprot* IDs (e.g. `P53_HUMAN`). The types of IDs can be mixed.
 
 Running
 
@@ -142,6 +138,9 @@ will yield a single, merged *OrthoXML* files that contains the four *HOGs* for t
 
 ### Other OrthoXML inputs?
 PhyloProfile was tested with an example OrthoXML from their website and converted OrthoXML as given by OMA. If it does not work with your XML file, please let us know!
+
+## Using HaMStR tool
+The newest version of our ortholog prediction tool [HaMStR](https://github.com/BIONF/HaMStR) can generate  phylogenetic profiles together with domain architecture files for directly uploading into PhyloProfile.
 
 ## Manually prepare input files
 in [Multi-FASTA](#multi-fasta-format), [long](#long-format) or [wide](#wide-matrix-format) format :)
@@ -177,7 +176,7 @@ OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	seg_low com
 OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	tmhmm_transmembrane	286	308	0.14
 ```
 
-Beside accepting domain files generated directly from [HaMStR](https://github.com/BIONF/HaMStR), we also provide 2 python scripts for converting outputs from **hmmscan** or **pfamscan** into PhyloProfile compatible domain files.
+We provide 2 python scripts for converting outputs from **hmmscan** or **pfamscan** into PhyloProfile compatible domain files.
 1. Do PFAM annotation by using hmmscan or pfamscan:
 
 	`hmmscan -E 0.001 --noali --domtblout hmmscanOut.txt path_to_Pfam_A_files/Pfam-A.hmm data/demo/test.input.fasta`
@@ -192,6 +191,8 @@ Beside accepting domain files generated directly from [HaMStR](https://github.co
 
 
 **NOTE: Two examples for hmmscan and pfamscan output files can be found in `data/demo/pfamAnno/`. To keep the consistent IDs with sequences in main input file, please [format the sequence header of FASTA file](##multi-fasta format)  before using it as input for hmmscan or pfamscan.*
+
+Aside from that, PhyloProfile also accepts the domain files generated directly from [HaMStR](https://github.com/BIONF/HaMStR).
 
 ## Ortholog FASTA sequences
 
@@ -222,7 +223,7 @@ has two singletons - one on the edge leading from the common ancestor of A & B t
 
 [(reference)](http://blog.phytools.org/2013/06/robust-newick-tree-reader.html)
 
-# How PhyloProfile get taxonomy information
+# How PhyloProfile retrieves taxonomy information
 ## Input taxa can be found in NCBI taxonomy database
 PhyloProfile required NCBI taxonomy IDs to work. In all kinds of input (*except orthoXML*), taxonomy IDs must have this format **ncbi+taxonID** (e.g. ncbi7029, ncbi3702). We use those IDs to fetch the complete taxonomy ranks and the corresponding scientific names for input taxa.
 

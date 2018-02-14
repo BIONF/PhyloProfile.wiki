@@ -2,12 +2,12 @@
 Table of Contents
 =================
 
-   * [Why using PhyloProfile?](#why-using-phyloprofile-?)
-   * [Dynamic visualization](#dynamic-visualization)
-   * [Dynamic analysis functions](#dynamic-analysis-functions)
-   * [Optional data representation](#optional-data-representation)
-   * [Interoperable output](#interoperable-output)
-   * [More](#more)
+* [Why using PhyloProfile?](#why-using-phyloprofile)
+* [Dynamic visualization](#dynamic-visualization)
+* [Dynamic analysis functions](#dynamic-analysis-functions)
+* [Optional data representation](#optional-data-representation)
+* [Interoperable output](#interoperable-output)
+* [More](#more)
 
 # Why using PhyloProfile?
 **_PhyloProfile_** can **<span style="color:red">dynamically</span>** visualize and **<span style="color:blue">explore</span>** multi-layered phylogenetic profiles.
@@ -18,15 +18,15 @@ Table of Contents
 
 Users can:
 
-- dynamically **change the resolution of the analysis** from invidual species to entire classes or phyla by collapsing the input taxa into higher systematic rank (*).
+- dynamically **change the resolution of the analysis** from invidual species to phyla or entire kingdoms by collapsing the input taxa into higher systematic rank (*).
 - dynamically **filter data** by applying different thresholds to the integrated information.
 - dynamically **modify the apperance of profile** with diverse plot configuration options.
 
-_(*) PhyloProfile is able to represent co-orthologs (in-paralogs), if the working taxonomic rank is the deepest one can be found in the input taxa._
+_(*) PhyloProfile is able to represent co-orthologs (in-paralogs), if the working taxonomic rank is the deepest one (e.g. strain or species) can be found in the input taxa._
 
 Users can visualize the complete profile (`Main profile`) or only a subset of genes and taxa for a detailed study (`Customized profile`).
 
-Besides, PhyloProfile's UI will be automatically varied according to user's input files, such as the names of two additional information layers or list of input taxa.
+Besides, PhyloProfile's interface will be automatically varied according to user's input files, such as the names of two additional information layers or list of input taxa.
 
 # Dynamic analysis functions
 
@@ -42,7 +42,7 @@ Implemented with interactive ability, _**PhyloProfile**_ provides several useful
 
 3. **Core gene identification**: find genes that are shared in all selected taxa. The core gene set can be used for e.g. phylogenetic tree reconstruction.
 
-4. **Distribution analysis**: from the distribution of the values of two integrated information layers and the percentage taxa summerized at the choosen taxonomic rank, users can decide a reasonable filtering threshold.
+4. **Distribution analysis**: from the distribution of the values of two integrated information layers and the percentage taxa summarize at the choosen taxonomic rank, users can decide a reasonable filtering threshold.
 
 [[images/func_distribution.png]]
 
