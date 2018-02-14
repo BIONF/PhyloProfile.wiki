@@ -1,4 +1,5 @@
 # Table of Contents
+
    * [What should be included in my main input?](#what-should-be-included-in-my-main-input)
    * [What kinds of input format does PhyloProfile support?](#what-kinds-of-input-format-does-phyloprofile-support)
       * [Multi-FASTA format](#multi-fasta-format)
@@ -14,7 +15,7 @@
       * [Manually prepare input files](#manually-prepare-input-files)
    * [Additional input files](#additional-input-files)
       * [Ortholog annotations (e.g. domains)](#ortholog-annotations-eg-domains)
-      * [Ortholog FASTA sequences](#ortholog-fasta-sequences)
+      * [Amino acid sequences (in FASTA format)](#amino-acid-sequences-in-fasta-format)
       * [User-defined species tree](#user-defined-species-tree)
    * [How PhyloProfile retrieves taxonomy information](#how-phyloprofile-retrieves-taxonomy-information)
       * [Input taxa can be found in NCBI taxonomy database](#input-taxa-can-be-found-in-ncbi-taxonomy-database)
@@ -185,20 +186,22 @@ We provide 2 python scripts for converting outputs from **hmmscan** or **pfamsca
 
 2. Parse output files into compatible domain files:
 
-	`python ./scripts/hmmscanParser.pl -i hmmscanOut.txt > hmmscanOut.domains`
+	`python ./scripts/hmmscanParser.py -i hmmscanOut.txt > hmmscanOut.domains`
 
-	`python ./scripts/pfamscanParser.pl -i pfamscanOut.txt > pfamscanOut.domains`
+	`python ./scripts/pfamscanParser.py -i pfamscanOut.txt > pfamscanOut.domains`
 
 
 **NOTE: Two examples for hmmscan and pfamscan output files can be found in `data/demo/pfamAnno/`. To keep the consistent IDs with sequences in main input file, please [format the sequence header of FASTA file](##multi-fasta format)  before using it as input for hmmscan or pfamscan.*
 
 Aside from that, PhyloProfile also accepts the domain files generated directly from [HaMStR](https://github.com/BIONF/HaMStR).
 
-## Ortholog FASTA sequences
+## Amino acid sequences (in FASTA format)
 
-Sequences in FASTA format can be optionally given. Each taxon has it own multiple FASTA file. The extension of FASTA files is limited with either *.fa*, *.fasta*, *.fas* or *.txt*. The description (header line) of each sequence must have the format `taxonID:sequenceID` (or `taxonID@sequenceID`, `taxonID|sequenceID`), example: **taxon ID** `homsa_8_41`, `H.sapiens`, `H.sapiens@9606`; **sequence ID** `149340`, `Eint_030020`.
+Sequences in FASTA format can be optionally given to `FASTA config` menu in the `Input and settings` page of PhyloProfile. There are two options for submitting the FASTA files:
+1. You can input a *concatenated file* containing all sequences of genes that are present in the phylogenetic profile.
+2. If each taxon has it own multiple FASTA file, you can give the path to the folder containing those FASTA files. The extension of FASTA files is limited with either *.fa*, *.fasta*, *.fas* or *.txt*. The description (header line) of each sequence must have the format `taxonID:sequenceID`, `taxonID@sequenceID`, or `taxonID|sequenceID` (for example: _homsa_8_41:149340_,  _H.sapiens@9606@46172_, _H.sapiens|HUMAN_124_; where _homsa_8_41_, _H.sapiens@9606_ and _H.sapiens_ are `taxonIDs` and _149340_, _Eint_030020_ are `sequenceIDs`.
 
-Demo fasta files can be found in `data/demo/fasta_files`.
+For both cases, **the FASTA header of each sequence has to be the same as the sequence name showing in the input profile**. Demo fasta files can be found in `data/demo/fasta_files`.
 
 *If input file is already in [FASTA format](##multi-fasta-format), the sequences will be directly parsed from the main input file.*
 

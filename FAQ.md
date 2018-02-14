@@ -51,8 +51,8 @@ This happens if we fail to fetch the taxonomy information. This problem is mostl
 One solution could be: remove `data/idList.txt`, `data/rankList.txt` and `data/taxonomyMatrix.txt` files -> restart the tool  -> those taxonomy info files will be reset.
 Since the validity of taxon IDs are now being checked before processing, this error shouldn't be exist any more. However, if it happens to you, please let us know.
 
-## Plots keep refreshing constantly
-Due to unknown reasons, sometimes the profile (normally with customized profile) will keep refreshing constantly when you change the *"% of present taxa"*. In this case, we recommend you to turn off the _**Auto update plot**_ function (*on bottom left of the parameter panel*) until we find a better solution.
+## Why do the customized profile keep refreshing after changing the "% of present taxa"?
+This can happen when changing the threshold while the plot is refreshing. You can avoid this problem by unchecking the _**Auto update plot**_ button (*on bottom left of the parameter panel*). We are working on the bug fix.
 
 # Errors by showing Point's info
 ## Error: argument is of length zero
