@@ -191,7 +191,7 @@ We provide 2 python scripts for converting outputs from **hmmscan** or **pfamsca
 	`python ./scripts/pfamscanParser.py -i pfamscanOut.txt > pfamscanOut.domains`
 
 
-**NOTE: Two examples for hmmscan and pfamscan output files can be found in `data/demo/pfamAnno/`. To keep the consistent IDs with sequences in main input file, please [format the sequence header of FASTA file](##multi-fasta format)  before using it as input for hmmscan or pfamscan.*
+**NOTE: Two examples for hmmscan and pfamscan output files can be found in `data/demo/pfamAnno/`. To keep the consistent IDs with sequences in main input file, please [format the sequence header of FASTA file](#multi-fasta format)  before using it as input for hmmscan or pfamscan.*
 
 Aside from that, PhyloProfile also accepts the domain files generated directly from [HaMStR](https://github.com/BIONF/HaMStR).
 
