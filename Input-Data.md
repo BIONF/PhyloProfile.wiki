@@ -135,7 +135,7 @@ Running
 
 `python ./scripts/get_oma_hogs.py -i data/demo/oma/omaIDs.list`
 
-will yield a single, merged *OrthoXML* files that contains the four *HOGs* for the corresponding proteins.
+will yield one single, merged *OrthoXML* files that contains the *HOGs* for the corresponding proteins and a multi-fasta file that contains sequences for all proteins.
 
 ### Other OrthoXML inputs?
 PhyloProfile was tested with an example OrthoXML from their website and converted OrthoXML as given by OMA. If it does not work with your XML file, please let us know!

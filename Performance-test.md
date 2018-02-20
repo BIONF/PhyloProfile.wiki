@@ -1,22 +1,17 @@
-We checked the performance of PhyloProfile using several datasets.
+We checked the performance of PhyloProfile with increasing data size.
 
-## Standalone Version
-Starting from a phylogenetic profile of **1605 Microsporidia** proteins across **489 species** resulting in a data matrix with **784.845 cells**. We then analysed partitions of increasing size of this data and monitored the time to load and visualize the data. In case 1, we kept the number of taxa the same and reduced the number of genes. In case 2, we kept the number of genes and reduce the number of taxa.
+In brief, the **time required for both importing and plotting the full data** (Figure 1), and **RAM usage** (Figure 2) scales linearly with the size of the data matrix. Plotting of the first 30 genes (default setting; cf point 2. below) is independent of the data size. The phylogenetic profile of a moderate sized data set comprising  200 genes and 200 species (40,000 cells) takes about 10 seconds to display, both on the standalone version and on the online version.
 
-The calculated running times for each data set are depicted in Figure 1.
+In detail, we assessed the performance of PhyloProfile on a locally installed version using a Macbook Pro CPU core i7 2.8ghz, 8gb ram. As test data served the phylogenetic profiles of **1,605 microsporidian proteins** across **489 species**. The full data matrix comprises **784,845 cells**. It takes about _70 seconds to load_ the data and about _180 seconds to plot_ the entire matrix. We then reduced the data matrix stepwise by either considering fewer genes (Fig. 1a) or fewer taxa (Fig. 1b), and measured the time to upload and plot the data.
 
-[[images/benchmark1.jpg]]
-*Figure 1. Running times for different data sets, which either have the same number of taxa (a) or the same number of proteins (b). Yellow line is the time for reading and processing input file. Red line is the time for plotting the first 30 genes (default number of genes for the initial profile plot). Green line is the total time for obtaining the profile of full set of sequences.*
+![](images/benchmark1.jpg)
+*Figure 1. The running time of PhyloProfile for uploading (yellow) and plotting phylogenetic profiles of all (green) or the first 30 genes (red) scales linearly with data size. (a) Running time as a function of number of genes analyzed. (b) Running time as a function of number of taxa analyzed.*
 
-The time required for both importing and plotting the full data scales linearly with the input data size. Plotting of the first 30 genes is independent for the data size.
+The results indicate that PhyloProfile facilitates a reasonably quick interactive exploration of the data for data comprising up to a few hundreds of genes and taxa. We trust that this will be sufficient for the vast majority of applications, as we expect that a typical user will be interested in exploring phylogenetic profiles of gene sets representing, e.g. one ore few KEGG pathways. However, the analysis of substantially larger data is also possible, and the option to extract subsets of interest via the customized profile option allows to streamline and speed up the analysis.
 
-[[images/benchmark2.jpg]]
-*Figure 2. Memory usage for different data sets, which either have the same number of taxa (a) or the same number of proteins (b). PhyloProfile needs about 260MB of RAM for starting. Depend on the number of proteins and genes, the required memory will be increased.*
+![](images/benchmark2.jpg)
+*Figure 2. RAM usage during data display increases linearly as the data matrix grows. (a) RAM usage as a function of number of genes analyzed, and (b) as a function of the number of taxa analyzed.*
 
-Figure 2 shows the RAM usage for the same test data sets used above. The performance was assessed on a locally installed version using a Macbook Pro cpu core i7 2.8ghz, 8gb ram.
+<br>
 
-## Online Version
-
-Note, this trend is also the same for the online version running on the shinyapps.io webserver. We were able to read and plot data with **up to a matrix size of 200.000 cells**. However, the time for reading and processing input file is slightly slower (3-10 seconds) while the time to plot the data is comparable to that of the standalone version. For the matrix which has 400.000 data points, it needed up to 50 seconds (1,5 time slower than the standalone version) to read and was unable to plot the full gene set. The app kept disconnecting with the server and trying to re-establish again until it really disconnected. However, for plotting the first 30 genes, the online tool also needed only 4 second, the same as the standalone version.
-
-We would like to stress that the online version runs on the shiny server that is provided as a service to the community by RStudio Inc. . We have no influence on this server, and thus **the online version is meant only for small scale analyses**.
+The online version of PhyloProfile currently runs on the [shinyapps.io webserver](https://www.shinyapps.io) that is provided as a service to the community by RStudio Inc. The performance of the online version is comparable to the standalone version with respect to speed of data upload and plotting of the profiles. However, we would like to emphasize that the online version is meant for small to moderate size analyses. Still, we could upload and plot data up to a matrix size of *200.000 cells*. With larger data sets, the server starts disconnecting. For a regular use of PhyloProfile with larger data sets, we encourage the user to download and install PhyloProfile locally, which is straightforward even to uninitiated users, and we provide an installation guide online.

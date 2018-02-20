@@ -1,4 +1,4 @@
-[[images/logo.png]]
+![](images/logo.png)
 
 Welcome to *PhyloProfile*, a tool for integrating, visualizing and exploring multi-layered phylogenetic profiles.
 
