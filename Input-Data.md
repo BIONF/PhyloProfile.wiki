@@ -7,7 +7,7 @@
       * [Long format](#long-format)
       * [Wide (matrix) format](#wide-matrix-format)
    * [How can I generate input files?](#how-can-i-generate-input-files)
-      * [Using orthoXML output files from OMA](#using-orthoxml-output-files-from-oma)
+      * [Using output files from OMA](#using-output-files-from-oma)
          * [OMA Standalone](#oma-standalone)
          * [OMA Browser](#oma-browser)
          * [Other OrthoXML inputs?](#other-orthoxml-inputs)
@@ -107,11 +107,11 @@ OG_1024	A.pernix@272557@1694#0.98373085665#0.957890571002	NA#NA#0.956189828978	A
 
 # How can I generate input files?
 
-## Using orthoXML output files from OMA
+## Using output files from OMA
 
 The Orthologous Matrix [OMA](https://omabrowser.org/oma/about/) is one of the most commonly used approaches for ortholog search. OMA provide ortholog groups in orthoXML format for both online database and standalone tool.
 
-PhyloProfile provides basic Python scripts to make use of OrthoXML that is provided by OMA. If you calculate your own orthologous groups via *OMA Standalone* this will add the NCBI taxonomy IDs the generated OrthoXML file. If you want to use the precalculated orthologous groups from *OMA Browser* you can easily download the corresponding OrthoXML files from the command line.
+PhyloProfile provides basic Python scripts to make use of ortholog output that is provided by OMA. If you calculate your own orthologous groups via *OMA Standalone* this will add the NCBI taxonomy IDs to the generated OrthoXML file. If you want to use the precalculated orthologous groups from *OMA Browser* you can easily download the corresponding files from the command line.
 
 ### OMA Standalone
 By default, the output of [*OMA Standalone*](http://omabrowser.org/standalone/) does not include the correct `NCBITaxId` (c.f. `data/demo/oma/oma_example.orthoxml`) but rather gives these as `<species name="Dipodomys_ordii" NCBITaxId="-1">`. With `scripts/convert_oma_standalone_orthoxml.py` we provide a basic Python script to enable the use of *OMA Standalone*.
@@ -129,13 +129,18 @@ To convert the *OrthoXML* of *OMA Standalone* to a PhyloProfile compatible *Orth
 `python ./scripts/convert_oma_standalone_orthoxml.py -x data/demo/oma/oma_example.orthoxml -m data/demo/oma/taxon_mapping_oma_orthoxml.csv > oma_example_phyloprofile_compatible.orthoxml`
 
 ### OMA Browser
-If you prefer to use precalculated *Hierarchical Orthologous Groups* (HOGs) from the [*OMA Browser*](http://omabrowser.org/oma/home/) you can download your HOGs of interest right away from the commandline. To this end we provide `scripts/get_oma_hogs.py`, which can connect to the online OMA Databse and outputs the required information in compatible format for PhyloProfile. The input for this script is a list of *OMA* protein IDs (e.g. `RATNO03710`) or *Uniprot* IDs (e.g. `P53_HUMAN`). The types of IDs can be mixed.
+If you prefer to use precalculated *Orthologous Pairs* (PAIRs), *Orthologoup Groups" (OGs) or *Hierarchical Orthologous Groups* (HOGs) from the [*OMA Browser*](http://omabrowser.org/oma/home/) you can download them right away from the commandline. To this end we provide `scripts/get_oma_browser.py`, which can connect to the online OMA Databse and outputs the required information in compatible format for PhyloProfile. The input for this script is a list of *OMA* protein IDs (e.g. `RATNO03710`) or *Uniprot* IDs (e.g. `P53_HUMAN`). The types of IDs can be mixed.
 
 Running
 
-`python ./scripts/get_oma_hogs.py -i data/demo/oma/omaIDs.list`
+`python ./scripts/get_oma_browser.py -i data/demo/oma/omaIDs.list -t PAIR`
 
-will yield one single, merged *OrthoXML* files that contains the *HOGs* for the corresponding proteins and a multi-fasta file that contains sequences for all proteins.
+*(replace -t PAIR by -t OG or -t HOG for getting OGs or HOGs instead of PAIRs.)*
+
+will yield 3 input files for *PhyloProfile*:
+- `omaIDs.list.phyloprofile`: the main file contains phylogenetic profile for query proteins.
+- `omaIDs.list.fa`: multi-fasta file that contains sequences for all proteins.
+- `omaIDs.list.domains`: the domain annotation file fetched from OMA for those orthologous proteins.
 
 ### Other OrthoXML inputs?
 PhyloProfile was tested with an example OrthoXML from their website and converted OrthoXML as given by OMA. If it does not work with your XML file, please let us know!
