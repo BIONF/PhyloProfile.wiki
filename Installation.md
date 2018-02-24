@@ -28,3 +28,5 @@ Converting *OrthoXML* files to an input that works with *PhyloProfile* is right 
 - [`BeautifulSoup4`](https://pypi.python.org/pypi/beautifulsoup4)
 
 These can be installed with `pip install bs4` and `pip install lxml`.
+
+If you want to use `scripts/get_oma_browser.py` to get OMA Orthologous Proteins from OMA Browser, you need to install the [Core API Library](https://github.com/core-api/python-client) with `pip install coreapi`.
