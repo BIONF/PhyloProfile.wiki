@@ -142,6 +142,8 @@ will yield 3 input files for *PhyloProfile*:
 - `omaIDs.list.fa`: multi-fasta file that contains sequences for all proteins.
 - `omaIDs.list.domains`: the domain annotation file fetched from OMA for those orthologous proteins.
 
+**NOTE: the `get_oma_browser.py`script requires the Core API Library to work. You can install it with the command `pip install coreapi`.*
+
 ### Other OrthoXML inputs?
 PhyloProfile was tested with an example OrthoXML from their website and converted OrthoXML as given by OMA. If it does not work with your XML file, please let us know!
 
