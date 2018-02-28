@@ -139,7 +139,7 @@ Running
 
 will yield 3 input files for *PhyloProfile*:
 - `omaIDs.list.phyloprofile`: the main file contains phylogenetic profile for query proteins.
-- `omaIDs.list.fa`: multi-fasta file that contains sequences for all proteins.
+- `omaIDs.list.fa`: multi-fasta file contains sequences for all proteins.
 - `omaIDs.list.domains`: the domain annotation file fetched from OMA for those orthologous proteins.
 
 **NOTE: the `get_oma_browser.py`script requires the Core API Library to work. You can install it with the command `pip install coreapi`.*
