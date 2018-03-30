@@ -43,7 +43,7 @@ Implemented with interactive ability, _**PhyloProfile**_ provides several useful
 
 3. **Core gene identification**: find genes that are shared in all selected taxa. The core gene set can be used for e.g. phylogenetic tree reconstruction.
 
-4. **Distribution analysis**: from the distribution of the values of two integrated information layers and the percentage taxa summarize at the choosen taxonomic rank, users can decide a reasonable filtering threshold.
+4. **Distribution analysis**: from the distribution of the values of two integrated information layers and the percentage taxa summarize at the chosen taxonomic rank, users can decide a reasonable filtering threshold.
 
 [[images/func_distribution.png]]
 
