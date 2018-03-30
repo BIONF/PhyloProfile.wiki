@@ -69,7 +69,7 @@ _(*) if only the architecture of the selected protein is present, the `Domain ar
 
 All plots generated in _**PhyloProfile**_ can be exported as PDF files.
 
-Filtered data of `Main profile` and `Customized profile` can be downloaded as a list and multi-fasta file for further downstream analysis, e.g. phylogenomic tree reconstruction or metabolic pathway reconstruction.
+Filtered data of `Main profile` and `Customized profile` can be downloaded as a list and multi-fasta file for further downstream inspection, e.g. phylogenomic tree reconstruction or metabolic pathway analysis.
 
 # More
 Read <a href="http://bionf.github.io/PhyloProfile/slides/#/" target="_blank">the walkthrough slides</a> to explore the full functionality of *PhyloProfile*.
