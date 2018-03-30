@@ -33,7 +33,7 @@ Besides, PhyloProfile's interface will be automatically varied according to user
 
 Implemented with interactive ability, _**PhyloProfile**_ provides several useful functions for analyzing phylogenetic profiles.
 
-1. **Profile clustering**: cluster genes arccording to the distance of their phylogenetic profiles in order to bring similar profiles together. The similarity of profiles can indicate the novel functional relation between proteins.
+1. **Profile clustering**: cluster genes according to the distance of their phylogenetic profiles in order to bring similar profiles together. The similarity of profiles can indicate the novel functional relation between proteins.
 
 [[images/func_cluster.jpg]]
 
