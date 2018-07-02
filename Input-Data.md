@@ -129,6 +129,8 @@ To convert the *OrthoXML* of *OMA Standalone* to a PhyloProfile compatible *Orth
 `python ./scripts/convert_oma_standalone_orthoxml.py -x data/demo/oma/oma_example.orthoxml -m data/demo/oma/taxon_mapping_oma_orthoxml.csv > oma_example_phyloprofile_compatible.orthoxml`
 
 ### OMA Browser
+****From v0.3.0 you can directly upload list of OMA IDs or Uniprot IDs into PhyloProfile as a supported input format. The obtained OMA data can be optionally downloaded for later use.***
+
 If you prefer to use precalculated *Orthologous Pairs* (PAIRs), *Orthologoup Groups" (OGs) or *Hierarchical Orthologous Groups* (HOGs) from the [*OMA Browser*](http://omabrowser.org/oma/home/) you can download them right away from the commandline. To this end we provide `scripts/get_oma_browser.py`, which can connect to the online OMA Databse and outputs the required information in compatible format for PhyloProfile. The input for this script is a list of *OMA* protein IDs (e.g. `RATNO03710`) or *Uniprot* IDs (e.g. `P53_HUMAN`). The types of IDs can be mixed.
 
 Running
