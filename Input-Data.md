@@ -66,14 +66,14 @@ The [OrthoXML format](http://www.orthoxml.org/xml/Main.html) is a standardized f
 Example: [data/demo/test.main.xml](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.xml)
 
 ## Long format
-The long format is a tab delimited file containing 5 columns:
+The long format is a tab delimited file containing up to 5 columns:
 
 ```
 1. geneID
 2. ncbiID
 3. orthoID
-4. var1
-5. var2
+4. var1 (optional)
+5. var2 (optional)
 ```
 
 Example: [data/demo/test.main.long](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.long)
