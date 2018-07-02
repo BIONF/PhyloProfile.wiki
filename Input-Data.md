@@ -87,7 +87,7 @@ OG_1017	ncbi9606	H.sapiens@9606@149340	0.9991125988	0.97056087274
 OG_1017	ncbi10090	M.musculus@10090@112934	0.9992383882	0.970475008934
 OG_1017	ncbi586133	N.parisii@586133@NEPG_02124	0.999537811	0.865887168304603
 ```
-*\*use `NA` for any missing value!*
+*\*use `NA` for any missing value! Rename the title of the 4. and 5. column according to your data*
 
 ## Wide (matrix) format
 A matrix where rows represent genes and columns represent taxa. Each cell in the matrix contains `<orthoID>#<var1>#<var2>`. Absent values is written as `NA`, e.g. `arath_2339_31:248814#NA#0.2`, or `homsa_8_41:119370#NA` or only `NA` (leads to the same result as `NA#NA#NA`).
