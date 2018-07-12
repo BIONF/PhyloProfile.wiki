@@ -243,7 +243,7 @@ To convert species names into **ncbi+taxonID** format, we provide a function cal
 
 For some performance advantages, we deliver a parsed taxonomy information file (`data/taxonNamesFull.txt`) together with PhyloProfile. We will regularly update this taxonomy file. However, if you find a newer version of taxonomy database, you can update the taxonomy file by yourself by running
 ```
-perl scripts/ncbiTaxonomyParser.pl -i <dmp_folder>
+python scripts/ncbiTaxonomyParser.py -i <dmp_folder>
 ```
 where, `dmp_folder` is the folder where you save dmp files obtained from [ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy//taxdmp.zip](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy//taxdmp.zip). Then you can replace the old `data/taxonNamesFull.txt` by the new one and you are at the most up-to-date status.
 
