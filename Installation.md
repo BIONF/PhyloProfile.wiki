@@ -22,11 +22,11 @@ This should automatically install all *R*-dependencies that *PhyloProfile* needs
 
 
 ## Further dependencies
-Converting *OrthoXML* files to an input that works with *PhyloProfile* is right now done with *Python* scripts, which come with their own dependencies.
+Converting *OrthoXML* files to an input that works with *PhyloProfile* or manually downloading OMA data is right now done with *Python* scripts (`data/convert_oma_standalone_orthoxml.pl` or `data/get_oma_browser.py`), which come with their own dependencies.
 
 - [`lxml`](https://pypi.python.org/pypi/lxml)
 - [`BeautifulSoup4`](https://pypi.python.org/pypi/beautifulsoup4)
 
 These can be installed with `pip install bs4` and `pip install lxml`.
 
-If you want to use `scripts/get_oma_browser.py` to get OMA Orthologous Proteins from OMA Browser, you need to install the [Core API Library](https://github.com/core-api/python-client) with `pip install coreapi`.
+Additionally, if you want to use `scripts/get_oma_browser.py` to get OMA Orthologous Proteins from OMA Browser, you need to install the [Core API Library](https://github.com/core-api/python-client) with `pip install coreapi`.
