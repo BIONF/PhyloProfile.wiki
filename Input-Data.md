@@ -2,7 +2,7 @@
 
    * [What should be included in my main input?](#what-should-be-included-in-my-main-input)
    * [What kinds of input format does PhyloProfile support?](#what-kinds-of-input-format-does-phyloprofile-support)
-      * [OMA IDs list](#OMA-IDs-list)
+      * [OMA IDs list](#oma-ids-list)
       * [Multi-FASTA format](#multi-fasta-format)
       * [OrthoXML](#orthoxml)
       * [Long format](#long-format)
