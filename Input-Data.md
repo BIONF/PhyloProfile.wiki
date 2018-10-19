@@ -2,6 +2,7 @@
 
    * [What should be included in my main input?](#what-should-be-included-in-my-main-input)
    * [What kinds of input format does PhyloProfile support?](#what-kinds-of-input-format-does-phyloprofile-support)
+      * [OMA IDs list](#OMA-IDs-list)
       * [Multi-FASTA format](#multi-fasta-format)
       * [OrthoXML](#orthoxml)
       * [Long format](#long-format)
@@ -32,7 +33,18 @@ and up to two other values (**var1** and **var2**) for two additional informatio
 
 # What kinds of input format does PhyloProfile support?
 
-PhyloProfile accepts 4 kinds of input format: multi-fasta format, OrthoXML,  a long-format and a matrix-format.
+PhyloProfile accepts 5 kinds of input format: OMA IDs list, multi-fasta format, OrthoXML,  a long-format and a matrix-format.
+
+## OMA IDs list
+PhyloProfile accepts a list of _OMA protein IDs_ (e.g. `RATNO03710`) or _Uniprot IDs_ (e.g. `P53_HUMAN`) as an input. The corresponding (orthologs, FASTA sequences and protein domain architectures) will be automatically downloaded from OMA Browser.
+
+For example: [data/demo/oma/omaIDs.list](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/oma/omaIDs.list)
+```
+RATNO03709
+RATNO03710
+RATNO03711
+P53_HUMAN
+```
 
 ## Multi-FASTA format
 Ortholog groups can be stored as a multiple FASTA file. The sequence header has to be formatted as follow:
@@ -66,7 +78,7 @@ The [OrthoXML format](http://www.orthoxml.org/xml/Main.html) is a standardized f
 Example: [data/demo/test.main.xml](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.xml)
 
 ## Long format
-The long format is a tab delimited file containing up to 5 columns:
+The long format is a tab delimited file containing **up to** 5 columns:
 
 ```
 1. geneID
@@ -103,7 +115,7 @@ OG_1020	NA#NA#1	NA#NA#1	A.thaliana@3702@243417#0.999920242#1	E.intestinalis@8761
 OG_1023	NA#NA#0.871939716429	NA#NA#0.86683810271	NA#NA#0.893358887125	E.intestinalis@876142@Eint_061440#1.0#0.271616002558503	H.sapiens@9606@109429#0.995954221#0.895076764175	M.musculus@10090@68883#0.997224544#0.894784552862	N.parisii@586133@NEPG_02149#0.999997996#0.83226924426614	P.blakesleeanus@4837@1117#0.99875561095#0.892958043873	NA#NA#0.896223430018	S.purpuratus@7668@8192#0.99922606933#0.897926570173
 OG_1024	A.pernix@272557@1694#0.98373085665#0.957890571002	NA#NA#0.956189828978	A.thaliana@3702@253525#0.98362698628#0.964951063327	E.intestinalis@876142@Eint_061350#0.99968588504#0.923773511804587	H.sapiens@9606@149706#0.98325730005#0.965512227736	M.musculus@10090@60168#0.9839481254#0.965416822528	N.parisii@586133@NEPG_02355#0.99625187461#0.222323679187767	P.blakesleeanus@4837@63#0.99872664087#0.964820022573	S.lycopersicum@4081@33226#0.974997601#0.965886415483
 ```
-**NOTE: wide format is not suitable for profiles containing paralogs (co-orthologs).*
+**NOTE: wide format is not suitable for profiles containing paralogs (co-orthologs). We recommend using the long format as input because of its easy preparation*
 
 # How can I generate input files?
 
@@ -161,29 +173,32 @@ Please get in touch! we are trying to support more orthology prediction tools ri
 # Additional input files
 ## Ortholog annotations (e.g. domains)
 
-An additional sequence annotation file/folder can be provided to further enrich the phylogenetic profiles. Since the tool was initially designed to work with protein architecture annotations, the annotation file has to have 6 columns separated by tab:
+An additional sequence annotation file/folder can be provided to further enrich the phylogenetic profiles. Since the tool was initially designed to work with protein architecture annotations, the annotation file can have the following information (columns separated by tab):
 ```
-1. pairID # formatted as geneID#orthologID
-2. orthologID/seedID
-3. feature name # pfam domain, smart domain,etc.
-4. start position
-5. end position
-6. weight value # set as NA if unavailable
+1. pairID - formatted as geneID#orthologID (*)
+2. orthologID/seedID (*)
+3. sequence length
+4. feature name - pfam domain, smart domain,etc. (*)
+5. start position (*)
+6. end position (*)
+7. weight value for the feature - set as NA or leave blank if unavailable
+8. highlighted - write Y for highlighting a domain, otherwise write N
 ```
+_(*) required columns, the others are optional!_
 
-Example: (see domain files in `data/demo/domain_files`)
+Example: (or see domain files in `data/demo/domain_files`)
 ```
-OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	pfam_DUF5092	5	350	0.66666667
-OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	seg_low complexity regions	178	189	0.16666667
-OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	seg_low complexity regions	296	309	0.16666667
-OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	seg_low complexity regions	313	323	0.16666667
-OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	tmhmm_transmembrane	288	310	0.16666667
-OG_1030#E.intestinalis@876142@Eint_080670	E.intestinalis@876142@Eint_080670	tmhmm_transmembrane	314	336	0.16666667
-OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	pfam_DUF5092	25	311	0.56
-OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	coils_coiled_coil	191	211	0.16
-OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	seg_low complexity regions	295	314	0.14
-OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	seg_low complexity regions	263	272	0.14
-OG_1030#E.intestinalis@876142@Eint_080670	E.bieneusi@31281@EBI_23798	tmhmm_transmembrane	286	308	0.14
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|acama_4692@329726@1|2416|0	576	pfam_RVT_N	12	94	NA	Y
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|acama_4692@329726@1|2416|0	576	pfam_GIIM	367	445	NA	Y
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|acama_4692@329726@1|2416|0	576	pfam_HNH	520	566	NA	N
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|acama_4692@329726@1|2416|0	576	pfam_HNH_4	522	569	NA	N
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|acama_4692@329726@1|2416|0	576	smart_HNHc	510	561	NA	Y
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|acama_4692@329726@1|2416|0	576	pfam_RVT_1	108	336	NA	Y
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|YEAST@559292@1|P03875	834	seg_low complexity regions	242	253	0.06521739	Y
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|YEAST@559292@1|P03875	834	smart_HNHc	761	820	0.32608696	Y
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|YEAST@559292@1|P03875	834	pfam_Intron_maturas2	602	759	0.32608696	Y
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|YEAST@559292@1|P03875	834	tmhmm_transmembrane	13	35	0.06521739	Y
+Q0050#Q0050|acama_4692@329726@1|2416|0	Q0050|YEAST@559292@1|P03875	834	pfam_RVT_1	315	577	0.2173913	Y
 ```
 
 We provide 2 python scripts for converting outputs from **hmmscan** or **pfamscan** into PhyloProfile compatible domain files.
@@ -253,9 +268,9 @@ If your input taxa are not in the taxonomy file `data/taxonNamesFull.txt`, Phylo
 - Putting the missing taxa into `data/newTaxa.txt` file. By that, PhyloProfile will automatically append the new information into taxonomy file. For example:
 ```
 ncbiID	fullName	rank	parentID
-2000001	abcdef	species	3702
+9000001	abcdef	species	3702
 ```
-where, `2000001` is taxon ID defined by you (be make sure that *2000001* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon (*NOTE: set* `norank` *for* **strain**), `7451` is the already known ID of the next higher rank.
+where, `9000001` is taxon ID defined by you (be make sure that *9000001* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon (*NOTE: set* `norank` *for* **strain**), `3702` is the already known ID of the next higher rank.
 
 # Examples
 Please take a look at the example files at `/data/demo/test.main.fasta`, `/data/demo/test.main.wide`, `/data/demo/test.main.long` or `/data/demo/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `data/demo/domain_files` and `data/demo/fasta_files` you can find examples for the additional ortholog annotations with domains and sequence files in FASTA format.
