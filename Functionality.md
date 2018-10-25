@@ -47,6 +47,10 @@ Implemented with interactive ability, _**PhyloProfile**_ provides several useful
 
 [[images/func_distribution.png]]
 
+5. **Group comparison**: compare the distributions of two integrated variables between two taxon groups: an user defined in-group and an out-group (taxa that are not part of the in-group).
+
+[[images/group_comparison.png]]
+
 # Cross interaction between profile plots and analysis functions
 
 The phylogenetic profile plots (`Main profile` & `Customized profile`) and analysis functions can interact with each other.
