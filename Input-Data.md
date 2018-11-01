@@ -121,7 +121,7 @@ OG_1017	ncbi176299	pseudo_1	0.962110129973
 OG_1017	ncbi3702	pseudo_1	0.970055633243
 
 ```
-if you want to plot `score_2` using the dot colors (in this case, you have to add names for the dots - the *pseudo orthologs*, otherwise the dots will not be present).
+In this case, you have to add names for the dots - the *pseudo orthologs*, otherwise the dots will not be present. The values of the `score_2` will be then represented by the dot colors.
 
 If you want to plot `score_2` using the background colors, you have to rewrite the above input file like this:
 ```
@@ -131,7 +131,7 @@ OG_1017	ncbi176299	NA	0	0.962110129973
 OG_1017	ncbi3702	NA	0	0.970055633243
 
 ```
-In this case, you don't need to add the *pseudo orthologs* into the `orthoID` column, since the background colors are independent from the dots.
+Here you don't need to add the *pseudo orthologs* into the `orthoID` column, since the background colors are independent from the dots.
 
 ## Wide (matrix) format
 A matrix where rows represent genes and columns represent taxa. Each cell in the matrix contains `<orthoID>#<var1>#<var2>`. Absent values is written as `NA`, e.g. `arath_2339_31:248814#NA#0.2`, or `homsa_8_41:119370#NA` or only `NA` (leads to the same result as `NA#NA#NA`).
