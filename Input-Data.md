@@ -99,7 +99,39 @@ OG_1017	ncbi9606	H.sapiens@9606@149340	0.9991125988	0.97056087274
 OG_1017	ncbi10090	M.musculus@10090@112934	0.9992383882	0.970475008934
 OG_1017	ncbi586133	N.parisii@586133@NEPG_02124	0.999537811	0.865887168304603
 ```
-*\*use `NA` for any missing value! Rename the title of the 4. and 5. column according to your data*
+*\*Use `NA` for any missing value! Rename the title of the 4. and 5. column according to your data*
+
+*\**Depend on your need, you can switch the last 2 columns to show them differently in the profile plot. The first `var1` column will be represented by the dot colors, while the second `var2` column will be represented by the background colors. However, do not use `NA` for the whole column 4 of the `var1`. If you just want to show your values using the background colors, you can add zero `0` to the whole `var1` column.*
+
+*For example:*
+
+This is a wrong input:
+```
+geneID	ncbiID	orthoID	score_1	score_2
+OG_1017	ncbi272557	NA	NA	0.963660510229
+OG_1017	ncbi176299	NA	NA	0.962110129973
+OG_1017	ncbi3702	NA	NA	0.970055633243
+
+```
+It should be written like this:
+```
+geneID	ncbiID	orthoID	score_2
+OG_1017	ncbi272557	pseudo_1	0.963660510229
+OG_1017	ncbi176299	pseudo_1	0.962110129973
+OG_1017	ncbi3702	pseudo_1	0.970055633243
+
+```
+if you want to plot `score_2` using the dot colors (in this case, you have to add names for the dots - the *pseudo orthologs*, otherwise the dots will not be present).
+
+If you want to plot `score_2` using the background colors, you have to rewrite the above input file like this:
+```
+geneID	ncbiID	orthoID	score_1	score_2
+OG_1017	ncbi272557	NA	0	0.963660510229
+OG_1017	ncbi176299	NA	0	0.962110129973
+OG_1017	ncbi3702	NA	0	0.970055633243
+
+```
+In this case, you don't need to add the *pseudo orthologs* into the `orthoID` column, since the background colors are independent from the dots.
 
 ## Wide (matrix) format
 A matrix where rows represent genes and columns represent taxa. Each cell in the matrix contains `<orthoID>#<var1>#<var2>`. Absent values is written as `NA`, e.g. `arath_2339_31:248814#NA#0.2`, or `homsa_8_41:119370#NA` or only `NA` (leads to the same result as `NA#NA#NA`).
