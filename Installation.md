@@ -1,27 +1,81 @@
-The installation of *PhyloProfile* should be straight-forward and not require more than a working installation of *R*. Clone the repository and start the main script:
+# Install using BiocManager
+We are preparing to submit *PhyloProfile* to [Bioconductor](https://www.bioconductor.org/). Once the package is accepted, you can easily install it using BiocManager:
+
+```r
+if (!requireNamespace("BiocManager"))
+    install.packages("BiocManager")
+
+BiocManager::install("PhyloProfile")
 ```
-git clone https://github.com/BIONF/phyloprofile
-cd PhyloProfile
-Rscript phyloprofile.R
+*Until then please install the dev version of *PhyloProfile* from our github repository using __[devtools](https://cran.r-project.org/web/packages/devtools/index.html)__.*
+
+# Install using devtools
+To install the dev version from [github](https://github.com/BIONF/PhyloProfile):
+
+```r
+if (!requireNamespace("devtools"))
+    install.packages("devtools", repos = "http://cran.us.r-project.org")
+
+devtools::install_github(
+    "bionf/phyloprofile",
+    INSTALL_opts = c('--no-lock'),
+    build_opts = c('--no-resave-data')
+)
 ```
-This should automatically install all *R*-dependencies that *PhyloProfile* needs (thus the first start will potentially take a while). Once all modules are installed your web browser should open and you can try it out right away with the demo data. Depending on your system *R* might complain about non-R libraries missing. Depending on your system these can be installed with `apt-get`, `brew`, `conda` or your package manager of choice.
 
-**If for any reasons some packages cannot be installed automatically, please do the installation by yourself using the instruction:*
+_**For Windows Users:**_
 
-- To check missing packages, in **R console** run:
-	```
-	packages <- c("shiny", "shinyBS", "shinyjs", "colourpicker", "DT", "devtools", "ggplot2", "reshape2",  "plyr", "dplyr", "tidyr", "scales", "grid",  "gridExtra", "ape", "stringr", "gtable",  "dendextend", "ggdendro", "gplots", "data.table",  "taxize", "zoo", "RCurl", "energy", "svMisc", "jmuOutlier", "RColorBrewer")
-	missingPkg <- packages[!packages %in% rownames(installed.packages())]
-	missingPkg
-	```
-- then install missing packages:
-	```
-	install.packages(missingPkg, dependencies = TRUE, repos="http://cran.us.r-project.org")
-	```
-	(or install each single package by `install.packages("packageName")`)
+Please run R as administrator in order to install the libraries into R library path.
 
+In some cases, you need to install *bindrcpp* before installing *PhyloProfile*.
+```r
+install.packages("bindrcpp", repos = "http://cran.us.r-project.org")
 
-## Further dependencies
+devtools::install_github(
+    "bionf/phyloprofile",
+    INSTALL_opts = c('--no-lock'),
+    build_opts = c('--no-resave-data')
+)
+```
+
+# Start PhyloProfile GUI tool
+```r
+library(phyloprofile)
+run_phyloprofile()
+```
+Check your web browser, *PhyloProfile* will be displayed there ;-)
+
+# Troubleshooting
+## Independent packages cannot be installed
+
+If for any reasons some packages cannot be installed automatically, please do the installation by yourself using the instruction:
+
+```r
+# Get list of missing packages
+packages <- c("ape", "bioDist", "BiocStyle", "Biostrings", "colourpicker", "data.table", "dendextend", "devtools", "dplyr", "DT", "energy", "GenomeInfoDbData", "ggplot2", "gplots", "GO.db", "grDevices", "gridExtra", "gtable", "knitr", "RColorBrewer", "RCurl", "reshape2", "rmarkdown", "scales", "shiny", "shinyBS", "shinycssloaders", "shinyjs", "stats", "stringr", "svMisc", "tidyr", "taxize", "utils", "OmaDB", "plyr", "zoo")
+missingPkg <- packages[!packages %in% rownames(installed.packages())]
+missingPkg
+
+# Then install the missing packages
+install.packages(missingPkg, dependencies = TRUE, repos="http://cran.us.r-project.org")
+```
+
+## Vignettes cannot be installed (e.g. due to missing X11 fonts)
+The installation of PhyloProfile can be terminated due to the unsuccessfully generated vignettes. In this case, you can turn off the option to create the vignettes while installing the tool.
+```r
+devtools::install_github("bionf/phyloprofile", INSTALL_opts = c('--no-lock'))
+```
+
+## The startup takes ages
+For the first time running, the tool will download a [pre-caculated taxonomy data](https://github.com/BIONF/phyloprofile-data). Please be patient until you see a message for uploading input files.
+
+If it takes more than 10 minutes, or you just don't want to wait, you can manually [download the taxonomy data](https://github.com/BIONF/phyloprofile-data/blob/master/pre_taxonomy_data.zip), unzip it and copy those files into `phyloprofile/phyloprofile/data` folder.
+```r
+# To find the library path, where PhyloProfile has been installed, use this command in R terminal
+.libPaths()
+```
+
+## Python dependencies for OMA parsing scripts
 Converting *OrthoXML* files to an input that works with *PhyloProfile* or manually downloading OMA data is right now done with *Python* scripts (`data/convert_oma_standalone_orthoxml.pl` or `data/get_oma_browser.py`), which come with their own dependencies.
 
 - [`lxml`](https://pypi.python.org/pypi/lxml)
