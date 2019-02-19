@@ -1,3 +1,16 @@
+Table of Contents
+=================
+
+   * [Install using BiocManager](#install-using-biocmanager)
+   * [Install using devtools](#install-using-devtools)
+   * [Start PhyloProfile GUI tool](#start-phyloprofile-gui-tool)
+
+   * [Troubleshooting](#troubleshooting)
+      * [Independent packages cannot be installed](#independent-packages-cannot-be-installed)
+      * [Vignettes cannot be installed](#vignettes-cannot-be-installed)
+      * [The startup takes ages](#the-startup-takes-ages)
+      * [Python dependencies for OMA parsing scripts](#python-dependencies-for-oma-parsing-scripts)
+
 # Install using BiocManager
 We are preparing to submit *PhyloProfile* to [Bioconductor](https://www.bioconductor.org/). Once the package is accepted, you can easily install it using BiocManager:
 
@@ -60,8 +73,8 @@ missingPkg
 install.packages(missingPkg, dependencies = TRUE, repos="http://cran.us.r-project.org")
 ```
 
-## Vignettes cannot be installed (e.g. due to missing X11 fonts)
-The installation of PhyloProfile can be terminated due to the unsuccessfully generated vignettes. In this case, you can turn off the option to create the vignettes while installing the tool.
+## Vignettes cannot be installed
+The installation of PhyloProfile can be terminated due to the unsuccessful generation of the vignettes (e.g. due to missing X11 fonts). In this case, you can turn off the option to create the vignettes while installing the tool.
 ```r
 devtools::install_github("bionf/phyloprofile", INSTALL_opts = c('--no-lock'))
 ```
