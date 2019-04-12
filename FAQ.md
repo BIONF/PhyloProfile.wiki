@@ -52,7 +52,7 @@ One solution could be: remove `data/idList.txt`, `data/rankList.txt` and `data/t
 Since the validity of taxon IDs are now being checked before processing, this error shouldn't be exist any more. However, if it happens to you, please let us know.
 
 ## Why do the customized profile keep refreshing after changing the "% of present taxa"?
-This can happen when changing the threshold while the plot is refreshing. You can avoid this problem by unchecking the _**Auto update plot**_ button (*on bottom left of the parameter panel*). We are working on the bug fix.
+This can happen when changing the threshold while the plot is refreshing. You can avoid this problem by unchecking the _**Auto update plot**_ button (*on bottom left of the parameter panel*).
 
 # Errors by showing Point's info
 ## Error: argument is of length zero
