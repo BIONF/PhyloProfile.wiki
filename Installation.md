@@ -30,7 +30,7 @@ if (!requireNamespace("devtools"))
     install.packages("devtools", repos = "http://cran.us.r-project.org")
 
 devtools::install_github(
-    "bionf/phyloprofile",
+    "bionf/PhyloProfile",
     INSTALL_opts = c('--no-lock'),
     build_opts = c('--no-resave-data')
 )
@@ -45,7 +45,7 @@ In some cases, you need to install *bindrcpp* before installing *PhyloProfile*.
 install.packages("bindrcpp", repos = "http://cran.us.r-project.org")
 
 devtools::install_github(
-    "bionf/phyloprofile",
+    "bionf/PhyloProfile",
     INSTALL_opts = c('--no-lock'),
     build_opts = c('--no-resave-data')
 )
@@ -53,8 +53,8 @@ devtools::install_github(
 
 # Start PhyloProfile GUI tool
 ```r
-library(phyloprofile)
-run_phyloprofile()
+library(PhyloProfile)
+runPhyloProfile()
 ```
 Check your web browser, *PhyloProfile* will be displayed there ;-)
 
