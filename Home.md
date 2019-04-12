@@ -15,10 +15,10 @@ All **plots and filtered data can be downloaded** for downstream anaylsis.
 [![](images/posterSub.png)](https://f1000research.com/posters/6-1782)
 [Click for the full PDF version of the poster](https://f1000research.com/posters/6-1782)
 
-If you just want to dive in and try *PhyloProfile*, [there is an online demo version that you can use](https://phyloprofile.shinyapps.io/phyloprofile/). *(Please check the limitation of the online version in the [performance test](https://github.com/BIONF/PhyloProfile/wiki/Performance-test)).*
+If you just want to dive in and try *PhyloProfile*, [there is an online version that you can use](http://applbio.biologie.uni-frankfurt.de/phyloprofile/). *(Please check the limitation of the online version in the [performance test](https://github.com/BIONF/PhyloProfile/wiki/Performance-test)).*
 
 The complete ability and functionality of *PhyloProfile*
-are described in [the Walkthrough slides](http://bionf.github.io/PhyloProfile/slides/#/) or summerized in [the Functionality Page](https://github.com/BIONF/PhyloProfile/wiki/Functionality).
+are described in [the Walkthrough slides](https://bionf.github.io/phyloprofile-data/slides/#/) or summerized in [the Functionality Page](https://github.com/BIONF/PhyloProfile/wiki/Functionality).
 
 [Check the installation help](https://github.com/BIONF/PhyloProfile/wiki/Installation) if you want to run *PhyloProfile* on your own machine. We additionally offer some overview on [how to format your own data to visualize and analyze it with *PhyloProfile*](https://github.com/BIONF/PhyloProfile/wiki/Input-Data).
 
