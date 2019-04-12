@@ -5,6 +5,7 @@
       * [OMA IDs list](#oma-ids-list)
       * [Multi-FASTA format](#multi-fasta-format)
       * [OrthoXML](#orthoxml)
+
       * [Long format](#long-format)
       * [Wide (matrix) format](#wide-matrix-format)
    * [How can I generate input files?](#how-can-i-generate-input-files)
@@ -18,6 +19,7 @@
       * [Ortholog annotations (e.g. domains)](#ortholog-annotations-eg-domains)
       * [Amino acid sequences (in FASTA format)](#amino-acid-sequences-in-fasta-format)
       * [User-defined species tree](#user-defined-species-tree)
+      * [Gene categories](#gene-categories)
    * [How PhyloProfile retrieves taxonomy information](#how-phyloprofile-retrieves-taxonomy-information)
       * [Input taxa can be found in NCBI taxonomy database](#input-taxa-can-be-found-in-ncbi-taxonomy-database)
       * [Input taxa does not exist in NCBI](#input-taxa-does-not-exist-in-ncbi)
@@ -168,7 +170,7 @@ Rattus_norvegicus	10116
 ```
 
 To convert the *OrthoXML* of *OMA Standalone* to a PhyloProfile compatible *OrthoXML* you can use the script in /inst/PhyloProfile/scripts/convert_oma_standalone_orthoxml.py
-(https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/PhyloProfile/scripts/convert_oma_standalone_orthoxml.py): 
+(https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/PhyloProfile/scripts/convert_oma_standalone_orthoxml.py):
 `python convert_oma_standalone_orthoxml.py -x oma_output.orthoxml -m taxon_mapping_oma_orthoxml.csv > oma_example_phyloprofile_compatible.orthoxml`
 where *oma_output.orthoxml* is your local OMA output file.
 
@@ -281,6 +283,21 @@ has no singletons; whereas:
 has two singletons - one on the edge leading from the common ancestor of A & B to tip A, and another below the clade containing A, B, C, and D.
 
 [(reference)](http://blog.phytools.org/2013/06/robust-newick-tree-reader.html)
+
+## Gene categories
+
+The phylogenetic profiles can be highlighted based on their gene categories. These categories can be protein functions, metabolic pathways, or physiological characters of proteins, etc. Genes within the same category will be highlighted with the same color.
+
+The gene categories input file is a tab delimited file without the header, for example:
+```
+OG_1009	cat1
+OG_1010	cat1
+OG_1016	cat2
+OG_1017	cat5
+OG_1018	cat2
+```
+
+You can find an example for the (LCA Microspodiria)[https://github.com/BIONF/phyloprofile-data/tree/master/demo] demo data set (here)[https://raw.githubusercontent.com/BIONF/phyloprofile-data/master/demo/others/test.categories].
 
 # How PhyloProfile retrieves taxonomy information
 ## Input taxa can be found in NCBI taxonomy database
