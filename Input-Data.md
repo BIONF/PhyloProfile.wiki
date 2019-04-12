@@ -38,7 +38,7 @@ PhyloProfile accepts 5 kinds of input format: OMA IDs list, multi-fasta format, 
 ## OMA IDs list
 PhyloProfile accepts a list of _OMA protein IDs_ (e.g. `RATNO03710`) or _Uniprot IDs_ (e.g. `P53_HUMAN`) as an input. The corresponding (orthologs, FASTA sequences and protein domain architectures) will be automatically downloaded from OMA Browser.
 
-For example: [data/demo/oma/omaIDs.list](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/oma/omaIDs.list)
+For example:
 ```
 RATNO03709
 RATNO03710
@@ -57,7 +57,7 @@ where
 - *orthoID* is ID of ortholog
 - *var1* and *var2* are values for additional layers of information (optional)
 
-For example: [data/demo/test.main.fasta](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.fasta)
+For example: [inst/extdata/test.main.fasta](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/extdata/test.main.fasta)
 ```
 >DIM1|ncbi83332|P9WH07|0.996778465
 MCCTSGCALTIRLLGRTEIRRLAKELDFRPRKSLGQNFVHDANTVRRVVAASGVSRSDLVLEVGPGLGSLTLALLDRGATVTAVEIDPLLASRLQQTVAEHSHSEVHRLTVVNRDVLALRREDLAAAPTAVVANLPYNVAVPALLHLLVEFPSIRVVTVMVQAEVAERLAAEPGSKEYGVPSVKLRFFGRVRRCGMVSPTVFWPIPRVYSGLVRIDRYETSPWPTDDAFRRRVFELVDIAFAQRRKTSRNAFVQWAGSGSESANRLLAASIDPARRGETLSIDDFVRLLRRSGGSDEATSTGRDARAPDISGHASAS
@@ -75,7 +75,7 @@ The [OrthoXML format](http://www.orthoxml.org/xml/Main.html) is a standardized f
 
 `<species name="Dipodomys ordii" NCBITaxId="10020">`
 
-Example: [data/demo/test.main.xml](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.xml)
+Example: [inst/extdata/test.main.xml](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/extdata/test.main.xml)
 
 ## Long format
 The long format is a tab delimited file containing **up to** 5 columns:
@@ -88,7 +88,7 @@ The long format is a tab delimited file containing **up to** 5 columns:
 5. var2 (optional)
 ```
 
-Example: [data/demo/test.main.long](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.long)
+Example: [inst/extdata/test.main.long](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/extdata/test.main.long)
 ```
 geneID	ncbiID	orthoID	FAS	traceability
 OG_1017	ncbi272557	NA	NA	0.963660510229
@@ -138,7 +138,7 @@ A matrix where rows represent genes and columns represent taxa. Each cell in the
 
 The header of first column has to be `geneID`. The header of each taxon must have this format `ncbi12345`, in which `12345` is its NCBI taxon ID.
 
-Example: [data/demo/test.main.wide](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/data/demo/test.main.long)
+Example: [inst/extdata/test.main.wide](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/extdata/test.main.wide)
 ```
 geneID	ncbi272557	ncbi176299	ncbi3702	ncbi876142	ncbi9606	ncbi10090	ncbi586133	ncbi4837	ncbi4081	ncbi7668
 OG_1017	NA#NA#0.963660510229	A.fabrum@176299@1582#0.99904467475#0.962110129973	A.thaliana@3702@252561#0.99420505647#0.970055633243	E.intestinalis@876142@Eint_050240#1.0#0.217721321958503	H.sapiens@9606@149340#0.9991125988#0.97056087274	M.musculus@10090@112934#0.9992383882#0.970475008934	N.parisii@586133@NEPG_02124#0.999537811#0.865887168304603	NA#NA#0.969937583896	NA#NA#0.970897505007	NA#NA#0.971396609443
