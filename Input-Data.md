@@ -5,7 +5,6 @@
       * [OMA IDs list](#oma-ids-list)
       * [Multi-FASTA format](#multi-fasta-format)
       * [OrthoXML](#orthoxml)
-
       * [Long format](#long-format)
       * [Wide (matrix) format](#wide-matrix-format)
    * [How can I generate input files?](#how-can-i-generate-input-files)
