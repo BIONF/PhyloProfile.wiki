@@ -37,14 +37,13 @@ and up to two other values (**var1** and **var2**) for two additional informatio
 PhyloProfile accepts 5 kinds of input format: OMA IDs list, multi-fasta format, OrthoXML,  a long-format and a matrix-format.
 
 ## OMA IDs list
-PhyloProfile accepts a list of _OMA protein IDs_ (e.g. `RATNO03710`) or _Uniprot IDs_ (e.g. `P53_HUMAN`) as an input. The corresponding (orthologs, FASTA sequences and protein domain architectures) will be automatically downloaded from OMA Browser.
+PhyloProfile accepts a list of _OMA protein IDs_ (e.g. `RATNO03710`) as an input. The corresponding (orthologs, FASTA sequences and protein domain architectures) will be automatically downloaded from OMA Browser.
 
 For example:
 ```
 RATNO03709
 RATNO03710
 RATNO03711
-P53_HUMAN
 ```
 
 ## Multi-FASTA format
@@ -77,6 +76,8 @@ The [OrthoXML format](http://www.orthoxml.org/xml/Main.html) is a standardized f
 `<species name="Dipodomys ordii" NCBITaxId="10020">`
 
 Example: [inst/extdata/test.main.xml](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/extdata/test.main.xml)
+
+*__NOTE__: Please make sure that the second line contains only the tag \<orthoXML> without any further words/characters.*
 
 ## Long format
 The long format is a tab delimited file containing **up to** 5 columns:
@@ -304,11 +305,25 @@ PhyloProfile required NCBI taxonomy IDs to work. In all kinds of input (*except 
 
 To convert species names into **ncbi+taxonID** format, we provide a function called `Search for NCBI taxonomy IDs`, which can be found in *Function* menu of the tool.
 
-For some performance advantages, we deliver a parsed taxonomy information file (`[taxonNamesFull.txt](https://github.com/BIONF/phyloprofile-data/blob/master/taxonNamesFull.txt)`) together with PhyloProfile. We will regularly update this taxonomy file. However, if you find a newer version of taxonomy database, you can update the taxonomy file by yourself by running [this script](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/PhyloProfile/scripts/ncbi_taxonomy_parser.py)
+By the first time running PhyloProfile, the complete NCBI taxonomy database will be downloaded and preprocessed into `<libPath>/PhyloProfile/PhyloProfile/data/preProcessedTaxonomy.txt`. If you want to update this file after that, you can run these commands:
+
+```r
+# Download and preprocess NCBI taxonomy information
+library(PhyloProfile)
+preProcessedTaxonomy <- processNcbiTaxonomy()
+# Find the library path, where PhyloProfile has been installed and identify an output file there
+path <- find.package("PhyloProfile")
+outFile <- paste0(path, "/PhyloProfile/data/preProcessedTaxonomy.txt")
+# Write the preprocessed taxonomy file into PhyloProfile data folder
+write.table(
+	preProcessedTaxonomy,
+	file = outFile,
+	col.names = TRUE,
+	row.names = FALSE,
+	quote = FALSE,
+	sep = "\t"
+)
 ```
-python ncbi_taxonomy_parser.py -i <dmp_folder>
-```
-where, `dmp_folder` is the folder where you save dmp files obtained from [ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy//taxdmp.zip](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy//taxdmp.zip). Then you can replace the old `taxonNamesFull.txt` by the new one and you are at the most up-to-date status. This file will be stored in `your_R_library_folder/PhyloProfile/PhyloProfile/data/taxonNamesFull.txt`.
 
 ## Input taxa does not exist in NCBI
 If your input taxa are not in the taxonomy file `taxonNamesFull.txt`, PhyloProfile will inform users about the missing taxa. There are two possible reasons for this. First, either the missing IDs or the taxonomy file are out-of-date. Second, your taxa are not present in NCBI taxonomy database. In the second case, you have two options to add new taxa to taxonomy file.

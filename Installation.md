@@ -36,6 +36,19 @@ devtools::install_github(
 )
 ```
 
+Since *PhyloProfile* comes together with a data packages called __*PhyloProfileData*__ that contains two demo data sets to illustrate
+running and analysing phylogenetic profiles using the *PhyloProfile* tool, you will need to install this data package if you want to use those demo data. *(NOTE: *PhyloProfileData* will be automatically installed together with *PhyloProfile* whenever PhyloProfile is available in Bioconductor. From then this step will not be needed)*
+```r
+if (!requireNamespace("BiocManager"))
+    install.packages("BiocManager")
+BiocManager::install(version = '3.10.0', ask = FALSE)
+devtools::install_github(
+    "bionf/PhyloProfileData",
+    INSTALL_opts = c('--no-lock'),
+    build_opts = c('--no-resave-data')
+)
+```
+
 _**For Windows Users:**_
 
 Please run R as administrator in order to install the libraries into R library path.
@@ -74,18 +87,33 @@ install.packages(missingPkg, dependencies = TRUE, repos="http://cran.us.r-projec
 ```
 
 ## Vignettes cannot be installed
-The installation of PhyloProfile can be terminated due to the unsuccessful generation of the vignettes (e.g. due to missing X11 fonts). In this case, you can turn off the option to create the vignettes while installing the tool.
+The installation of PhyloProfile can be terminated due to the unsuccessful generation of the vignettes (e.g. due to missing X11 fonts). In this case, you can turn off the option to create the vignettes while installing the tool by removing `build_opts = c('--no-resave-data')`. For example:
+
 ```r
 devtools::install_github("bionf/phyloprofile", INSTALL_opts = c('--no-lock'))
 ```
 
 ## The startup takes ages
-For the first time running, the tool will download a [pre-caculated taxonomy data](https://github.com/BIONF/phyloprofile-data). Please be patient until you see a message for uploading input files.
+For the first time running, the tool will download and process the complete [NCBI taxonomy database](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdmp.zip) into a readable format for PhyloProfile. Please be patient until you see a message for uploading input files. It will take normally less than 2 minutes.
 
-If it takes more than 10 minutes, or you just don't want to wait, you can manually [download the taxonomy data](https://github.com/BIONF/phyloprofile-data/blob/master/pre_taxonomy_data.zip), unzip it and copy those files into `phyloprofile/phyloprofile/data` folder.
+If it takes more than 5 minutes (depend on how fast your internet connection is), or you just don't want to wait, you can manually do this task by following these commands:
+
 ```r
-# To find the library path, where PhyloProfile has been installed, use this command in R terminal
-.libPaths()
+# Download and preprocess NCBI taxonomy information
+library(PhyloProfile)
+preProcessedTaxonomy <- processNcbiTaxonomy()
+# Find the library path, where PhyloProfile has been installed and identify an output file there
+path <- find.package("PhyloProfile")
+outFile <- paste0(path, "/PhyloProfile/data/preProcessedTaxonomy.txt")
+# Write the preprocessed taxonomy file into PhyloProfile data folder
+write.table(
+	preProcessedTaxonomy,
+	file = outFile,
+	col.names = TRUE,
+	row.names = FALSE,
+	quote = FALSE,
+	sep = "\t"
+)
 ```
 
 ## Python dependencies for OMA parsing scripts
