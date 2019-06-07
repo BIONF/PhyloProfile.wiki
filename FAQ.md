@@ -5,20 +5,21 @@ Table of Contents
 
    * [Table of Contents](#table-of-contents)
    * [Problems by Installing the package and its dependencies](#problems-by-installing-the-package-and-its-dependencies)
-      * [R keeps asking for update other packages while using demo data sets](#r-keeps-asking-for-update-other-packages-while-using-demo-data-sets)
+      * [R keeps asking for update other libraries/packages while using demo data sets](#r-keeps-asking-for-update-other-librariespackages-while-using-demo-data-sets)
       * [Other problems](#other-problems)
-   * [Errors with input files](#errors-with-input-files)
-      * [ERROR Rows have unequal length](#error-rows-have-unequal-length)
+   * [Issues with input files](#issues-with-input-files)
+      * [Rows have unequal length](#rows-have-unequal-length)
       * [Error while parsing an <em>orthoXML</em> input file](#error-while-parsing-an-orthoxml-input-file)
-   * [Errors while plotting main phylogenetic profile plot](#errors-while-plotting-main-phylogenetic-profile-plot)
+   * [Issues while plotting main phylogenetic profile plot](#issues-while-plotting-main-phylogenetic-profile-plot)
       * [Error: arguments imply differing number of rows: 0, 1](#error-arguments-imply-differing-number-of-rows-0-1)
       * [Error: id variables not found in data: geneID](#error-id-variables-not-found-in-data-geneid)
       * [Error: no rows to aggregate](#error-no-rows-to-aggregate)
       * [Error: second argument must be a list](#error-second-argument-must-be-a-list)
       * [Error in if: missing value where TRUE/FALSE needed](#error-in-if-missing-value-where-truefalse-needed)
-   * [Errors by showing Point's info](#errors-by-showing-points-info)
+      * [Why do the customized profile keep refreshing after changing the "\x of present taxa"?](#why-do-the-customized-profile-keep-refreshing-after-changing-the--of-present-taxa)
+   * [Problem by showing Point's info](#problem-by-showing-points-info)
       * [Error: argument is of length zero](#error-argument-is-of-length-zero)
-   * [Errors while plotting domain architecture](#errors-while-plotting-domain-architecture)
+   * [Problems while plotting domain architecture](#problems-while-plotting-domain-architecture)
       * [Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend](#error-aesthetics-must-be-either-length-1-or-the-same-as-the-data-1-x-y-yend-xend)
    * [Other issues](#other-issues)
       * [The download function does not work](#the-download-function-does-not-work)
@@ -36,9 +37,9 @@ Therefore, if you would like to work with the demo data before the data package 
 ## Other problems
 Please read [our instruction for installing and running](https://github.com/BIONF/PhyloProfile/wiki/Installation) *PhyloProfile*.
 
-# Errors with input files
+# Issues with input files
 
-## ERROR Rows have unequal length
+## Rows have unequal length
 If you upload input file in long or wide format, please make sure that all the rows have the same length!!
 
 ## Error while parsing an *orthoXML* input file
@@ -48,7 +49,7 @@ If it still does not, please try to run the `scripts/orthoxmlParser.py -i yourIn
 
 As a last resort there is an alternative perl script (`perl scripts/orthoxmlParser.pl -i yourInput.orthoxml`) that you can try and which does not require any special libraries.
 
-# Errors while plotting main phylogenetic profile plot
+# Issues while plotting main phylogenetic profile plot
 ## Error: arguments imply differing number of rows: 0, 1
 This can happen if your input matrix only contains one line. Check that your input data is formatted correctly.
 
@@ -71,11 +72,11 @@ Since the validity of taxon IDs are now being checked before processing, this er
 ## Why do the customized profile keep refreshing after changing the "% of present taxa"?
 This can happen when changing the threshold while the plot is refreshing. You can avoid this problem by unchecking the _**Auto update plot**_ button (*on bottom left of the parameter panel*).
 
-# Errors by showing Point's info
+# Problem by showing Point's info
 ## Error: argument is of length zero
 Sometimes things go weird. Reselect the taxon/supertaxon that you want to highlight and it will work again.
 
-# Errors while plotting domain architecture
+# Problems while plotting domain architecture
 ## Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend
 Please check whether the ID of the selected sequence (that is shown as orthoID in the *Detailed Plot*) is present in the domain input file. This error is usually caused by the missing ID in the domain input file. [Click here](https://github.com/BIONF/PhyloProfile/wiki/Input-Data#additional-ortholog-annotations-eg-domains) to see the valid format for domain files.
 
