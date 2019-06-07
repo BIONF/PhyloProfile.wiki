@@ -2,18 +2,16 @@ There are some known reasons why *PhyloProfile* might give you an error message.
 
 Table of Contents
 =================
-   * [Problems by Installing the package and its dependencies](#problems-by-installing-the-package-and-its-dependen
-cies)
-      * [R keeps asking for update other packages while using demo data sets](#r-keeps-asking-for-update-
-other-packages-while-using-demo-data-sets)
+
+   * [Table of Contents](#table-of-contents)
+   * [Problems by Installing the package and its dependencies](#problems-by-installing-the-package-and-its-dependencies)
+      * [R keeps asking for update other packages while using demo data sets](#r-keeps-asking-for-update-other-packages-while-using-demo-data-sets)
       * [Other problems](#other-problems)
    * [Errors with input files](#errors-with-input-files)
       * [ERROR Rows have unequal length](#error-rows-have-unequal-length)
       * [Error while parsing an <em>orthoXML</em> input file](#error-while-parsing-an-orthoxml-input-file)
    * [Errors while plotting main phylogenetic profile plot](#errors-while-plotting-main-phylogenetic-profile-plot)
-
-      * [Error: arguments imply differing number of rows: 0, 1](#error-arguments-imply-differing-number-of-rows-0-1
-)
+      * [Error: arguments imply differing number of rows: 0, 1](#error-arguments-imply-differing-number-of-rows-0-1)
       * [Error: id variables not found in data: geneID](#error-id-variables-not-found-in-data-geneid)
       * [Error: no rows to aggregate](#error-no-rows-to-aggregate)
       * [Error: second argument must be a list](#error-second-argument-must-be-a-list)
@@ -21,20 +19,19 @@ other-packages-while-using-demo-data-sets)
    * [Errors by showing Point's info](#errors-by-showing-points-info)
       * [Error: argument is of length zero](#error-argument-is-of-length-zero)
    * [Errors while plotting domain architecture](#errors-while-plotting-domain-architecture)
-      * [Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend](#error-aesthetics
--must-be-either-length-1-or-the-same-as-the-data-1-x-y-yend-xend)
+      * [Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend](#error-aesthetics-must-be-either-length-1-or-the-same-as-the-data-1-x-y-yend-xend)
    * [Other issues](#other-issues)
       * [The download function does not work](#the-download-function-does-not-work)
    * [My bug is missing!](#my-bug-is-missing)
 
 # Problems by Installing the package and its dependencies
-## R keeps asking for update other packages while using demo data sets
+## R keeps asking for update other libraries/packages while using demo data sets
 Until *PhyloProfile* and its data package *PhyloProfileData* are published in Bioconductor, we need to install the development version of the those packages and some other dependencies.
 If you didn't install the *PhyloProfileData* package but still want to use the demo data, *PhyloProfile* will try to automatically install that data package.
-However, there will be 2 issues. First, the data package is not available to be automatically installed, you need to [install it manually from Github](https://github.com/BIONF/PhyloProfile/wiki/Input-Data#how-phyloprofile-retrieves-taxonomy-information).
+However, there will be 2 issues. First, the data package is not available to be automatically installed, you need to install it manually from Github (LINK).
 Second, the demo data implemented inside the data package are accessable in Bioc's ExperimentHub version 1.11.1, which is a development version. Installing this devel package will cause the request for updating other libraries/packages as well.
 
-Therefore, if you would like to work with the demo data before the data package *PhyloProfileData* is offically accpeted by Bioconductor, please [install the devel version of this package via github](https://github.com/BIONF/PhyloProfile/wiki/Input-Data#how-phyloprofile-retrieves-taxonomy-information).
+Therefore, if you would like to work with the demo data before the data package *PhyloProfileData* is offically accpeted by Bioconductor, please install the devel version of this package via github.
 
 ## Other problems
 Please read [our instruction for installing and running](https://github.com/BIONF/PhyloProfile/wiki/Installation) *PhyloProfile*.
@@ -70,6 +67,9 @@ Please check if any of input genes are absent in all taxa, i.e. the complete row
 This happens if we fail to fetch the taxonomy information. This problem is mostly caused by missing taxonomy information in one/some of the new input taxa and it leads to am empty row in the `data/taxonomyMatrix.txt` file.
 One solution could be: remove `data/idList.txt`, `data/rankList.txt` and `data/taxonomyMatrix.txt` files -> restart the tool  -> those taxonomy info files will be reset.
 Since the validity of taxon IDs are now being checked before processing, this error shouldn't be exist any more. However, if it happens to you, please let us know.
+
+## Why do the customized profile keep refreshing after changing the "% of present taxa"?
+This can happen when changing the threshold while the plot is refreshing. You can avoid this problem by unchecking the _**Auto update plot**_ button (*on bottom left of the parameter panel*).
 
 # Errors by showing Point's info
 ## Error: argument is of length zero
