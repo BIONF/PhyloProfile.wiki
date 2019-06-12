@@ -3,7 +3,7 @@ Table of Contents
    * [Install using BiocManager](#install-using-biocmanager)
    * [Install using devtools](#install-using-devtools)
    * [Start PhyloProfile GUI tool](#start-phyloprofile-gui-tool)
-   * [Run PhyloProfile docker image](#run-phyloprofile-docker-image)
+   * [Run PhyloProfile Docker image](#run-phyloprofile-docker-image)
    * [Troubleshooting](#troubleshooting)
       * [Independent packages cannot be installed](#independent-packages-cannot-be-installed)
       * [Vignettes cannot be installed](#vignettes-cannot-be-installed)
@@ -70,7 +70,7 @@ runPhyloProfile()
 ```
 Check your web browser, *PhyloProfile* will be displayed there ;-)
 
-# Run PhyloProfile docker image
+# Run PhyloProfile Docker image
 A [Docker](https://www.docker.com/why-docker) image containing a ready-to-run PhyloProfile GUI tool is available at [Docker Hub](https://hub.docker.com/r/trvinh/phyloprofile). If you already have Docker, or if you don't want to install PhyloProfile by yourself, you can retrieve and use this Docker image by following these steps:
 1. [Install Docker](https://docs.docker.com/install/)
 2. Run Docker
