@@ -138,7 +138,7 @@ OG_1017	ncbi3702	NA	0	0.970055633243
 Here you don't need to add the *pseudo orthologs* into the `orthoID` column, since the background colors are independent from the dots.
 
 ## Wide (matrix) format
-A matrix where rows represent genes and columns represent taxa. Each cell in the matrix contains `<orthoID>#<var1>#<var2>`. Absent values is written as `NA`, e.g. `arath_2339_31:248814#NA#0.2`, or `homsa_8_41:119370#NA` or only `NA` (leads to the same result as `NA#NA#NA`).
+A matrix where rows represent genes and columns represent taxa. Each cell in the matrix contains `<orthoID>#<var1>#<var2>`. Absent values is written as `NA`, e.g. `arath_2339_31:248814#NA#0.2`, or `homsa_8_41:119370#NA#NA` or only `NA` (leads to the same result as `NA#NA#NA`).
 
 The header of first column has to be `geneID`. The header of each taxon must have this format `ncbi12345`, in which `12345` is its NCBI taxon ID.
 
