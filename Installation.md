@@ -40,7 +40,7 @@ running and analysing phylogenetic profiles using the *PhyloProfile* tool, you w
 ```r
 if (!requireNamespace("BiocManager"))
     install.packages("BiocManager")
-BiocManager::install(version = '3.10.0', ask = FALSE)
+BiocManager::install(version = '3.10', ask = FALSE)
 devtools::install_github(
     "bionf/PhyloProfileData",
     INSTALL_opts = c('--no-lock'),
