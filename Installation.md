@@ -1,5 +1,6 @@
 Table of Contents
 =================
+   * [Install R](#install-r)
    * [Install using BiocManager](#install-using-biocmanager)
    * [Install using devtools](#install-using-devtools)
    * [Start PhyloProfile GUI tool](#start-phyloprofile-gui-tool)
@@ -10,16 +11,29 @@ Table of Contents
       * [The startup takes ages](#the-startup-takes-ages)
       * [Python dependencies for OMA parsing scripts](#python-dependencies-for-oma-parsing-scripts)
 
+# Install R
+*PhyloProfile* requires [R](https://cran.r-project.org) (version ≥ 3.6.0). Please install or update R on your computer before continue.
+
+* [R for Linux](https://cran.r-project.org/bin/linux/)
+* [R for Mac OS](https://cran.r-project.org/bin/macosx/)
+* [R for Windows](https://cran.r-project.org/bin/windows/base/)
+
 # Install using BiocManager
-We are preparing to submit *PhyloProfile* to [Bioconductor](https://www.bioconductor.org/). Once the package is accepted, you can easily install it using BiocManager:
+*PhyloProfile* is available at [Bioconductor](https://bioconductor.org/packages/PhyloProfile). To install *PhyloProfile*, start R (version ≥ 3.6.0) and enter:
 
 ```r
-if (!requireNamespace("BiocManager"))
+if (!requireNamespace("BiocManager", quitely = TRUE))
     install.packages("BiocManager")
-
 BiocManager::install("PhyloProfile")
 ```
-*Until then please install the dev version of *PhyloProfile* from our github repository using __[devtools](https://cran.r-project.org/web/packages/devtools/index.html)__.*
+
+To install the development version of PhyloProfile, please use the [devel version](https://bioconductor.org/developers/how-to/useDevel/) of Bioconductor:
+```r
+if (!requireNamespace("BiocManager", quitely = TRUE))
+    install.packages("BiocManager")
+BiocManager::install(version='devel')
+BiocManager::install("PhyloProfile")
+```
 
 # Install using devtools
 To install the dev version from [github](https://github.com/BIONF/PhyloProfile):
@@ -31,21 +45,25 @@ if (!requireNamespace("devtools"))
 devtools::install_github(
     "bionf/PhyloProfile",
     INSTALL_opts = c('--no-lock'),
-    build_opts = c('--no-resave-data')
+    build_vignettes = TRUE
 )
 ```
 
 Since *PhyloProfile* comes together with a data packages called __*PhyloProfileData*__ that contains two demo data sets to illustrate
-running and analysing phylogenetic profiles using the *PhyloProfile* tool, you will need to install this data package if you want to use those demo data. *(NOTE: *PhyloProfileData* will be automatically installed together with *PhyloProfile* whenever PhyloProfile is available in Bioconductor. From then this step will not be needed)*
+running and analysing phylogenetic profiles using the *PhyloProfile* tool, you will need to install this data package if you want to use those demo data. *(NOTE: *PhyloProfileData* will be automatically installed together with *PhyloProfile* if you install PhyloProfile via BiocManager)*
+
 ```r
-if (!requireNamespace("BiocManager"))
+if (!requireNamespace("BiocManager", quitely = TRUE))
     install.packages("BiocManager")
-BiocManager::install(version = '3.10', ask = FALSE)
-devtools::install_github(
-    "bionf/PhyloProfileData",
-    INSTALL_opts = c('--no-lock'),
-    build_opts = c('--no-resave-data')
-)
+BiocManager::install("PhyloProfileData")
+```
+or
+
+```r
+if (!requireNamespace("BiocManager", quitely = TRUE))
+    install.packages("BiocManager")
+BiocManager::install(version='devel')
+BiocManager::install("PhyloProfileData")
 ```
 
 _**For Windows Users:**_
@@ -55,20 +73,15 @@ Please run R as administrator in order to install the libraries into R library p
 In some cases, you need to install *bindrcpp* before installing *PhyloProfile*.
 ```r
 install.packages("bindrcpp", repos = "http://cran.us.r-project.org")
-
-devtools::install_github(
-    "bionf/PhyloProfile",
-    INSTALL_opts = c('--no-lock'),
-    build_opts = c('--no-resave-data')
-)
 ```
+Then follow the steps described above to install *PhyloProfile*.
 
 # Start PhyloProfile GUI tool
 ```r
 library(PhyloProfile)
 runPhyloProfile()
 ```
-Check your web browser, *PhyloProfile* will be displayed there ;-)
+Check your web browser, *PhyloProfile* will be displayed there ;-) For the first time running, the tool will download a [pre-caculated taxonomy data](https://github.com/BIONF/phyloprofile-data). Please be patient until you see a message for uploading input files.
 
 # Run PhyloProfile Docker image
 A [Docker](https://www.docker.com/why-docker) image containing a ready-to-run PhyloProfile GUI tool is available at [Docker Hub](https://hub.docker.com/r/trvinh/phyloprofile). If you already have Docker, or if you don't want to install PhyloProfile by yourself, you can retrieve and use this Docker image by following these steps:
@@ -86,11 +99,17 @@ localhost:8080
 # Troubleshooting
 ## Independent packages cannot be installed
 
-If for any reasons some packages cannot be installed automatically, please do the installation by yourself using the instruction:
+If for any reasons some packages cannot be installed automatically (in case you are installing *PhyloProfile* with devtools::install_github), please do the installation by yourself using the instruction:
 
 ```r
 # Get list of missing packages
-packages <- c("ape", "bioDist", "BiocStyle", "Biostrings", "Cairo", "colourpicker", "data.table", "dendextend", "devtools", "dplyr", "DT", "energy", "GenomeInfoDbData", "ggplot2", "gplots", "GO.db", "grDevices", "gridExtra", "gtable", "knitr", "RColorBrewer", "RCurl", "reshape2", "rmarkdown", "scales", "shiny", "shinyBS", "shinycssloaders", "shinyjs", "stats", "stringr", "svMisc", "tidyr", "taxize", "utils", "OmaDB", "plyr", "zoo")
+packages <- c(
+	"ape", "bioDist", "BiocStyle", "Biostrings", "Cairo", "colourpicker",
+	"data.table", "energy", "ExperimentHub", "ggplot2", "grDevices", "grid",
+	"gridExtra", "pbapply", "RColorBrewer", "shiny", "shinyBS",
+	"shinycssloaders", "shinyjs", "stats", "utils", "OmaDB", "plyr", "xml2",
+	"zoo"
+)
 missingPkg <- packages[!packages %in% rownames(installed.packages())]
 missingPkg
 
@@ -99,10 +118,10 @@ install.packages(missingPkg, dependencies = TRUE, repos="http://cran.us.r-projec
 ```
 
 ## Vignettes cannot be installed
-The installation of PhyloProfile can be terminated due to the unsuccessful generation of the vignettes (e.g. due to missing X11 fonts). In this case, you can turn off the option to create the vignettes while installing the tool by removing `build_opts = c('--no-resave-data')`. For example:
+The installation of PhyloProfile can be terminated due to the unsuccessful generation of the vignettes (e.g. due to missing X11 fonts). In this case, you can turn off the option to create the vignettes while installing the tool by setting `build_vignettes = FALSE` or just remove this option. For example:
 
 ```r
-devtools::install_github("bionf/phyloprofile", INSTALL_opts = c('--no-lock'))
+devtools::install_github("bionf/phyloprofile", INSTALL_opts = c('--no-lock'), build_vignettes = FALSE)
 ```
 
 ## The startup takes ages
