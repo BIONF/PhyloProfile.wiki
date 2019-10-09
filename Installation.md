@@ -109,17 +109,17 @@ In some situations, the installation of *PhyloProfile* is aborted because the [R
 __*Remember to change USERNAME from the following commands to your actual username*__
 
 ```
-wget https://ftp.gwdg.de/pub/misc/cran/src/base/R-3/R-3.6.0.tar.gz
-tar xvfz R-3.6.0.tar.gz
-cd R-3.6.0
-./configure --prefix=/home/USERNAME/R/3.6.0 --enable-memory-profiling --enable-R-shlib --with-blas --with-cairo --with-lapack --with-x=yes
+wget https://ftp.gwdg.de/pub/misc/cran/src/base/R-3/R-3.6.1.tar.gz
+tar xvfz R-3.6.1.tar.gz
+cd R-3.6.1
+./configure --prefix=/home/USERNAME/R/3.6.1 --enable-memory-profiling --enable-R-shlib --with-blas --with-cairo --with-lapack --with-x=yes
 make -j4
 make install
 ```
 
 Then append path of newly installed R into ~/.bashrc file
 ```
-export LD_LIBRARY_PATH=/home/USERNAME/R/3.6.0/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/home/USERNAME/R/3.6.1/lib:$LD_LIBRARY_PATH
 export MANPATH=/home/USERNAME/R/3.6.0/man:$MANPATH
 export JAVA_HOME=/share/applications/java/java8
 export PATH=/home/USERNAME/R/3.6.0/bin:$JAVA_HOME/bin:$PATH
