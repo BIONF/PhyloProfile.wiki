@@ -163,7 +163,7 @@ You can check if cairo and X11 are available in R by going to R terminal and typ
        TRUE        TRUE        TRUE        TRUE        TRUE        TRUE
 ```
 
-If not, you would probably still need to enable them for R (follow the solution for _**Re-install R from source with the options to enable `cairo` and `X11`**_).
+If not, you would probably still need to enable them for R (follow the solution for _**[Re-install R from source with the options to enable `cairo` and `X11`](#1-re-install-r-from-source-with-the-options-to-enable-cairo-and-x11)**_).
 
 
 ## Independent packages cannot be installed
