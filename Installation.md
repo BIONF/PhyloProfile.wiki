@@ -6,6 +6,7 @@ Table of Contents
    * [Start PhyloProfile GUI tool](#start-phyloprofile-gui-tool)
    * [Run PhyloProfile Docker image](#run-phyloprofile-docker-image)
    * [Troubleshooting](#troubleshooting)
+      * [Problem with Cairo library](#problem-with-cairo-library)
       * [Independent packages cannot be installed](#independent-packages-cannot-be-installed)
       * [Vignettes cannot be installed](#vignettes-cannot-be-installed)
       * [The startup takes ages](#the-startup-takes-ages)
@@ -97,6 +98,74 @@ localhost:8080
 ```
 
 # Troubleshooting
+## Problem with Cairo library
+
+In some situations, the installation of *PhyloProfile* is aborted because the [R Cairo package](https://cran.rstudio.com/web/packages/Cairo/index.html) cannot be installed (e.g. due to missing of `cairo.h` file). If you encounter this problem, you can try these solutions:
+
+1. Re-install R from source with the options to enable `cairo` and `X11`
+
+*For Linux:*
+
+__*Remember to change USERNAME from the following commands to your actual username*__
+
+```
+wget https://ftp.gwdg.de/pub/misc/cran/src/base/R-3/R-3.6.0.tar.gz
+tar xvfz R-3.6.0.tar.gz
+cd R-3.6.0
+./configure --prefix=/home/USERNAME/R/3.6.0 --enable-memory-profiling --enable-R-shlib --with-blas --with-cairo --with-lapack --with-x=yes
+make -j4
+make install
+```
+
+Then append path of newly installed R into ~/.bashrc file
+```
+export LD_LIBRARY_PATH=/home/USERNAME/R/3.6.0/lib:$LD_LIBRARY_PATH
+export MANPATH=/home/USERNAME/R/3.6.0/man:$MANPATH
+export JAVA_HOME=/share/applications/java/java8
+export PATH=/home/USERNAME/R/3.6.0/bin:$JAVA_HOME/bin:$PATH
+```
+Source the ~/.bashrc to make changes
+```
+source ~/.bashrc
+```
+
+*For Mac:*
+Download the installation file from https://cran.r-project.org/bin/macosx/ and follow the instruction there. Normally `cairo` and `X11` will be automatically activated.
+
+*For Windows:*
+Do the same as for Mac OS. The link to download R installation file is https://cran.r-project.org/bin/windows/base/.
+
+2. Install `cairo` library from source
+
+*For Linux:*
+```
+sudo apt-get install libcairo2-dev
+```
+*For Mac:*
+```
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" < /dev/null 2> /dev/null
+brew install cairo
+```
+If that cannot help, try to install X11 for Mac, which is called [xQuartz](https://www.xquartz.org/). It should always solve the problem!
+
+*For Windows:* install [GTK+ toolkit](https://www.gtk.org/download/)
+
+If all above steps does not work, you can try to install dev version of `cairo` library from [source](https://www.cairographics.org/download/) using this [instruction](https://www.cairographics.org/download/).
+
+You can check if cairo and X11 are available in R by going to R terminal and type `capabilities()`. If you see `TRUE` for cairo and X11, they are ready to use.
+```
+> capabilities()
+       jpeg         png        tiff       tcltk         X11        aqua
+       TRUE        TRUE        TRUE        TRUE        TRUE        TRUE
+   http/ftp     sockets      libxml        fifo      cledit       iconv
+       TRUE        TRUE        TRUE        TRUE        TRUE        TRUE
+        NLS     profmem       cairo         ICU long.double     libcurl
+       TRUE        TRUE        TRUE        TRUE        TRUE        TRUE
+```
+
+If not, you would probably still need to enable them for R (follow the solution for _**Re-install R from source with the options to enable `cairo` and `X11`**_).
+
+
 ## Independent packages cannot be installed
 
 If for any reasons some packages cannot be installed automatically (in case you are installing *PhyloProfile* with devtools::install_github), please do the installation by yourself using the instruction:
