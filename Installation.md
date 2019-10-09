@@ -102,7 +102,7 @@ localhost:8080
 
 In some situations, the installation of *PhyloProfile* is aborted because the [R Cairo package](https://cran.rstudio.com/web/packages/Cairo/index.html) cannot be installed (e.g. due to missing of `cairo.h` file). If you encounter this problem, you can try these solutions:
 
-1. Re-install R from source with the options to enable `cairo` and `X11`
+### 1. Re-install R from source with the options to enable `cairo` and `X11`
 
 *For Linux:*
 
@@ -135,7 +135,7 @@ Download the installation file from https://cran.r-project.org/bin/macosx/ and f
 *For Windows:*
 Do the same as for Mac OS. The link to download R installation file is https://cran.r-project.org/bin/windows/base/.
 
-2. Install `cairo` library from source
+### 2. Install `cairo` library from source
 
 *For Linux:*
 ```
