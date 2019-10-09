@@ -117,14 +117,14 @@ make -j4
 make install
 ```
 
-Then append path of newly installed R into ~/.bashrc file
+Then append path of newly installed R into `~/.bashrc` file
 ```
 export LD_LIBRARY_PATH=/home/USERNAME/R/3.6.1/lib:$LD_LIBRARY_PATH
 export MANPATH=/home/USERNAME/R/3.6.1/man:$MANPATH
 export JAVA_HOME=/share/applications/java/java8
 export PATH=/home/USERNAME/R/3.6.1/bin:$JAVA_HOME/bin:$PATH
 ```
-Source the ~/.bashrc to make changes
+Source the `~/.bashrc` to make changes
 ```
 source ~/.bashrc
 ```
