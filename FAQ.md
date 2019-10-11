@@ -7,6 +7,7 @@ Table of Contents
    * [Problems by Installing the package and its dependencies](#problems-by-installing-the-package-and-its-dependencies)
       * [R keeps asking for update other libraries/packages while using demo data sets](#r-keeps-asking-for-update-other-librariespackages-while-using-demo-data-sets)
       * [Other problems](#other-problems)
+   * [Issues with parsing new taxa](#issues-with-parsing-new-taxa)
    * [Issues with input files](#issues-with-input-files)
       * [Rows have unequal length](#rows-have-unequal-length)
       * [Error while parsing an <em>orthoXML</em> input file](#error-while-parsing-an-orthoxml-input-file)
@@ -36,6 +37,21 @@ Therefore, if you would like to work with the demo data before the data package 
 
 ## Other problems
 Please read [our instruction for installing and running](https://github.com/BIONF/PhyloProfile/wiki/Installation) *PhyloProfile*.
+
+# Issues with parsing new taxa
+*PhyloProfile* is provided with a set of pre-identified taxa (based on the Quest for Ortholog data set). The taxonomy information in *PhyloProfile* is stored in different files within the `PhyloProfile/PhyloProfile/data` folder (to check where *PhyloProfile* package is installed, im R Terminal type `find.package("PhyloProfile")`). Two most important files are the `preProcessedTaxonomy.txt` and `taxonomyMatrix.txt`. The `preProcessedTaxonomy.txt` file stored a pre-processing NCBI taxonomy database. While the `taxonomyMatrix.txt` file is used for sorting the input taxa in the profile plot.
+
+If your phylogenetic profiles contains taxa that are not part of that set, the new taxa will need to be parsed. Normally, if the new taxa can be found in the `preProcessedTaxonomy.txt`, you can easily parse the taxonomy info for those taxa by clicking on **Parse taxnomoy info** button in the Shiny App of *PhyloProfile*. In case your pre-processing NCBI taxonomy database is out-of-date and some of the new taxa are not in that old database, you will see the **Add taxonomy info** button instead. You have to either manually add those taxa using the **Add taxonomy info** button, or update the `preProcessedTaxonomy.txt` file by using this [script](https://gist.github.com/trvinh/2817efaee93e7920b3a0a54ddb0e92e7)
+```
+Rscript updateNCBITax4PhyloProfile.R
+```
+
+After update the local NCBI taxonomy database and restart *PhyloProfile*, you could use now the **Get taxonomy info** button to parse the info for your new taxa. For some technical reason, if this function not works correctly, you can download the list of those new taxa *(the download button can be found at the end of the new taxa table)* and manually add those taxa into the current taxonomy database of *PhyloProfile* by using this [script](https://gist.github.com/trvinh/e0821c889d5ea24f77838857fb64bffd)
+```
+Rscript manualTaxParser.R unknowTaxa.txt
+```
+
+If all of the solutions above not work, please drop us a message with your input phylogenetic profile file.
 
 # Issues with input files
 
