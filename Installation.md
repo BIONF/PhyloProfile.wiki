@@ -20,7 +20,7 @@ Table of Contents
 * [R for Windows](https://cran.r-project.org/bin/windows/base/)
 
 # Install using BiocManager
-*PhyloProfile* is available at [Bioconductor](https://bioconductor.org/packages/PhyloProfile). To install *PhyloProfile*, start R (version ≥ 3.6.0) and enter:
+*PhyloProfile* is available at [Bioconductor](https://bioconductor.org/packages/PhyloProfile) version ≥ 3.10. To install *PhyloProfile*, start R (version ≥ 3.6.0) and enter:
 
 ```r
 if (!requireNamespace("BiocManager", quietly = TRUE))
