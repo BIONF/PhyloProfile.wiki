@@ -23,14 +23,14 @@ Table of Contents
 *PhyloProfile* is available at [Bioconductor](https://bioconductor.org/packages/PhyloProfile). To install *PhyloProfile*, start R (version ≥ 3.6.0) and enter:
 
 ```r
-if (!requireNamespace("BiocManager", quitely = TRUE))
+if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 BiocManager::install("PhyloProfile")
 ```
 
 To install the development version of PhyloProfile, please use the [devel version](https://bioconductor.org/developers/how-to/useDevel/) of Bioconductor:
 ```r
-if (!requireNamespace("BiocManager", quitely = TRUE))
+if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 BiocManager::install(version='devel')
 BiocManager::install("PhyloProfile")
@@ -54,14 +54,14 @@ Since *PhyloProfile* comes together with a data packages called __*PhyloProfileD
 running and analysing phylogenetic profiles using the *PhyloProfile* tool, you will need to install this data package if you want to use those demo data. *(NOTE: *PhyloProfileData* will be automatically installed together with *PhyloProfile* if you install PhyloProfile via BiocManager)*
 
 ```r
-if (!requireNamespace("BiocManager", quitely = TRUE))
+if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 BiocManager::install("PhyloProfileData")
 ```
 or
 
 ```r
-if (!requireNamespace("BiocManager", quitely = TRUE))
+if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 BiocManager::install(version='devel')
 BiocManager::install("PhyloProfileData")
