@@ -24,6 +24,7 @@ Table of Contents
       * [Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend](#error-aesthetics-must-be-either-length-1-or-the-same-as-the-data-1-x-y-yend-xend)
    * [Other issues](#other-issues)
       * [The download function does not work](#the-download-function-does-not-work)
+      * [Font of plots look awful](#font-of-plots-look-awful)
    * [My bug is missing!](#my-bug-is-missing)
 
 # Problems by Installing the package and its dependencies
