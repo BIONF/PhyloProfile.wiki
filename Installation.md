@@ -99,7 +99,7 @@ localhost:8080
 
 # Troubleshooting
 ## Problem with Cairo library
-*Since v0.99.27 Cairo has been removed from the dependency list, so you shouldn't have problem with installing Cairo package anymore. However, if the font in your plots looks awful as being shown in the following figure, you should install R Cairo library!*
+*Since v0.99.27 Cairo has been removed from the dependency list, so you shouldn't have problem with installing Cairo package anymore. However, if the font in your plots looks awful as being shown in the following figure, you should [install R Cairo library](https://github.com/BIONF/PhyloProfile/wiki/FAQ#font-of-plots-look-awful)!*
 
 ![](images/font_linux.png)
 

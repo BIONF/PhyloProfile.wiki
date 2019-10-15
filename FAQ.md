@@ -106,7 +106,13 @@ This happens if you run `phyloprofile.R` directly in *RStudio*. Click on `Open i
 ## Font of plots look awful
 If you recognize that the text on your plots is difficult to read due to incorrectly redering, like this:
 ![](images/font_linux.png)
-Then you should install R Cairo package ([check this](https://github.com/BIONF/PhyloProfile/wiki/Installation#problem-with-cairo-library)). This issue happens mostly on Linux system.
+Then you should install R Cairo package
+```
+install.packages("Cairo", force = TRUE)
+```
+If you have problem by installing Cairo package, please [check this](https://github.com/BIONF/PhyloProfile/wiki/Installation#problem-with-cairo-library).
+
+This font issue happens mostly on Linux system.
 
 # My bug is missing!
 Please [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) or contact us via email at tran@bio.uni-frankfurt.de.
