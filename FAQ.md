@@ -11,7 +11,7 @@ Table of Contents
    * [Issues with input files](#issues-with-input-files)
       * [Rows have unequal length](#rows-have-unequal-length)
       * [Error while parsing an <em>orthoXML</em> input file](#error-while-parsing-an-orthoxml-input-file)
-   * [Issues while plotting main phylogenetic profile plot](#issues-while-plotting-main-phylogenetic-profile-plot)
+   * [Issues while plotting phylogenetic profile plot](#issues-while-plotting-phylogenetic-profile-plot)
       * [Error: arguments imply differing number of rows: 0, 1](#error-arguments-imply-differing-number-of-rows-0-1)
       * [Error: id variables not found in data: geneID](#error-id-variables-not-found-in-data-geneid)
       * [Error: no rows to aggregate](#error-no-rows-to-aggregate)
@@ -65,7 +65,7 @@ If it still does not, please try to run the `scripts/orthoxmlParser.py -i yourIn
 
 As a last resort there is an alternative perl script (`perl scripts/orthoxmlParser.pl -i yourInput.orthoxml`) that you can try and which does not require any special libraries.
 
-# Issues while plotting main phylogenetic profile plot
+# Issues while plotting phylogenetic profile plot
 ## Error: arguments imply differing number of rows: 0, 1
 This can happen if your input matrix only contains one line. Check that your input data is formatted correctly.
 
@@ -101,6 +101,11 @@ Please check whether the ID of the selected sequence (that is shown as orthoID i
 *Problem*: You clicked on the "Download plot" (or Download filtered data) button, entered a file name on to "Download file" window and clicked Save, but the file...was not saved :(
 
 This happens if you run `phyloprofile.R` directly in *RStudio*. Click on `Open in Browser` to open *PhyloProfile* in your web browser. The download function should then work. This was reproduced on `Ubuntu 14.04 LTS` and it worked with *Firefox*. On MacOS this error wasn't observed so far.
+
+## Font of plots look awful
+If you recognize that the text on your plots is difficult to read due to incorrectly redering, like this:
+![](images/font_linux.png)
+Then you should install R Cairo package ([check this](https://github.com/BIONF/PhyloProfile/wiki/Installation#problem-with-cairo-library)). This issue happens mostly on Linux system.
 
 # My bug is missing!
 Please [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) or contact us via email at tran@bio.uni-frankfurt.de.

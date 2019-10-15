@@ -99,6 +99,9 @@ localhost:8080
 
 # Troubleshooting
 ## Problem with Cairo library
+*Since v0.99.27 Cairo has been removed from the dependency list, so you shouldn't have problem with installing Cairo package anymore. However, if the font in your plots looks awful as being shown in the following figure, you should install R Cairo library!*
+
+![](images/font_linux.png)
 
 In some situations, the installation of *PhyloProfile* is aborted because the [R Cairo package](https://cran.rstudio.com/web/packages/Cairo/index.html) cannot be installed (e.g. due to missing of `cairo.h` file). If you encounter this problem, you can try these solutions:
 
