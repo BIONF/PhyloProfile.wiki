@@ -307,7 +307,9 @@ PhyloProfile required NCBI taxonomy IDs to work. In all kinds of input (*except 
 
 To convert species names into **ncbi+taxonID** format, we provide a function called `Search for NCBI taxonomy IDs`, which can be found in *Function* menu of the tool.
 
-By the first time running PhyloProfile, the complete NCBI taxonomy database will be downloaded and preprocessed into `<libPath>/PhyloProfile/PhyloProfile/data/preProcessedTaxonomy.txt`. If you want to update this file after that, you can run these commands:
+By the first time running PhyloProfile, the complete NCBI taxonomy database will be downloaded and preprocessed into `<libPath>/PhyloProfile/PhyloProfile/data/preProcessedTaxonomy.txt`. 
+
+If you want to [update this file](https://github.com/BIONF/PhyloProfile/wiki/FAQ#issues-with-parsing-new-taxa) after that, you can run these commands:
 
 ```r
 # Download and preprocess NCBI taxonomy information
