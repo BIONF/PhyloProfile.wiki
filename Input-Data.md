@@ -326,6 +326,10 @@ write.table(
 	sep = "\t"
 )
 ```
+or download [this script](https://gist.github.com/trvinh/2817efaee93e7920b3a0a54ddb0e92e7) and run RScript within the UNIX/Mac terminal
+```
+Rscript updateNCBITax4PhyloProfile.R
+```
 
 ## Input taxa does not exist in NCBI
 If your input taxa are not in the taxonomy file `taxonNamesFull.txt`, PhyloProfile will inform users about the missing taxa. There are two possible reasons for this. First, either the missing IDs or the taxonomy file are out-of-date. Second, your taxa are not present in NCBI taxonomy database. In the second case, you have two options to add new taxa to taxonomy file.
