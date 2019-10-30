@@ -3,6 +3,7 @@ Table of Contents
    * [Install R](#install-r)
    * [Install using BiocManager](#install-using-biocmanager)
    * [Install using devtools](#install-using-devtools)
+   * [Install within a conda environment](#install-within-a-conda-environment)
    * [Start PhyloProfile GUI tool](#start-phyloprofile-gui-tool)
    * [Run PhyloProfile Docker image](#run-phyloprofile-docker-image)
    * [Troubleshooting](#troubleshooting)
@@ -76,6 +77,14 @@ In some cases, you need to install *bindrcpp* before installing *PhyloProfile*.
 install.packages("bindrcpp", repos = "http://cran.us.r-project.org")
 ```
 Then follow the steps described above to install *PhyloProfile*.
+
+# Install within a conda environment
+
+If you are using R and install PhyloProfile (with one of the methods above) in a conda environment, you would probable need to set the R_BROWSER environment variable by yourself to run PhyloProfile (or any functions that will open up a web browser tab). Write this line in the `~/.Renviron` file (create one if not exists)
+```
+R_BROWSER=${R_BROWSER-'firefox'}
+```
+Restart R session and your default browser (FireFox in this example) will be good to be used.
 
 # Start PhyloProfile GUI tool
 ```r
