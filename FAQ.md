@@ -1,5 +1,7 @@
 There are some known reasons why *PhyloProfile* might give you an error message. Most often this will be related to input data that is not complete or cannot be fully read by R. Find some potential errors and solutions to them below.
 
+**NOTE: We do not provide support for old versions. If you encounter any failures, please create pull requests. You are responsible for resolving any issues you experience while running old versions of PhyloProfile.**
+
 Table of Contents
 =================
 
