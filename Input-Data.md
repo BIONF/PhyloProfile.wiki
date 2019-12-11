@@ -173,7 +173,9 @@ Rattus_norvegicus	10116
 
 To convert the *OrthoXML* of *OMA Standalone* to a PhyloProfile compatible *OrthoXML* you can use the script in /inst/PhyloProfile/scripts/convert_oma_standalone_orthoxml.py
 (https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/PhyloProfile/scripts/convert_oma_standalone_orthoxml.py):
-`python convert_oma_standalone_orthoxml.py -x oma_output.orthoxml -m taxon_mapping_oma_orthoxml.csv > oma_example_phyloprofile_compatible.orthoxml`
+```
+python convert_oma_standalone_orthoxml.py -x oma_output.orthoxml -m taxon_mapping_oma_orthoxml.csv > oma_example_phyloprofile_compatible.orthoxml
+```
 where *oma_output.orthoxml* is your local OMA output file.
 
 ### OMA Browser
