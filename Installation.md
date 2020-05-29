@@ -14,14 +14,14 @@ Table of Contents
       * [Python dependencies for OMA parsing scripts](#python-dependencies-for-oma-parsing-scripts)
 
 # Install R
-*PhyloProfile* requires [R](https://cran.r-project.org) (version ≥ 3.6.0). Please install or update R on your computer before continue.
+*PhyloProfile* requires [R](https://cran.r-project.org) (please use the latest R stable version as being shown [here](https://bioconductor.org/packages/release/bioc/html/PhyloProfile.html)). Please install or update R on your computer before continue.
 
 * [R for Linux](https://cran.r-project.org/bin/linux/)
 * [R for Mac OS](https://cran.r-project.org/bin/macosx/)
 * [R for Windows](https://cran.r-project.org/bin/windows/base/)
 
 # Install using BiocManager
-*PhyloProfile* is available at [Bioconductor](https://bioconductor.org/packages/PhyloProfile) version ≥ 3.10. To install *PhyloProfile*, start R (version ≥ 3.6.0) and enter:
+*PhyloProfile* is available at [Bioconductor](https://bioconductor.org/packages/PhyloProfile) version ≥ 3.10. To install *PhyloProfile*, start R and enter:
 
 ```r
 if (!requireNamespace("BiocManager", quietly = TRUE))
