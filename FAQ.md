@@ -45,8 +45,8 @@ Please read [our instruction for installing and running](https://github.com/BION
 
 # Problems with dependencies
 
-## Rcpp v1.0.5
-
+## Rcpp
+*(Mostly related to Rcpp 1.0.5)*
 **Rcpp cannot be loaded**, **Symbol not found: _EXTPTR_PTR**
 ```
 > library(PhyloProfile)
