@@ -46,8 +46,8 @@ Please read [our instruction for installing and running](https://github.com/BION
 # Problems with dependencies
 
 ## Rcpp
-*(Mostly related to Rcpp 1.0.5)*
-**Rcpp cannot be loaded**, **Symbol not found: _EXTPTR_PTR**
+
+**Rcpp cannot be loaded**, **Symbol not found: _EXTPTR_PTR** *(Mostly related to Rcpp 1.0.5)*
 ```
 > library(PhyloProfile)
 Error: package or namespace load failed for 'PhyloProfile' in dyn.load(file, DLLpath = DLLpath, ...):
