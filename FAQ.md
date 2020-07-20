@@ -9,6 +9,8 @@ Table of Contents
    * [Problems by Installing the package and its dependencies](#problems-by-installing-the-package-and-its-dependencies)
       * [R keeps asking for update other libraries/packages while using demo data sets](#r-keeps-asking-for-update-other-librariespackages-while-using-demo-data-sets)
       * [Other problems](#other-problems)
+   * [Problems with dependencies](#problems-with-dependencies)
+      * [Rcpp](#rcpp)
    * [Issues with parsing new taxa](#issues-with-parsing-new-taxa)
    * [Issues with input files](#issues-with-input-files)
       * [Rows have unequal length](#rows-have-unequal-length)
@@ -40,6 +42,31 @@ Therefore, if you would like to work with the demo data before the data package 
 
 ## Other problems
 Please read [our instruction for installing and running](https://github.com/BIONF/PhyloProfile/wiki/Installation) *PhyloProfile*.
+
+# Problems with dependencies
+
+## Rcpp v1.0.5
+
+**Rcpp cannot be loaded**, **Symbol not found: _EXTPTR_PTR**
+```
+> library(PhyloProfile)
+Error: package or namespace load failed for 'PhyloProfile' in dyn.load(file, DLLpath = DLLpath, ...):
+ unable to load shared object '/Library/Frameworks/R.framework/Versions/4.0/Resources/library/Rcpp/libs/Rcpp.so':
+  dlopen(/Library/Frameworks/R.framework/Versions/4.0/Resources/library/Rcpp/libs/Rcpp.so, 6): Symbol not found: _EXTPTR_PTR
+  Referenced from: /Library/Frameworks/R.framework/Versions/4.0/Resources/library/Rcpp/libs/Rcpp.so
+  Expected in: /Library/Frameworks/R.framework/Resources/lib/libR.dylib
+ in /Library/Frameworks/R.framework/Versions/4.0/Resources/library/Rcpp/libs/Rcpp.so
+```
+
+If you encounter this issue, please install *Rcpp* from source
+```
+install.packages("Rcpp", type = "source")
+```
+Another solution is downgrade *Rcpp* to the older working version (e.g. v1.0.4)
+```
+devtools::install_version('Rcpp', version = '1.0.4', repos = 'http://cran.us.r-project.org')
+```
+After restarting R session, *Rcpp* should be loaded correctly again.
 
 # Issues with parsing new taxa
 *PhyloProfile* is provided with a set of pre-identified taxa (based on the Quest for Ortholog data set). The taxonomy information in *PhyloProfile* is stored in different files within the `PhyloProfile/PhyloProfile/data` folder (to check where *PhyloProfile* package is installed, im R Terminal type `find.package("PhyloProfile")`). Two most important files are the `preProcessedTaxonomy.txt` and `taxonomyMatrix.txt`. The `preProcessedTaxonomy.txt` file stored a pre-processing NCBI taxonomy database. While the `taxonomyMatrix.txt` file is used for sorting the input taxa in the profile plot.
