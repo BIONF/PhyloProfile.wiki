@@ -11,6 +11,7 @@ Table of Contents
       * [Other problems](#other-problems)
    * [Problems with dependencies](#problems-with-dependencies)
       * [Rcpp](#rcpp)
+   * [PhyloProfile cannot be opened](#phyloprofile-cannot-be-opened)
    * [Issues with parsing new taxa](#issues-with-parsing-new-taxa)
    * [Issues with input files](#issues-with-input-files)
       * [Rows have unequal length](#rows-have-unequal-length)
@@ -67,6 +68,20 @@ Another solution is downgrade *Rcpp* to the older working version (e.g. v1.0.4)
 devtools::install_version('Rcpp', version = '1.0.4', repos = 'http://cran.us.r-project.org')
 ```
 After restarting R session, *Rcpp* should be loaded correctly again.
+
+# PhyloProfile cannot be opened
+
+*PhyloProfile* was installed sucessully, but when you started it, you got this error message:
+```r
+Listening on http://127.0.1:7386
+Error in utils::browseURL(appUrl) : 
+  'browser' must be a non-empty chracter string
+```
+This is because the `R_BROWSER` environment variable of R was nor correctly set. To configure it with your browser (e.g. **firefox**), open `~/.Rprofile` (or create one if not exists) and put this line into that file:
+```
+options(browser="firefox")
+```
+Restart your R session, this problem should be solved!
 
 # Issues with parsing new taxa
 *PhyloProfile* is provided with a set of pre-identified taxa (based on the Quest for Ortholog data set). The taxonomy information in *PhyloProfile* is stored in different files within the `PhyloProfile/PhyloProfile/data` folder (to check where *PhyloProfile* package is installed, im R Terminal type `find.package("PhyloProfile")`). Two most important files are the `preProcessedTaxonomy.txt` and `taxonomyMatrix.txt`. The `preProcessedTaxonomy.txt` file stored a pre-processing NCBI taxonomy database. While the `taxonomyMatrix.txt` file is used for sorting the input taxa in the profile plot.
