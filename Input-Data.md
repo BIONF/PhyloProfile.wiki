@@ -179,28 +179,14 @@ python convert_oma_standalone_orthoxml.py -x oma_output.orthoxml -m taxon_mappin
 where *oma_output.orthoxml* is your local OMA output file.
 
 ### OMA Browser
-****From v0.3.0 you can directly upload list of OMA IDs or Uniprot IDs into PhyloProfile as a supported input format. The obtained OMA data can be optionally downloaded for later use.***
 
-~~If you prefer to use precalculated *Orthologous Pairs* (PAIRs), *Orthologoup Groups" (OGs) or *Hierarchical Orthologous Groups* (HOGs) from the [*OMA Browser*](http://omabrowser.org/oma/home/) you can download them right away from the commandline. To this end we provide `scripts/get_oma_browser.py`, which can connect to the online OMA Databse and outputs the required information in compatible format for PhyloProfile. The input for this script is a list of *OMA* protein IDs (e.g. `RATNO03710`) or *Uniprot* IDs (e.g. `P53_HUMAN`). The types of IDs can be mixed.~~
-
-~~Running~~
-
-~~`python ./scripts/get_oma_browser.py -i data/demo/oma/omaIDs.list -t PAIR`~~
-
-~~*(replace -t PAIR by -t OG or -t HOG for getting OGs or HOGs instead of PAIRs.)*~~
-
-~~will yield 3 input files for *PhyloProfile*:~~
-~~- `omaIDs.list.phyloprofile`: the main file contains phylogenetic profile for query proteins.~~
-~~- `omaIDs.list.fa`: multi-fasta file contains sequences for all proteins.~~
-~~- `omaIDs.list.domains`: the domain annotation file fetched from OMA for those orthologous proteins.~~
-
-~~**NOTE: the `get_oma_browser.py`script requires the Core API Library to work. You can install it with the command `pip install coreapi`.*~~
+From v0.3.0 you can directly upload list of OMA IDs or Uniprot IDs into PhyloProfile as a supported input format. The obtained OMA data can be optionally downloaded for later use.
 
 ### Other OrthoXML inputs?
 PhyloProfile was tested with an example OrthoXML from their website and converted OrthoXML as given by OMA. If it does not work with your XML file, please let us know!
 
-## Using HaMStR tool
-The newest version of our ortholog prediction tool [HaMStR](https://github.com/BIONF/HaMStR) can generate  phylogenetic profiles together with domain architecture files for directly uploading into PhyloProfile.
+## Using fDOG tool
+Our new ortholog prediction tool [fDOG](https://github.com/BIONF/fDOG) can generate  phylogenetic profiles together with domain architecture files for directly uploading into PhyloProfile.
 
 ## Manually prepare input files
 in [Multi-FASTA](#multi-fasta-format), [long](#long-format) or [wide](#wide-matrix-format) format :)
