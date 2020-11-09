@@ -84,7 +84,7 @@ If you are using R and install PhyloProfile (with one of the methods above) in a
 ```
 R_BROWSER=${R_BROWSER-'firefox'}
 ```
-Restart the terminal (or use `source ~/.bashrc`) to restart the R session and your default browser (FireFox in this example) will be good to be used.
+Restart the terminal (or use `source ~/.bashrc`) and restart the R session, now your default browser (FireFox in this example) will be good to be used.
 
 # Start PhyloProfile GUI tool
 ```r
