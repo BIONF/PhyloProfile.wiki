@@ -77,11 +77,19 @@ Listening on http://127.0.1:7386
 Error in utils::browseURL(appUrl) : 
   'browser' must be a non-empty chracter string
 ```
-This is because the `R_BROWSER` environment variable of R was nor correctly set. To configure it with your browser (e.g. **firefox**), open `~/.Rprofile` (or create one if not exists) and put this line into that file:
+This is because the `R_BROWSER` environment variable of R was nor correctly set. To configure it with your browser (e.g. **firefox**), write this line in the `~/.bashrc` (or `~/.bash_profile` for macOS)
+
+```
+export R_BROWSER=${R_BROWSER-'firefox'}
+```
+Restart the terminal (or use `source ~/.bashrc` and restart the R session), now your default browser (FireFox in this example) will be good to be used.
+
+If not, please open `~/.Rprofile` (or create one if not exists) and put this line into that file:
 ```
 options(browser="firefox")
 ```
 Restart your R session, this problem should be solved!
+
 
 # Issues with parsing new taxa
 *PhyloProfile* is provided with a set of pre-identified taxa (based on the Quest for Ortholog data set). The taxonomy information in *PhyloProfile* is stored in different files within the `PhyloProfile/PhyloProfile/data` folder (to check where *PhyloProfile* package is installed, im R Terminal type `find.package("PhyloProfile")`). Two most important files are the `preProcessedTaxonomy.txt` and `taxonomyMatrix.txt`. The `preProcessedTaxonomy.txt` file stored a pre-processing NCBI taxonomy database. While the `taxonomyMatrix.txt` file is used for sorting the input taxa in the profile plot.
