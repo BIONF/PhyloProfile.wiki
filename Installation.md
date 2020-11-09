@@ -80,6 +80,19 @@ Then follow the steps described above to install *PhyloProfile*.
 
 # Install within a conda environment
 
+*PhyloProfile* can also be installed within a [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/) environment. First, add [bioconda](https://bioconda.github.io/user/install.html#set-up-channels) to the list of your conda channels:
+```
+conda config --add channels defaults
+conda config --add channels bioconda
+conda config --add channels conda-forge
+```
+then install *PhyloProfile* using the standard `conda install` command:
+```
+conda install bioconductor-phyloprofile
+```
+
+This installation step can take a while regardless of the method used, as all necessary dependencies will be downloaded and installed automatically. *(Note: Depending on your system this sometimes fails, please check the console log for error messages concerning the dependency installation)*
+
 If you are using R and install PhyloProfile (with one of the methods above) in a conda environment, you would probable need to set the R_BROWSER environment variable by yourself to run PhyloProfile (or any functions that will open up a web browser tab). Write this line in the `~/.bashrc` (or `~/.bash_profile` for macOS) *OR if that not helps*, in `~/.Renviron` file (create one if not exists)
 ```
 R_BROWSER=${R_BROWSER-'firefox'}
