@@ -80,11 +80,11 @@ Then follow the steps described above to install *PhyloProfile*.
 
 # Install within a conda environment
 
-If you are using R and install PhyloProfile (with one of the methods above) in a conda environment, you would probable need to set the R_BROWSER environment variable by yourself to run PhyloProfile (or any functions that will open up a web browser tab). Write this line in the `~/.Renviron` file (create one if not exists)
+If you are using R and install PhyloProfile (with one of the methods above) in a conda environment, you would probable need to set the R_BROWSER environment variable by yourself to run PhyloProfile (or any functions that will open up a web browser tab). Write this line in the `~/.bashrc` (or `~/.bash_profile` for macOS) *OR if that not helps*, in `~/.Renviron` file (create one if not exists)
 ```
 R_BROWSER=${R_BROWSER-'firefox'}
 ```
-Restart R session and your default browser (FireFox in this example) will be good to be used.
+Restart the terminal (or use `source ~/.bashrc`) to restart the R session and your default browser (FireFox in this example) will be good to be used.
 
 # Start PhyloProfile GUI tool
 ```r
