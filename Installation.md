@@ -9,9 +9,12 @@ Table of Contents
    * [Troubleshooting](#troubleshooting)
       * [Problem with Cairo library](#problem-with-cairo-library)
       * [Independent packages cannot be installed](#independent-packages-cannot-be-installed)
+      * [Error 'browser' must be a non-empty chracter string](#Error-browser-must-be-a-non-empty-chracter-string)
       * [Vignettes cannot be installed](#vignettes-cannot-be-installed)
       * [The startup takes ages](#the-startup-takes-ages)
       * [Python dependencies for OMA parsing scripts](#python-dependencies-for-oma-parsing-scripts)
+
+
 
 # Install R
 *PhyloProfile* requires [R](https://cran.r-project.org) (please use the latest R stable version as being shown [here](https://bioconductor.org/packages/release/bioc/html/PhyloProfile.html)). Please install or update R on your computer before continue.
