@@ -93,12 +93,6 @@ conda install bioconductor-phyloprofile
 
 This installation step can take a while regardless of the method used, as all necessary dependencies will be downloaded and installed automatically. *(Note: Depending on your system this sometimes fails, please check the console log for error messages concerning the dependency installation)*
 
-If you are using R and install PhyloProfile (with one of the methods above) in a conda environment, you would probable need to set the R_BROWSER environment variable by yourself to run PhyloProfile (or any functions that will open up a web browser tab). Write this line in the `~/.bashrc` (or `~/.bash_profile` for macOS) *OR if that not helps*, in `~/.Renviron` file (create one if not exists)
-```
-R_BROWSER=${R_BROWSER-'firefox'}
-```
-Restart the terminal (or use `source ~/.bashrc`) and restart the R session, now your default browser (FireFox in this example) will be good to be used.
-
 # Start PhyloProfile GUI tool
 ```r
 library(PhyloProfile)
@@ -217,6 +211,14 @@ The installation of PhyloProfile can be terminated due to the unsuccessful gener
 ```r
 devtools::install_github("bionf/phyloprofile", INSTALL_opts = c('--no-lock'), build_vignettes = FALSE)
 ```
+
+## Error 'browser' must be a non-empty chracter string
+
+If you installed PhyloProfile (with one of the methods above) directly in R terminal within a conda environment but without using `conda install`, you would probable need to set the R_BROWSER environment variable by yourself to run PhyloProfile (or any functions that will open up a web browser tab). Write this line in the `~/.bashrc` (or `~/.bash_profile` for macOS)
+```
+export R_BROWSER=${R_BROWSER-'firefox'}
+```
+Restart the terminal (or use `source ~/.bashrc` and restart the R session), now your default browser (FireFox in this example) will be good to be used. If not, please read [our FAQ](https://github.com/BIONF/PhyloProfile/wiki/FAQ#phyloprofile-cannot-be-opened).
 
 ## The startup takes ages
 For the first time running, the tool will download and process the complete [NCBI taxonomy database](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdmp.zip) into a readable format for PhyloProfile. Please be patient until you see a message for uploading input files. It will take normally less than 2 minutes.
