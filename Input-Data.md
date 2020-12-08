@@ -287,7 +287,7 @@ OG_1017	cat5
 OG_1018	cat2
 ```
 
-You can find an example for the (LCA Microspodiria)[https://github.com/BIONF/phyloprofile-data/tree/master/demoInput] demo data set (here)[https://raw.githubusercontent.com/BIONF/phyloprofile-data/master/demoInput/others/test.categories].
+You can find an example for the [LCA Microspodiria](https://github.com/BIONF/phyloprofile-data/tree/master/demoInput) demo data set [here](https://raw.githubusercontent.com/BIONF/phyloprofile-data/master/demoInput/others/test.categories).
 
 # How PhyloProfile retrieves taxonomy information
 ## Input taxa can be found in NCBI taxonomy database
