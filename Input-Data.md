@@ -12,7 +12,7 @@
          * [OMA Standalone](#oma-standalone)
          * [OMA Browser](#oma-browser)
          * [Other OrthoXML inputs?](#other-orthoxml-inputs)
-      * [Using HaMStR tool](#using-hamstr-tool)
+      * [Using fDOG tool](#using-fdog-tool)
       * [Manually prepare input files](#manually-prepare-input-files)
    * [Additional input files](#additional-input-files)
       * [Ortholog annotations (e.g. domains)](#ortholog-annotations-eg-domains)
