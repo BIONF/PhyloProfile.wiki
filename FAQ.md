@@ -30,6 +30,7 @@ Table of Contents
    * [Other issues](#other-issues)
       * [The download function does not work](#the-download-function-does-not-work)
       * [Font of plots look awful](#font-of-plots-look-awful)
+      * [Wrong link to public databases](#wrong-link-to-public-databases)
    * [My bug is missing!](#my-bug-is-missing)
 
 # Problems by Installing the package and its dependencies
@@ -165,6 +166,8 @@ install.packages("Cairo", force = TRUE)
 If you have problem by installing Cairo package, please [check this](https://github.com/BIONF/PhyloProfile/wiki/Installation#problem-with-cairo-library).
 
 This font issue happens mostly on Linux system.
+
+## Wrong link to public databases
 
 # My bug is missing!
 Please [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) or contact us via email at tran@bio.uni-frankfurt.de.
