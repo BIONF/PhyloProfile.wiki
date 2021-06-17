@@ -30,7 +30,7 @@ Table of Contents
    * [Other issues](#other-issues)
       * [The download function does not work](#the-download-function-does-not-work)
       * [Font of plots look awful](#font-of-plots-look-awful)
-      * [Wrong link to public databases](#wrong-link-to-public-databases)
+      * [Wrong info from public databases](#wrong-info-from-public-databases)
    * [My bug is missing!](#my-bug-is-missing)
 
 # Problems by Installing the package and its dependencies
@@ -167,7 +167,7 @@ If you have problem by installing Cairo package, please [check this](https://git
 
 This font issue happens mostly on Linux system.
 
-## Wrong link to public databases
+## Wrong info from public databases
 
 Links to public databases e.g. NCBI, UniProt were automatically generated using the corresponding taxonomy ID and protein ID from the selected protein. Sometimes the content of the website has been changed, which leads to a wrong information for that protein.
 
