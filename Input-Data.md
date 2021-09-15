@@ -19,6 +19,7 @@
       * [Amino acid sequences (in FASTA format)](#amino-acid-sequences-in-fasta-format)
       * [User-defined species tree](#user-defined-species-tree)
       * [Gene categories](#gene-categories)
+   * [Use with config file](#use-with-config-file)
    * [How PhyloProfile retrieves taxonomy information](#how-phyloprofile-retrieves-taxonomy-information)
       * [Input taxa can be found in NCBI taxonomy database](#input-taxa-can-be-found-in-ncbi-taxonomy-database)
       * [Input taxa does not exist in NCBI](#input-taxa-does-not-exist-in-ncbi)
@@ -288,6 +289,62 @@ OG_1018	cat2
 ```
 
 You can find an example for the [LCA Microspodiria](https://github.com/BIONF/phyloprofile-data/tree/master/demoInput) demo data set [here](https://raw.githubusercontent.com/BIONF/phyloprofile-data/master/demoInput/others/test.categories).
+
+# Use with config file
+
+If you don't want to manually upload the input files via the GUI, as well as change some settings every time, you can create a config file and run PhyloProfile directly with your predefined settings. The config file is a text file written in [YAML format](https://www.redhat.com/en/topics/automation/what-is-yaml). For example, this is the contain of a `test_config.yml`:
+
+```
+---
+# input files
+mainInput: /Users/vinh/test.main.long
+domainInput: /Users/vinh/Desktop/101621at6656.domains
+fastaInput: /Users/vinh/Desktop/bionf/fastaFiles/concatenatedFile.fa
+treeInput: NULL
+# define taxonomy rank / reference taxon (optional)
+rank: genus
+refspec: Homo
+# others (optional)
+# wrong value will be replaced by default value
+clusterProfile: FALSE
+xAxis: taxa
+profileTypeClustering: binary
+distMethodClustering: maximum
+```
+
+In a config file, the only the `mainInput` is required and set to the absolute path of the main phylogenetic profile input file. The other input files (`domainInput`, `fastaInput` and `treeInput`) can be set to `NULL` if they do not exist (see `treeInput` in the example). Other settings are also optional. If they are not defined, or are set with an unacceptable values, the default values will be used. 
+
+List of currently available parameters:
+
+| Variable (* required) | Value type | Description | Possible values (*default* in bold) |
+|----------|------------|-------------|-----------------|
+| mainInput (*) | text | Path to main input phylogenetic profiles | Absolute path to main input file |
+| domainInput | text | Path to domain input | Absolute path to domain file, *or* **NULL** |
+| fastaInput | text | Path to fasta file | Absolute path to fasta file, *or* **NULL** |
+| treeInput | text | Path to tree file for sorting taxa | Absolute path to tree file, *or* **NULL** |
+| rank | text | Working taxonomy rank | strain, **species**, genus, family, order, class, phylum, kingdom, superkingdom |
+| refspec | text | Selected reference taxon (e.g. `homo`) | |
+| clusterProfile | boolean | Flag to cluster profiles | TRUE, **FALSE** |
+| profileTypeClustering | text | Type of profiles used for clustering | **binary**, var1, var2 |
+| distMethodClustering | text | Distance method for clustering | *for binary profiles only*: **euclidean**, maximum, manhattan, canberra, binary, pearson; *for both binary and non-binary profiles*: **mutualInformation**, distanceCorrelation |
+| clusterMethod | text | Clustering method | single, **complete**, average, mcquitty, median, centroid |
+| xAxis | text | Type of x-Axis | **taxa**, gene |
+
+*(will continue being expanded...)*
+
+The smallest config file `tiny_config.yml` will look like this:
+
+```
+---
+mainInput: /Users/vinh/test.main.long
+```
+
+To run PhyloProfile with a config file, simply use the command:
+
+```{r}
+library(PhyloProfile)
+runPhyloProfile("/absolute/path/to/my/test_config.yml")
+```
 
 # How PhyloProfile retrieves taxonomy information
 ## Input taxa can be found in NCBI taxonomy database
