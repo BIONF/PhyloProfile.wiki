@@ -136,7 +136,7 @@ Please check if any of input genes are absent in all taxa, i.e. the complete row
 
 ## Error in if: missing value where TRUE/FALSE needed
 This happens if we fail to fetch the taxonomy information. This problem is mostly caused by missing taxonomy information in one/some of the new input taxa and it leads to am empty row in the `data/taxonomyMatrix.txt` file.
-One solution could be: remove `data/idList.txt`, `data/rankList.txt` and `data/taxonomyMatrix.txt` files -> restart the tool  -> those taxonomy info files will be reset.
+Using the function "Reset taxonomy data" in the `Function` menu to reset the taxonomy files back to their original working state could solve the problem.
 Since the validity of taxon IDs are now being checked before processing, this error shouldn't be exist any more. However, if it happens to you, please let us know.
 
 ## Why do the customized profile keep refreshing after changing the "% of present taxa"?
