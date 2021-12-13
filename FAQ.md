@@ -31,6 +31,7 @@ Table of Contents
       * [The download function does not work](#the-download-function-does-not-work)
       * [Font of plots look awful](#font-of-plots-look-awful)
       * [Wrong info from public databases](#wrong-info-from-public-databases)
+      * [Problem with ExperimentHub](#problem-with-ExperimentHub)
    * [My bug is missing!](#my-bug-is-missing)
 
 # Problems by Installing the package and its dependencies
@@ -170,6 +171,28 @@ This font issue happens mostly on Linux system.
 ## Wrong info from public databases
 
 Links to public databases (e.g. NCBI, UniProt, PFAM, SMART) were automatically generated using the corresponding taxonomy ID and protein ID from the selected protein. Sometimes the content of the website does not show the correct information for that protein, especially when you are using _your own sequence ID_. 
+
+## Problem with ExperimentHub
+For the first time installing *PhyloProfile*, you could get this error:
+
+```
+Error in .updateHubDB(hub_bfc, .class, url, proxy, localHub) : 
+Invalid Cache: sqlite file
+Hub has not been added to cache
+Run again with 'localHub=FALSE'
+``` 
+
+This is because there is no Cache for ExperimentHub found in your system. You can create one by using this code (run in R terminal)
+
+```{R}
+library(ExperimentHub)
+## create the new default caching location
+newcache = tools::R_user_dir("ExperimentHub", which="cache")
+setExperimentHubOption("CACHE", newcache)
+eh = ExperimentHub()
+```
+
+In some cases, if you already have an old Cache that is not compatible any more with the working version of ExperimentalHub for PhyloProfile, please check [the solutions in this page].(https://bioconductor.org/packages/devel/bioc/vignettes/ExperimentHub/inst/doc/ExperimentHub.html#default-caching-location-update)
 
 # My bug is missing!
 Please [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) or contact us via email at tran@bio.uni-frankfurt.de.
