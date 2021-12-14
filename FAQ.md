@@ -27,6 +27,8 @@ Table of Contents
       * [Error: argument is of length zero](#error-argument-is-of-length-zero)
    * [Problems while plotting domain architecture](#problems-while-plotting-domain-architecture)
       * [Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend](#error-aesthetics-must-be-either-length-1-or-the-same-as-the-data-1-x-y-yend-xend)
+   * [Problems with analysis functions](#problems-with-analysis-functions)
+      * [Errors in Gene Age Estimation function](#errors-in-gene-age-estimation-function)
    * [Other issues](#other-issues)
       * [The download function does not work](#the-download-function-does-not-work)
       * [Font of plots look awful](#font-of-plots-look-awful)
@@ -150,6 +152,13 @@ Sometimes things go weird. Reselect the taxon/supertaxon that you want to highli
 # Problems while plotting domain architecture
 ## Error: Aesthetics must be either length 1 or the same as the data (1): x, y, yend, xend
 Please check whether the ID of the selected sequence (that is shown as orthoID in the *Detailed Plot*) is present in the domain input file. This error is usually caused by the missing ID in the domain input file. [Click here](https://github.com/BIONF/PhyloProfile/wiki/Input-Data#additional-ortholog-annotations-eg-domains) to see the valid format for domain files.
+
+# Problems with analysis functions
+## Errors in Gene Age Estimation function
+```
+Error: invalid 'times' argument
+```
+Please check if you are working with taxonomy rank **Strain**, but your reference species has a **Species** ID. If yes, please change taxonomy rank to **Species** and run the function again.
 
 # Other issues
 ## The download function does not work
