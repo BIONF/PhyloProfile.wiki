@@ -16,4 +16,6 @@
 
 **[[Input Data]]**
 
+**[[PhyloProfile and the NCBI taxonomy database]]**
+
 **[[FAQ]]**
