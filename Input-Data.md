@@ -386,7 +386,7 @@ If your input taxa are not in the taxonomy file `taxonNamesFull.txt`, PhyloProfi
 ncbiID	fullName	rank	parentID
 9000001	abcdef	species	3702
 ```
-where, `9000001` is taxon ID defined by you (be make sure that *9000001* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon (*NOTE: set* `norank` *for* **strain**), `3702` is the already known ID of the next higher rank.
+where, `9000001` is taxon ID defined by you (be make sure that *9000001* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon, `3702` is the already known ID of the next higher rank.
 
 # Examples
 Please take a look at the example files at `inst/extdata/test.main.fasta`, `inst/extdata/test.main.wide`, `inst/extdata/test.main.long` or `inst/extdata/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `inst/extdata/domainFiles` and `inst/extdata/fastaFiles` you can find examples for the additional ortholog annotations with domains and sequence files in FASTA format.
