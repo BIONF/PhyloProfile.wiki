@@ -277,7 +277,20 @@ has two singletons - one on the edge leading from the common ancestor of A & B t
 [(reference)](http://blog.phytools.org/2013/06/robust-newick-tree-reader.html)
 
 ## List of sorted taxa
-blablabla
+
+Another option to have the taxa sorted is providing a ordered list of taxon IDs. For example
+
+```
+ncbi3702
+ncbi2234
+ncbi329726
+ncbi3711
+ncbi7029
+```
+
+where the first line is the reference species.
+
+_**NOTE**: if an ordered taxon list is given, the option for selecting reference taxon and changing the working taxonomy rank will be disabled._
 
 
 ## Gene categories
