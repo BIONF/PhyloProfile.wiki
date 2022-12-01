@@ -18,6 +18,7 @@
       * [Ortholog annotations (e.g. domains)](#ortholog-annotations-eg-domains)
       * [Amino acid sequences (in FASTA format)](#amino-acid-sequences-in-fasta-format)
       * [User-defined species tree](#user-defined-species-tree)
+      * [List of sorted taxa](#list-of-sorted-taxa)
       * [Gene categories](#gene-categories)
    * [Use with config file](#use-with-config-file)
    * [How PhyloProfile retrieves taxonomy information](#how-phyloprofile-retrieves-taxonomy-information)
@@ -274,6 +275,10 @@ has no singletons; whereas:
 has two singletons - one on the edge leading from the common ancestor of A & B to tip A, and another below the clade containing A, B, C, and D.
 
 [(reference)](http://blog.phytools.org/2013/06/robust-newick-tree-reader.html)
+
+## List of sorted taxa
+blablabla
+
 
 ## Gene categories
 
