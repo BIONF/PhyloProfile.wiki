@@ -18,7 +18,7 @@ If your phylogenetic profiles contains taxa that are not part of that set, the n
 
 Whenever a new taxon is added into the taxonomy data of PhyloProfile, the taxonomy files will be changed. If you encounter any troubles related to the taxonomy, such as error by parsing new taxa, not all input taxa can be found, the order of your taxa in the profile plot looks weird, etc., you should _**Reset the NCBI taxonomy DB**_.
 
-You can also _**export the taxonomy database**_ of your current working project for backing up.
+You can also _**Export taxonomy DB files**_ of your current working project for backing up.
 
 Last but not least, you can _**Import taxonomy DB files**_ from your old analyses to PhyloProfile by providing the folder that contains these files: **newTaxa.txt**, **idList.txt**, **rankList.txt**, **taxonNamesReduced.txt**, **taxonomyMatrix.txt** and **preCalcTree.nw** (optional).
 
