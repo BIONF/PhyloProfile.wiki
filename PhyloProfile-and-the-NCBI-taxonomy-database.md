@@ -25,3 +25,7 @@ Last but not least, you can _**Import taxonomy DB files**_ from your old analyse
 ## Working with taxa that do not have NCBI taxonomy IDs
 
 ![Alt Text](https://media.giphy.com/media/hvN3SkNMRSB7mZa8JL/giphy.gif)
+
+## How PhyloProfile sorts taxa
+
+![Alt Text](https://media.giphy.com/media/hvN3SkNMRSB7mZa8JL/giphy.gif)
