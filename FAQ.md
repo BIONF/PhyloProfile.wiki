@@ -34,6 +34,7 @@ Table of Contents
       * [Font of plots look awful](#font-of-plots-look-awful)
       * [Wrong info from public databases](#wrong-info-from-public-databases)
       * [Problem with ExperimentHub](#problem-with-ExperimentHub)
+      * [Timeout error while downloading taxdmp.zip](#Timeout-error-while-downloading-taxdmp.zip)
    * [My bug is missing!](#my-bug-is-missing)
 
 # Problems by Installing the package and its dependencies
@@ -202,6 +203,36 @@ eh = ExperimentHub()
 ```
 
 In some cases, if you already have an old Cache that is not compatible any more with the working version of ExperimentalHub for PhyloProfile, please check [the solutions in this page].(https://bioconductor.org/packages/devel/bioc/vignettes/ExperimentHub/inst/doc/ExperimentHub.html#default-caching-location-update)
+
+## Timeout error while downloading taxdmp.zip
+
+When starting for the first time, PhyloProfile will download the NCBI taxonomy file `taxdmp.zip`. Sometimes this process is aborted, probably because the NCBI server is currently overload.
+
+```{R}
+Listening on http://127.0.0.1:6817
+trying URL 'https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdmp.zip'
+Content type 'application/zip' length 61419476 bytes (58.6 MB)
+========
+downloaded 9.6 MB
+
+Warning in utils::download.file("https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdmp.zip",  :
+  downloaded length 0 != reported length 0
+Warning in utils::download.file("https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdmp.zip",  :
+  URL 'https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdmp.zip': Timeout of 60 seconds was reached
+Warning: Error in utils::download.file: download from 'https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdmp.zip' failed
+  51: utils::download.file
+  50: processNcbiTaxonomy
+  46: observe [/Library/Frameworks/R.framework/Versions/4.3-arm64/Resources/library/PhyloProfile/PhyloProfile/server.R#109]
+  45: <observer>
+   2: shiny::runApp
+   1: runPhyloProfile
+```
+
+In this case, increase the timeout limit to allow more time for the download could solve the issue:
+
+```
+options(timeout=999)
+```
 
 # My bug is missing!
 Please [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) or contact us via email at tran@bio.uni-frankfurt.de.
