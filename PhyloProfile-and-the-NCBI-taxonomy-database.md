@@ -49,4 +49,8 @@ However, if you don't want to give the path to your customised taxonomy DB every
 
 First, PhyloProfile will download the data from NCBI taxonomy database, process the data to create the preProcessedTaxonomy.txt file, a tab-delimited file that contains the taxonomy ID, the corresponding scientific name, the taxonomy rank and the directed ID of the parent rank of that node.
 
-Then, PhyloProfile will retrieve the complete taxonomy hierarchy string for each of the input species, including all 42 defined ranks (e.g. strain, subspecies, species, genus,...), where their relative positions in the hierarchy are fixed, and the "undefined" ranks (e.g. norank, clade), which can appear multiple times and in different positions in the hierarchy string.
+Then, PhyloProfile will retrieve the complete taxonomy hierarchy string for each of the input species, including all 42 defined ranks (e.g. strain, subspecies, species, genus,...), where their relative positions in the hierarchy are fixed, and the "undefined" ranks (e.g. clade, section, subsection), which can appear multiple times and in different positions in the hierarchy string. We name those undefined ranks as *norank*. These hierarchy string including both the rank names and IDs are stored in the **rankList.txt** and **idList.txt** files.
+
+<img width="600" alt="image" src="https://user-images.githubusercontent.com/19269760/118884717-201aeb00-b8f7-11eb-8350-27f2ed908329.png">
+
+Using the **rankList.txt** and **idList.txt** files, PhyloProfile align all the hierarchy taxonomy strings to create the **taxonomyMatrix.txt** file. The missing ranks/IDs for each taxa will be complement by the previous available one. By this way, we make sure that all the taxa will have taxonomy strings with the same length. This helps to resolve the reconstructing of the NCBI taxonomy tree. We have implemented this algorithm into the [taxize](https://f1000research.com/articles/2-191) R package. 
