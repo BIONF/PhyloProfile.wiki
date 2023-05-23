@@ -2,7 +2,9 @@
 
 PhyloProfile utilises the taxonomy information from the [NCBI Taxonomy database](https://www.ncbi.nlm.nih.gov/taxonomy) to provide several related features, such as sorting the input taxa based on the selected reference species, compress the resolution of the phylogenetic profile to the higher taxonomy ranks, or to sub-select taxa that are belong to a specified species domain. 
 
-<img width="600" alt="image" src="https://github.com/BIONF/PhyloProfile/assets/19269760/53f4f779-9911-4c8a-a09e-5ee1f3373860">
+<p align="center">
+  <img width="600" alt="image" src="https://github.com/BIONF/PhyloProfile/assets/19269760/53f4f779-9911-4c8a-a09e-5ee1f3373860">
+</p>
 
 The taxonomy information in PhyloProfile is stored in different files within the **/R/library/PhyloProfile/PhyloProfile/data** folder. To check where PhyloProfile package is installed, im R Terminal type
 ```
@@ -33,7 +35,9 @@ The taxonomy database files (**newTaxa.txt**, **idList.txt**, **rankList.txt**, 
 
 From the version 1.14.3, you will have an option to use your exported taxonomy DB, without the need of replacing the data in the default location (**/R/library/PhyloProfile/PhyloProfile/data**). 
 
-<img width="600" alt="image" src="https://github.com/BIONF/PhyloProfile/assets/19269760/4090a268-7dfb-4622-b56a-8f74b7598bed">
+<p align="center">
+  <img width="600" alt="image" src="https://github.com/BIONF/PhyloProfile/assets/19269760/4090a268-7dfb-4622-b56a-8f74b7598bed">
+</p>
 
 However, if you don't want to give the path to your customised taxonomy DB every time working with PhyloProfile, you can use the function `Import taxonomy DB files` to overwrite the default data with yours.
 
@@ -43,14 +47,20 @@ However, if you don't want to give the path to your customised taxonomy DB every
 
 ## How PhyloProfile sorts taxa
 
-![Alt Text](https://media.giphy.com/media/hvN3SkNMRSB7mZa8JL/giphy.gif)
+<p align="center">
+  <img width="600" alt="image" src="https://github.com/BIONF/PhyloProfile/assets/19269760/39cf72db-f7f6-4d62-be67-d1bcc8ee0a9f">
+</p>
 
-<img width="600" alt="image" src="https://github.com/BIONF/PhyloProfile/assets/19269760/39cf72db-f7f6-4d62-be67-d1bcc8ee0a9f">
+PhyloProfile first downloads data from the [NCBI taxonomy database](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdmp.zip) and processes it to generate the **preProcessedTaxonomy.txt** file. This file is in a tab-delimited format and contains the taxonomy ID, scientific name, taxonomy rank, and the parent rank's directed ID for each node.
 
-First, PhyloProfile will download the data from NCBI taxonomy database, process the data to create the preProcessedTaxonomy.txt file, a tab-delimited file that contains the taxonomy ID, the corresponding scientific name, the taxonomy rank and the directed ID of the parent rank of that node.
+Next, PhyloProfile retrieves the complete taxonomy hierarchy string for each input species. This hierarchy includes all 42 defined ranks (e.g., strain, subspecies, species, genus) with fixed positions, as well as "undefined" ranks (e.g., clade, section, subsection) that can appear multiple times and in different positions. These undefined ranks are referred to as norank. The rank names and IDs for both defined and undefined ranks are stored in the **rankList.txt** and **idList.txt** files.
 
-Then, PhyloProfile will retrieve the complete taxonomy hierarchy string for each of the input species, including all 42 defined ranks (e.g. strain, subspecies, species, genus,...), where their relative positions in the hierarchy are fixed, and the "undefined" ranks (e.g. clade, section, subsection), which can appear multiple times and in different positions in the hierarchy string. We name those undefined ranks as *norank*. These hierarchy string including both the rank names and IDs are stored in the **rankList.txt** and **idList.txt** files.
+<p align="center">
+  <img width="600" alt="image" src="https://user-images.githubusercontent.com/19269760/118884717-201aeb00-b8f7-11eb-8350-27f2ed908329.png">
+</p>
 
-<img width="600" alt="image" src="https://user-images.githubusercontent.com/19269760/118884717-201aeb00-b8f7-11eb-8350-27f2ed908329.png">
+PhyloProfile utilizes the **rankList.txt** and **idList.txt** files to align all the taxonomy hierarchy strings, resulting in the **taxonomyMatrix.txt** file. In this process, missing ranks or IDs for each taxon are filled in with the previously available ones. This ensures that all taxa have taxonomy strings of the same length, which facilitates the reconstruction of the NCBI taxonomy tree. We have first using this algorithm to improve the `class2tree` function of the [taxize](https://f1000research.com/articles/2-191) R package, before implemented it into PhyloProfile. This approach improves the resolution of the taxonomy tree and results in a more accurate sorting of taxa in the phylogenetic profile.
 
-Using the **rankList.txt** and **idList.txt** files, PhyloProfile align all the hierarchy taxonomy strings to create the **taxonomyMatrix.txt** file. The missing ranks/IDs for each taxa will be complement by the previous available one. By this way, we make sure that all the taxa will have taxonomy strings with the same length. This helps to resolve the reconstructing of the NCBI taxonomy tree. We have implemented this algorithm into the [taxize](https://f1000research.com/articles/2-191) R package. 
+<p align="center">
+  <img width="600" alt="image" src="https://github.com/BIONF/PhyloProfile/assets/19269760/589e8a9e-26b6-41d4-a008-aa35707f881c">
+</p>
