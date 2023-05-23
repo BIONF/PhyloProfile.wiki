@@ -59,8 +59,10 @@ Next, PhyloProfile retrieves the complete taxonomy hierarchy string for each inp
   <img width="600" alt="image" src="https://user-images.githubusercontent.com/19269760/118884717-201aeb00-b8f7-11eb-8350-27f2ed908329.png">
 </p>
 
-PhyloProfile utilizes the **rankList.txt** and **idList.txt** files to align all the taxonomy hierarchy strings, resulting in the **taxonomyMatrix.txt** file. In this process, missing ranks or IDs for each taxon are filled in with the previously available ones. This ensures that all taxa have taxonomy strings of the same length, which facilitates the reconstruction of the NCBI taxonomy tree. We have first using this algorithm to improve the `class2tree` function of the [taxize](https://f1000research.com/articles/2-191) R package, before implemented it into PhyloProfile. This approach improves the resolution of the taxonomy tree and results in a more accurate sorting of taxa in the phylogenetic profile.
+PhyloProfile utilizes the **rankList.txt** and **idList.txt** files to align all the taxonomy hierarchy strings, resulting in the **taxonomyMatrix.txt** file. In this process, missing ranks or IDs for each taxon are filled in with the previously available ones. This ensures that all taxa have taxonomy strings of the same length, which facilitates the reconstruction of the NCBI taxonomy tree. This approach improves the resolution of the taxonomy tree and results in a more accurate sorting of taxa in the phylogenetic profile.
 
 <p align="center">
   <img width="600" alt="image" src="https://github.com/BIONF/PhyloProfile/assets/19269760/589e8a9e-26b6-41d4-a008-aa35707f881c">
 </p>
+
+We have implemented this algorithm into PhyloProfile after improving the `class2tree` function of the [taxize](https://f1000research.com/articles/2-191) R package. 
