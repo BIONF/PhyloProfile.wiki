@@ -53,7 +53,7 @@ However, if you don't want to give the path to your customised taxonomy DB every
 
 We first download data from the [NCBI taxonomy database](https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdmp.zip) and processes it to generate the **preProcessedTaxonomy.txt** file. This file is in a tab-delimited format and contains the taxonomy ID, scientific name, taxonomy rank, and the parent rank's directed ID for each node.
 
-Next, we retrieve the complete taxonomy hierarchy string for each input species. This hierarchy includes all 42 defined ranks (e.g., strain, subspecies, species, genus) with fixed positions, as well as "undefined" ranks (e.g., clade, section, subsection) that can appear multiple times and in different positions. These undefined ranks are referred to as norank. The rank names and IDs for both defined and undefined ranks are stored in the **rankList.txt** and **idList.txt** files.
+Next, we retrieve the complete taxonomy hierarchy _string_ for each input species. This hierarchy includes all 42 defined ranks (e.g., strain, subspecies, species, genus) with fixed positions, as well as "undefined" ranks (e.g., clade, section, subsection) that can appear multiple times and in different positions. These undefined ranks are referred to as norank. The rank names and IDs for both defined and undefined ranks are stored in the **rankList.txt** and **idList.txt** files.
 
 <p align="center">
   <img width="600" alt="image" src="https://user-images.githubusercontent.com/19269760/118884717-201aeb00-b8f7-11eb-8350-27f2ed908329.png">
