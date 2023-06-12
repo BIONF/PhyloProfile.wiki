@@ -34,7 +34,7 @@ Table of Contents
       * [Font of plots look awful](#font-of-plots-look-awful)
       * [Wrong info from public databases](#wrong-info-from-public-databases)
       * [Problem with ExperimentHub](#problem-with-ExperimentHub)
-      * [Timeout error while downloading taxdmp.zip](#timeout-error-while-downloading-taxdmp-zip)
+      * [Timeout error while downloading taxdmp.zip](#timeout-error-while-downloading-taxdmp\.zip)
    * [My bug is missing!](#my-bug-is-missing)
 
 # Problems by Installing the package and its dependencies
