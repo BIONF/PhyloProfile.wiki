@@ -234,5 +234,7 @@ In this case, increase the timeout limit to allow more time for the download cou
 options(timeout=999)
 ```
 
+Another solution is to create an [API Key in NCBI](https://ncbiinsights.ncbi.nlm.nih.gov/2017/11/02/new-api-keys-for-the-e-utilities/) and add that to your `Rprofile` file (or `Renviron` or `bashrc`, `bash_profile`, `zshrc`). See https://docs.ropensci.org/taxize/reference/taxize-authentication.html for more details.
+
 # My bug is missing!
 Please [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) or contact us via email at tran@bio.uni-frankfurt.de.
