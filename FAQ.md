@@ -85,7 +85,7 @@ Error message:
 collect2: error: ld returned 1 exit status
 make: *** [/home/worker/envs/phyloprofile_v1.16/lib/R/share/make/shlib.mk:10: xml2.so] Error 1
 ERROR: compilation failed for package ‘xml2’
-``
+```
 
 Solution (only if you are using conda):
 
@@ -96,6 +96,7 @@ conda install -c conda-forge lxml
 ## curl
 
 Error message:
+
 ```
 * installing *source* package ‘curl’ ...
 ** package ‘curl’ successfully unpacked and MD5 sums checked
