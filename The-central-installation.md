@@ -1,8 +1,6 @@
 __*(For internal use only!)*__
 
-First, you need to activate the pre-installed PhyloProfile environment, either using Conplex
-
-or 
+First, you need to activate the pre-installed PhyloProfile environment
 
 ```
 conda activate /home/worker/envs/phyloprofile_v1.16
