@@ -83,6 +83,13 @@ Then follow the steps described above to install *PhyloProfile*.
 
 # Install within a conda environment
 
+__*NOTE: although you can install the bioconda version of PhyloProfile, but this is not recommended, since it could be outdated in comparison to the one in Bioconductor. The best practical way is to create a conda environment with R:*__
+
+```
+conda install r-base pkg-config gsl lxml
+```
+__*and [install PhyloProfile using BiocManager](#install-using-biocmanager)!*__
+
 *PhyloProfile* can also be installed within a [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/) environment. First, add [bioconda](https://bioconda.github.io/user/install.html#set-up-channels) to the list of your conda channels:
 ```
 conda config --add channels defaults
