@@ -18,4 +18,6 @@
 
 **[[PhyloProfile and the NCBI taxonomy database]]**
 
+**[[The central installation]]**
+
 **[[FAQ]]**
