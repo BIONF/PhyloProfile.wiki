@@ -11,6 +11,8 @@ Table of Contents
       * [Other problems](#other-problems)
    * [Problems with dependencies](#problems-with-dependencies)
       * [Rcpp](#rcpp)
+      * [xml2](#xml2)
+      * [curl](#curl)
    * [PhyloProfile cannot be opened](#phyloprofile-cannot-be-opened)
    * [Issues with parsing new taxa](#issues-with-parsing-new-taxa)
    * [Issues with input files](#issues-with-input-files)
@@ -73,6 +75,65 @@ Another solution is downgrade *Rcpp* to the older working version (e.g. v1.0.4)
 devtools::install_version('Rcpp', version = '1.0.4', repos = 'http://cran.us.r-project.org')
 ```
 After restarting R session, *Rcpp* should be loaded correctly again.
+
+## xml2
+
+Error message:
+
+```
+/home/worker/envs/phyloprofile_v1.16/bin/../lib/gcc/x86_64-conda-linux-gnu/13.2.0/../../../../x86_64-conda-linux-gnu/bin/ld: cannot find -lxml2: No such file or directory
+collect2: error: ld returned 1 exit status
+make: *** [/home/worker/envs/phyloprofile_v1.16/lib/R/share/make/shlib.mk:10: xml2.so] Error 1
+ERROR: compilation failed for package ‘xml2’
+``
+
+Solution (only if you are using conda):
+
+```
+conda install -c conda-forge lxml
+``` 
+
+## curl
+
+Error message:
+```
+* installing *source* package ‘curl’ ...
+** package ‘curl’ successfully unpacked and MD5 sums checked
+** using staged installation
+Found pkg-config cflags and libs!
+Using PKG_CFLAGS=-I/usr/include/x86_64-linux-gnu
+Using PKG_LIBS=-lcurl
+--------------------------- [ANTICONF] --------------------------------
+Configuration failed because libcurl was not found. Try installing:
+ * deb: libcurl4-openssl-dev (Debian, Ubuntu, etc)
+ * rpm: libcurl-devel (Fedora, CentOS, RHEL)
+If libcurl is already installed, check that 'pkg-config' is in your
+PATH and PKG_CONFIG_PATH contains a libcurl.pc file. If pkg-config
+is unavailable you can set INCLUDE_DIR and LIB_DIR manually via:
+R CMD INSTALL --configure-vars='INCLUDE_DIR=... LIB_DIR=...'
+-------------------------- [ERROR MESSAGE] ---------------------------
+In file included from /home/worker/envs/phyloprofile_v1.16/x86_64-conda-linux-gnu/sysroot/usr/include/features.h:361,
+                 from /usr/include/x86_64-linux-gnu/sys/types.h:25,
+                 from /usr/include/x86_64-linux-gnu/curl/system.h:430,
+                 from /usr/include/x86_64-linux-gnu/curl/curl.h:38,
+                 from <stdin>:1:
+/usr/include/x86_64-linux-gnu/sys/cdefs.h:492:49: error: missing binary operator before token "("
+  492 | #if __GNUC_PREREQ (4,8) || __glibc_clang_prereq (3,5)
+      |                                                 ^
+In file included from /home/worker/envs/phyloprofile_v1.16/x86_64-conda-linux-gnu/sysroot/usr/include/stdio.h:932,
+                 from /usr/include/x86_64-linux-gnu/curl/curl.h:49:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:228:17: error: missing binary operator before token "("
+  228 | #if __GLIBC_USE (DEPRECATED_GETS)
+      |                 ^
+--------------------------------------------------------------------
+ERROR: configuration failed for package ‘curl’
+```
+
+Solution (only if you are using conda):
+
+```
+conda install -c conda-forge pkg-config gsl 
+```
 
 # PhyloProfile cannot be opened
 
