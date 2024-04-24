@@ -88,7 +88,7 @@ The long format is a tab delimited file containing **up to** 5 columns:
 
 ```
 1. geneID
-2. ncbiID
+2. ncbiID (ncbi+taxonID. e.g. ncbi7029, ncbi3702)
 3. orthoID
 4. var1 (optional)
 5. var2 (optional)
