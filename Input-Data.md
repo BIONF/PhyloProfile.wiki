@@ -7,6 +7,7 @@
       * [OrthoXML](#orthoxml)
       * [Long format](#long-format)
       * [Wide (matrix) format](#wide-matrix-format)
+      * [Preprocessed data](#Preprocessed-data)
    * [How can I generate input files?](#how-can-i-generate-input-files)
       * [Using output files from OMA](#using-output-files-from-oma)
          * [OMA Standalone](#oma-standalone)
@@ -154,6 +155,12 @@ OG_1023	NA#NA#0.871939716429	NA#NA#0.86683810271	NA#NA#0.893358887125	E.intestin
 OG_1024	A.pernix@272557@1694#0.98373085665#0.957890571002	NA#NA#0.956189828978	A.thaliana@3702@253525#0.98362698628#0.964951063327	E.intestinalis@876142@Eint_061350#0.99968588504#0.923773511804587	H.sapiens@9606@149706#0.98325730005#0.965512227736	M.musculus@10090@60168#0.9839481254#0.965416822528	N.parisii@586133@NEPG_02355#0.99625187461#0.222323679187767	P.blakesleeanus@4837@63#0.99872664087#0.964820022573	S.lycopersicum@4081@33226#0.974997601#0.965886415483
 ```
 **NOTE: wide format is not suitable for profiles containing paralogs (co-orthologs). We recommend using the long format as input because of its easy preparation*
+
+## Preprocessed data
+
+When working with large phylogenetic profiles, it is advantageous to skip the preprocessing step. PhyloProfile provides an option to export the preprocessed data (menu `Export data` -> `Processed data`) for future use. The preprocessed data consists of 4 files `longDf.rds`, `preData.rds`, `sortedtaxaList.rds` and `fullData.rds`, which must be stored together in a single folder.
+
+Certain parameters, such as the working taxonomy rank, the reference taxon, and the order of taxa, are automatically defined from the data and cannot be modified.
 
 # How can I generate input files?
 
