@@ -7,7 +7,7 @@
       * [OrthoXML](#orthoxml)
       * [Long format](#long-format)
       * [Wide (matrix) format](#wide-matrix-format)
-      * [Preprocessed data](#Preprocessed-data)
+      * [Folder contains preprocessed data](#Preprocessed-data)
    * [How can I generate input files?](#how-can-i-generate-input-files)
       * [Using output files from OMA](#using-output-files-from-oma)
          * [OMA Standalone](#oma-standalone)
