@@ -21,6 +21,7 @@
       * [User-defined species tree](#user-defined-species-tree)
       * [List of sorted taxa](#list-of-sorted-taxa)
       * [Gene categories](#gene-categories)
+      * [Gene names](#gene-names)
    * [Use with config file](#use-with-config-file)
    * [How PhyloProfile retrieves taxonomy information](#how-phyloprofile-retrieves-taxonomy-information)
       * [Input taxa can be found in NCBI taxonomy database](#input-taxa-can-be-found-in-ncbi-taxonomy-database)
@@ -299,7 +300,6 @@ where the first line is the reference species.
 
 _**NOTE**: if an ordered taxon list is given, the option for selecting reference taxon and changing the working taxonomy rank will be disabled._
 
-
 ## Gene categories
 
 The phylogenetic profiles can be highlighted based on their gene categories. These categories can be protein functions, metabolic pathways, or physiological characters of proteins, etc. Genes within the same category will be highlighted with the same color.
@@ -314,6 +314,20 @@ OG_1018	cat2
 ```
 
 You can find an example for the [LCA Microspodiria](https://github.com/BIONF/phyloprofile-data/tree/master/demoInput) demo data set [here](https://raw.githubusercontent.com/BIONF/phyloprofile-data/master/demoInput/others/test.categories).
+
+
+## Gene names
+
+Instead of the default gene IDs, you can also display their gene names, which you can provide by a tab delimited file without the header, for example:
+```
+OG_1009	Gene A
+OG_1010	Gene B
+OG_1016	Gene C
+OG_1017	Gene D
+OG_1018	Gene E
+```
+
+Any genes that don't have a name will be displayed by their IDs. Genes whose IDs cannot be found in the main phylogenetic profile input will be ignored.
 
 # Use with config file
 
