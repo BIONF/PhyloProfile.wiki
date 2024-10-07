@@ -327,7 +327,7 @@ OG_1017	Gene D
 OG_1018	Gene E
 ```
 
-Any genes that don't have a name will be displayed by their IDs. Genes whose IDs cannot be found in the main phylogenetic profile input will be ignored.
+**NOTE**: Duplicate or empty gene names are not allowed. If some genes don't have names, you can exclude them from the mapping file. Any genes without a name will be displayed by their IDs. Genes whose IDs cannot be found in the main phylogenetic profile input will be ignored.
 
 # Use with config file
 
