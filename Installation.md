@@ -202,11 +202,10 @@ If for any reasons some packages cannot be installed automatically (in case you 
 ```r
 # Get list of missing packages
 packages <- c(
-	"ape", "bioDist", "BiocStyle", "Biostrings", "Cairo", "colourpicker",
-	"data.table", "energy", "ExperimentHub", "ggplot2", "grDevices", "grid",
-	"gridExtra", "pbapply", "RColorBrewer", "shiny", "shinyBS",
-	"shinycssloaders", "shinyjs", "stats", "utils", "OmaDB", "plyr", "xml2",
-	"zoo"
+	"ape","bioDist","BiocStyle","Biostrings","colourpicker","data.table","dplyr","DT",
+	"energy","ExperimentHub","extrafont","ggplot2","gridExtra","pbapply","RColorBrewer",
+	"RCurl","scattermore","shiny","shinyBS","shinycssloaders","shinyFiles","shinyjs",
+	"stringr","umap","xml2","zoo","yaml"
 )
 missingPkg <- packages[!packages %in% rownames(installed.packages())]
 missingPkg
