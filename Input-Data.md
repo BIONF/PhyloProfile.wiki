@@ -423,9 +423,9 @@ If your input taxa are not in the taxonomy file `taxonNamesFull.txt`, PhyloProfi
 - Putting the missing taxa into ``your_R_library_folder/PhyloProfile/PhyloProfile/data/newTaxa.txt` file. By that, PhyloProfile will automatically append the new information into taxonomy file. For example:
 ```
 ncbiID	fullName	rank	parentID
-9000001	abcdef	species	3702
+999999901	abcdef	species	3702
 ```
-where, `9000001` is taxon ID defined by you (be make sure that *9000001* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon, `3702` is the already known ID of the next higher rank.
+where, `999999901` is taxon ID defined by you (be make sure that *999999901* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon, `3702` is the already known ID of the next higher rank.
 
 # Examples
 Please take a look at the example files at `inst/extdata/test.main.fasta`, `inst/extdata/test.main.wide`, `inst/extdata/test.main.long` or `inst/extdata/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `inst/extdata/domainFiles` and `inst/extdata/fastaFiles` you can find examples for the additional ortholog annotations with domains and sequence files in FASTA format.
