@@ -49,8 +49,7 @@ if (!requireNamespace("devtools"))
 
 devtools::install_github(
     "bionf/PhyloProfile",
-    INSTALL_opts = c('--no-lock'),
-    build_vignettes = TRUE
+    INSTALL_opts = c('--no-lock')
 )
 ```
 
