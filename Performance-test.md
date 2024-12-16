@@ -6,7 +6,7 @@ We achieved significant improvements in the runtime of PhyloProfile v2.0 by opti
 
 Using simulated data with increasing numbers of taxa and genes, we observed that as the dataset size grows, the differences in runtimes between v2.0 and older versions (v1.20 and v1.18) become more pronounced. Notably, v2.0 has a noticeably lower runtime slope, indicating a more scalable performance as the dataset grows.
 
-<img src="https://github.com/user-attachments/assets/bf6e178d-d941-4c19-bb39-3e7b185e9b20" alt="Runtime v2.0 simulated data" width="800"/>
+<img src="https://github.com/user-attachments/assets/bf6e178d-d941-4c19-bb39-3e7b185e9b20" alt="Runtime v2.0 simulated data" width="600"/>
 
 ### Benchmark on real dataset
 
@@ -15,7 +15,7 @@ When comparing the runtime of the three versions on two real datasets, PhyloProf
 - For the pPCD dataset, v2.0 reduced the runtime by more than 2 times compared to v1.20 and v1.18
 - For the Aci dataset, v2.0 achieved a 4-5 times speed-up
 
-<img src="https://github.com/user-attachments/assets/c6aeb2a8-7581-4c11-b543-91c510098bbf" alt="Runtime v2.0 real data" width="800"/>
+<img src="https://github.com/user-attachments/assets/c6aeb2a8-7581-4c11-b543-91c510098bbf" alt="Runtime v2.0 real data" width="600"/>
 
 *pPCD: 235 potential plant cell wall degradation proteins across ~18,000 taxa from 3 domains of the tree of life ([ref.](https://www.biorxiv.org/content/10.1101/2024.10.16.618745v1))*
 
