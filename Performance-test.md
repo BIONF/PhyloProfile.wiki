@@ -1,3 +1,32 @@
+# PhyloProfile v2.0
+
+We achieved significant improvements in the runtime of PhyloProfile v2.0 by optimizing the underlying code. These optimizations included the use of more efficient data types, eliminating unnecessary processing steps, and utilising faster packages.
+
+### Benchmark on simulated data
+
+Using simulated data with increasing numbers of taxa and genes, we observed that as the dataset size grows, the differences in runtimes between v2.0 and older versions (v1.20 and v1.18) become more pronounced. Notably, v2.0 has a noticeably lower runtime slope, indicating a more scalable performance as the dataset grows.
+
+<img src="https://github.com/user-attachments/assets/bf6e178d-d941-4c19-bb39-3e7b185e9b20" alt="Runtime v2.0 simulated data" width="800"/>
+
+### Benchmark on real dataset
+
+When comparing the runtime of the three versions on two real datasets, PhyloProfile v2.0 showed significant speed-ups:
+
+- For the pPCD dataset, v2.0 reduced the runtime by more than 2 times compared to v1.20 and v1.18
+- For the Aci dataset, v2.0 achieved a 4-5 times speed-up
+
+<img src="https://github.com/user-attachments/assets/c6aeb2a8-7581-4c11-b543-91c510098bbf" alt="Runtime v2.0 real data" width="800"/>
+
+*pPCD: 235 potential plant cell wall degradation proteins across ~18,000 taxa from 3 domains of the tree of life ([ref.](https://www.biorxiv.org/content/10.1101/2024.10.16.618745v1))*
+
+*Aci: 3676 genes (???) across 881 Acinetobacter taxa*
+
+### Comparison with PhyloProfile v1.0.0
+
+PhyloProfile v2.0 can now generate a plot for a matrix of 7.5 million cells in the same time that v1.0.0 required toto process 800,000 cells.
+
+# PhyloProfile v1.0
+
 We checked the performance of PhyloProfile with increasing data size.
 
 In brief, the **time required for both importing and plotting the full data** (Figure 1), and **RAM usage** (Figure 2) scales linearly with the size of the data matrix. Plotting of the first 30 genes (default setting; cf point 2. below) is independent of the data size. The phylogenetic profile of a moderate sized data set comprising  200 genes and 200 species (40,000 cells) takes about 10 seconds to display, both on the standalone version and on the online version.
