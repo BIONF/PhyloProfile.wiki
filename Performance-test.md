@@ -18,7 +18,7 @@ PhyloProfile v2.0 also shows a dramatic improvement in input loading time.
 | 5000 x 5000 | v2.0 | 766 mb | 12.6 million | 0:55 (*) |
 | 10.000 x 10.000 | v2.0 | 3.0 gb | 50.4 million | 4:21 (*) |
 
-*(\*) including automatic prediction of reference species*
+*(\*) including the automatic prediction of reference species*
 
 ### Benchmark on real dataset
 
