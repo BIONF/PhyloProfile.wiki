@@ -12,8 +12,8 @@ Using simulated data with increasing numbers of taxa and genes, we observed that
 
 When comparing the runtime of the three versions on two real datasets, PhyloProfile v2.0 showed significant speed-ups:
 
-- For the pPCD dataset, v2.0 reduced the runtime by **more than 2 times** compared to v1.20 and v1.18
 - For the Aci dataset, v2.0 achieved a **4-5 times** speed-up
+- For the pPCD dataset, v2.0 reduced the runtime by **more than 2 times** compared to v1.20 and v1.18
 
 <img src="https://github.com/user-attachments/assets/c6aeb2a8-7581-4c11-b543-91c510098bbf" alt="Runtime v2.0 real data" width="600"/>
 
