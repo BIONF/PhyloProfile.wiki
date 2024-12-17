@@ -19,7 +19,7 @@ When comparing the runtime of the three versions on two real datasets, PhyloProf
 
 *pPCD: 235 potential plant cell wall degradation proteins across ~18,000 taxa from 3 domains of the tree of life ([ref.](https://www.biorxiv.org/content/10.1101/2024.10.16.618745v1))*
 
-*Aci: 3676 genes (???) across 881 Acinetobacter taxa*
+*Aci: 3676 genes of [Acinetobacter baumannii ATCC 19606 strain](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=575584) across 881 taxa in the Acinetobacter genus*
 
 ### Comparison with PhyloProfile v1.0.0
 
