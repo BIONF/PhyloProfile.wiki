@@ -1,11 +1,3 @@
-Table of Contents
-=================
-
-   * [Table of Contents](#table-of-contents)
-   * [PhyloProfile v2.0](#PhyloProfile-v2.0)
-   * [PhyloProfile v1.0](#PhyloProfile-v1.0)
-
-
 
 # PhyloProfile v2.0
 
