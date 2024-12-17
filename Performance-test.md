@@ -1,3 +1,12 @@
+Table of Contents
+=================
+
+   * [Table of Contents](#table-of-contents)
+   * [PhyloProfile v2.0](#phyloprofile-v2.0)
+   * [PhyloProfile v1.0](#phyloprofile-v1.0)
+
+
+
 # PhyloProfile v2.0
 
 We achieved significant improvements in the runtime of PhyloProfile v2.0 by optimizing the underlying code. These optimizations included the use of more efficient data types, eliminating unnecessary processing steps, and utilising faster packages.
@@ -36,7 +45,7 @@ When comparing the runtime of the three versions on two real datasets, PhyloProf
 
 PhyloProfile v2.0 can now generate a plot for a matrix of **7.5 million cells** in the same time that v1.0.0 required to process **800,000 cells**. *Note: this is an unfair comparison, since the new benchmark was run on a different computer (MacBook Air M1, 16gb ram).*
 
-# PhyloProfile v1.0.0
+# PhyloProfile v1.0
 
 We checked the performance of PhyloProfile with increasing data size.
 
