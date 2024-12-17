@@ -6,7 +6,18 @@ We achieved significant improvements in the runtime of PhyloProfile v2.0 by opti
 
 Using simulated data with increasing numbers of taxa and genes, we observed that as the dataset size grows, the differences in runtimes between v2.0 and older versions (v1.20 and v1.18) become more pronounced. Notably, v2.0 has a noticeably **lower runtime slope**, indicating a more scalable performance as the dataset grows.
 
-<img src="https://github.com/user-attachments/assets/159ad7be-a9ba-4007-899b-861e95accd85" alt="Runtime v2.0 simulated data" width="600"/>
+<img src="https://github.com/user-attachments/assets/2fddc7e1-3ae3-4110-a123-e2934fb45abe" alt="Runtime v2.0 simulated data" width="600"/>
+
+PhyloProfile v2.0 also shows a dramatic improvement in input loading time.
+
+| Dataset | Version | File size | Number of data points | Loading time |
+| -------- | -------- | ------- | -------- | -------- |
+| 5000 x 5000 | v1.18 | 766 mb | 12.6 million | 4:51 |
+| 5000 x 5000 | v1.20 | 766 mb | 12.6 million | 5:09 (*) |
+| 5000 x 5000 | v2.0 | 766 mb | 12.6 million | 0:55 (*) |
+| 10.000 x 10.000 | v2.0 | 3.0 gb | 50.4 million | 4:21 (*) |
+
+*(\*) including automatic prediction of reference species*
 
 ### Benchmark on real dataset
 
@@ -25,7 +36,7 @@ When comparing the runtime of the three versions on two real datasets, PhyloProf
 
 PhyloProfile v2.0 can now generate a plot for a matrix of **7.5 million cells** in the same time that v1.0.0 required to process **800,000 cells**. *Note: this is an unfair comparison, since the new benchmark was run on a different computer (MacBook Air M1, 16gb ram).*
 
-# PhyloProfile v1.0
+# PhyloProfile v1.0.0
 
 We checked the performance of PhyloProfile with increasing data size.
 
