@@ -37,6 +37,7 @@ Table of Contents
       * [Wrong info from public databases](#wrong-info-from-public-databases)
       * [Problem with ExperimentHub](#problem-with-ExperimentHub)
       * [Timeout error while downloading taxdmp.zip](#timeout-error-while-downloading-taxdmpzip)
+      * [Vector memory exhausted](#vector-memory-exhausted)
    * [My bug is missing!](#my-bug-is-missing)
 
 # Problems by Installing the package and its dependencies
@@ -297,6 +298,28 @@ options(timeout=999)
 ```
 
 Another solution is to create an [API Key in NCBI](https://ncbiinsights.ncbi.nlm.nih.gov/2017/11/02/new-api-keys-for-the-e-utilities/) and add that to your `Rprofile` file (or `Renviron` or `bashrc`, `bash_profile`, `zshrc`). See https://docs.ropensci.org/taxize/reference/taxize-authentication.html for more details.
+
+## Vector memory exhausted
+
+The complete error message is
+
+```
+Error: vector memory exhausted (limit reached?)
+```
+
+This problem has been discussed e.g. [here](https://www.carleton.edu/its/blog/dealing-with-a-vector-memory-exhausted-error-in-r/) or [here](https://stackoverflow.com/questions/51248293/error-vector-memory-exhausted-limit-reached-r-3-5-0-macos). The best solution will be assign a larger vsize. First, create an `~/.Renviron` file if it does not exist
+
+```
+touch ~/.Renviron
+```
+
+Then, add this line into that file 
+
+```
+R_MAX_VSIZE=100Gb
+```
+
+Restart R Session or RStudio.
 
 # My bug is missing!
 Please [open an issue on GitHub](https://github.com/BIONF/PhyloProfile/issues/new) or contact us via email at tran@bio.uni-frankfurt.de.
