@@ -5,7 +5,7 @@ We achieved significant improvements in the runtime of PhyloProfile v2.0 by opti
 
 ### Benchmark on simulated data
 
-Using simulated data with increasing numbers of taxa and genes, we observed that as the dataset size grows, the differences in runtimes between v2.0 and older versions (v1.20 and v1.18) become more pronounced. Notably, v2.0 has a noticeably **lower runtime slope**, indicating a more scalable performance as the dataset grows.
+Using simulated data with increasing numbers of taxa and genes and keeping one factor constant at 1000 items, we observed that as the dataset size grows, the differences in runtimes between v2.0 and older versions (v1.20 and v1.18) become more pronounced. Notably, v2.0 has a noticeably **lower runtime slope**, indicating a more scalable performance as the dataset grows.
 
 <img src="https://github.com/user-attachments/assets/2fddc7e1-3ae3-4110-a123-e2934fb45abe" alt="Runtime v2.0 simulated data" width="600"/>
 
