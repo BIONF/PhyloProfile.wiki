@@ -5,11 +5,15 @@ We achieved significant improvements in the runtime of PhyloProfile v2.0 by opti
 
 ### Benchmark on simulated data
 
-Using simulated data with increasing numbers of taxa and genes and keeping one factor constant at 1000 items, we observed that as the dataset size grows, the differences in runtimes between v2.0 and older versions (v1.20 and v1.18) become more pronounced. Notably, v2.0 has a noticeably **lower runtime slope**, indicating a more scalable performance as the dataset grows.
+Using simulated data with increasing numbers of taxa and genes while keeping one factor constant at 1000 items, we observed that the differences in runtimes between v2.0 and older versions (v1.20 and v1.18) become more pronounced as the dataset size grew. Notably, v2.0 has a noticeably **lower runtime slope**, indicating a more scalable performance as the dataset grows (Figure 1).
 
-<img src="https://github.com/user-attachments/assets/2fddc7e1-3ae3-4110-a123-e2934fb45abe" alt="Runtime v2.0 simulated data" width="600"/>
+![image](https://github.com/user-attachments/assets/6b4da3d9-9672-40fe-9775-e4c416d77a6d)
 
-PhyloProfile v2.0 also shows a dramatic improvement in input loading time.
+_Figure 1. Runtime (in seconds) of PhyloProfile v1.18, v1.20 and v2.0 on different simulated data sets. We excluded the last two datasets from the benchmarking of v1.18 and 1.20 due to their extremely long runtimes._
+
+Additionally, PhyloProfile v2.0 also shows a substantial reduction in loading time for the input files, further highlighting its efficiency improvements (Table 1).
+
+_Table 1. Loading time for 2 simulated input files. (\*) including the automatic prediction of reference species_
 
 | Dataset | Version | File size | Number of data points | Loading time |
 | -------- | -------- | ------- | -------- | -------- |
@@ -17,8 +21,6 @@ PhyloProfile v2.0 also shows a dramatic improvement in input loading time.
 | 5000 x 5000 | v1.20 | 766 mb | 12.6 million | 5:09 (*) |
 | 5000 x 5000 | v2.0 | 766 mb | 12.6 million | 0:55 (*) |
 | 10.000 x 10.000 | v2.0 | 3.0 gb | 50.4 million | 4:21 (*) |
-
-*(\*) including the automatic prediction of reference species*
 
 ### Benchmark on real dataset
 
