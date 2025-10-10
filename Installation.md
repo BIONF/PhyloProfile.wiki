@@ -4,6 +4,7 @@ Table of Contents
    * [Install using BiocManager](#install-using-biocmanager)
    * [Install using devtools](#install-using-devtools)
    * [Install within a conda environment](#install-within-a-conda-environment)
+   * [Install from source](#install-from-source)
    * [Start PhyloProfile GUI tool](#start-phyloprofile-gui-tool)
    * [Run PhyloProfile Docker image](#run-phyloprofile-docker-image)
    * [Troubleshooting](#troubleshooting)
@@ -101,6 +102,16 @@ conda install bioconductor-phyloprofile
 ```
 
 This installation step can take a while regardless of the method used, as all necessary dependencies will be downloaded and installed automatically. *(Note: Depending on your system this sometimes fails, please check the console log for error messages concerning the dependency installation)*
+
+# Install from source
+
+If none of the above methods work for you, the last option to install PhyloProfile is to download the source code and install it from source:
+
+```
+install.packages(/path/to/downloaded/PhyloProfile/, repos = NULL, type="source")
+``` 
+
+However, when using this method, you will need to install all dependencies manually.
 
 # Start PhyloProfile GUI tool
 ```r
