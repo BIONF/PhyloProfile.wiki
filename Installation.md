@@ -2,6 +2,7 @@ Table of Contents
 =================
    * [Install R](#install-r)
    * [Install using BiocManager](#install-using-biocmanager)
+   * [Install using remotes](#install-using-remotes)
    * [Install using devtools](#install-using-devtools)
    * [Install within a conda environment](#install-within-a-conda-environment)
    * [Install from source](#install-from-source)
@@ -41,8 +42,21 @@ BiocManager::install(version='devel')
 BiocManager::install("PhyloProfile")
 ```
 
-# Install using devtools
+# Install using remotes
 To install the dev version from [github](https://github.com/BIONF/PhyloProfile):
+
+```r
+if (!requireNamespace("remotes"))
+    install.packages("remotes", repos = "http://cran.us.r-project.org")
+
+remotes::install_github(
+    "bionf/PhyloProfile",
+    INSTALL_opts = c('--no-lock')
+)
+```
+
+# Install using devtools
+Another option beside *remotes* is using *devtools* to install the dev version from [github](https://github.com/BIONF/PhyloProfile):
 
 ```r
 if (!requireNamespace("devtools"))
