@@ -298,7 +298,7 @@ ncbi7029
 
 where the first line is the reference species.
 
-_**NOTE**: if an ordered taxon list is given, the option for selecting reference taxon and changing the working taxonomy rank will be disabled._
+_**NOTE**: if an ordered taxon list is given, the option for selecting reference taxon and changing the working taxonomy rank will be disabled. Only taxa that are present in the list will be considered._
 
 ## Gene categories
 
