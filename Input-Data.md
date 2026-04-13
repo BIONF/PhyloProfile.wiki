@@ -61,6 +61,8 @@ where
 - *orthoID* is ID of ortholog
 - *var1* and *var2* are values for additional layers of information (required*)
 
+_**NOTE:** the prefix `ncbi` in the NCBI taxonomy ID is obligatory!!!_
+
 For example: [inst/extdata/test.main.fasta](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/extdata/test.main.fasta)
 ```
 >DIM1|ncbi83332|P9WH07|0.996778465|0.811763277
@@ -95,6 +97,8 @@ The long format is a tab delimited file containing **up to** 5 columns:
 4. var1 (optional)
 5. var2 (optional)
 ```
+
+_**NOTE:** the prefix `ncbi` in the NCBI taxonomy ID is obligatory!!!_
 
 Example: [inst/extdata/test.main.long](https://raw.githubusercontent.com/BIONF/PhyloProfile/master/inst/extdata/test.main.long)
 ```
@@ -425,7 +429,7 @@ If your input taxa are not in the taxonomy file `taxonNamesFull.txt`, PhyloProfi
 ncbiID	fullName	rank	parentID
 999999901	abcdef	species	3702
 ```
-where, `999999901` is taxon ID defined by you (be make sure that *999999901* not exist in NCBI taxonomy database), `abcdef` is taxon name, `species` is rank of this taxon, `3702` is the already known ID of the next higher rank.
+where, `999999901` is taxon ID defined by you (be make sure that *999999901* not exist in NCBI taxonomy database; and it must not be 999999001, 999999002, 999999003, 999999004 and 999999005 - **these IDs are already been used by PhyloProfile**), `abcdef` is taxon name, `species` is rank of this taxon, `3702` is the already known ID of the next higher rank.
 
 # Examples
 Please take a look at the example files at `inst/extdata/test.main.fasta`, `inst/extdata/test.main.wide`, `inst/extdata/test.main.long` or `inst/extdata/test.main.xml` to see small examples for correctly formatted orthology data. In the folder `inst/extdata/domainFiles` and `inst/extdata/fastaFiles` you can find examples for the additional ortholog annotations with domains and sequence files in FASTA format.
