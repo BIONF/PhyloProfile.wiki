@@ -54,6 +54,16 @@ Please read [our instruction for installing and running](https://github.com/BION
 
 # Problems with dependencies
 
+**QUICK SOLUTION FOR CONDA USERS:**
+- If you create a new conda env for PhyloProfile, use this command:
+```
+mamba create -n phyloprofile r-base pkg-config gsl lxml
+```
+- Otherwise, install these 3 packages using `mamba install`:
+```
+mamba install pkg-config gsl lxml
+```
+
 ## Rcpp
 
 **Rcpp cannot be loaded**, **Symbol not found: _EXTPTR_PTR** *(Mostly related to Rcpp 1.0.5)*
