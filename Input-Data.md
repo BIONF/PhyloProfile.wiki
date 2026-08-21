@@ -22,6 +22,7 @@
       * [List of sorted taxa](#list-of-sorted-taxa)
       * [Gene categories](#gene-categories)
       * [Gene names](#gene-names)
+      * [Gene order](#gene-order)
    * [Use with config file](#use-with-config-file)
    * [How PhyloProfile retrieves taxonomy information](#how-phyloprofile-retrieves-taxonomy-information)
       * [Input taxa can be found in NCBI taxonomy database](#input-taxa-can-be-found-in-ncbi-taxonomy-database)
@@ -332,6 +333,23 @@ OG_1018	Gene E
 ```
 
 **NOTE**: Duplicate or empty gene names are not allowed. If some genes don't have names, you can exclude them from the mapping file. Any genes without a name will be displayed by their IDs. Genes whose IDs cannot be found in the main phylogenetic profile input will be ignored.
+
+## Gene order
+
+There are several ways to order genes in PhyloProfile: by profile similarity, alphabetically, according to a user-defined order, or not at all. When no specific ordering is selected, genes are displayed in the same order as they appear in the input file.
+
+<img width="449" height="94" alt="image" src="https://github.com/user-attachments/assets/479e3811-0707-4968-8984-8915b9527951" />
+
+To use a custom order, create a text file containing the gene IDs in the desired order and upload it to PhyloProfile. For example:
+
+```
+OG_1010
+OG_1002
+OG_1003
+OG_1001
+OG_1006
+...
+```
 
 # Use with config file
 
