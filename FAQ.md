@@ -15,6 +15,9 @@ Table of Contents
       * [curl](#curl)
    * [PhyloProfile cannot be opened](#phyloprofile-cannot-be-opened)
    * [Issues with parsing new taxa](#issues-with-parsing-new-taxa)
+      * [Adding new taxa](#adding-new-taxa)
+      * [Error when parsing taxa from the newTaxa.txt file](#Error-when-parsing-taxa-from-the-newTaxa.txt-file)
+      * [Other issues](#other-issues)
    * [Issues with input files](#issues-with-input-files)
       * [Rows have unequal length](#rows-have-unequal-length)
       * [Error while parsing an <em>orthoXML</em> input file](#error-while-parsing-an-orthoxml-input-file)
@@ -170,6 +173,8 @@ Restart your R session, this problem should be solved!
 
 
 # Issues with parsing new taxa
+
+## Adding new taxa
 *PhyloProfile* is provided with a set of pre-identified taxa (based on the Quest for Ortholog data set). The taxonomy information in *PhyloProfile* is stored in different files within the `PhyloProfile/PhyloProfile/data` folder (to check where *PhyloProfile* package is installed, im R Terminal type `find.package("PhyloProfile")`). Two most important files are the `preProcessedTaxonomy.txt` and `taxonomyMatrix.txt`. The `preProcessedTaxonomy.txt` file stored a pre-processing NCBI taxonomy database. While the `taxonomyMatrix.txt` file is used for sorting the input taxa in the profile plot.
 
 If your phylogenetic profiles contains taxa that are not part of that set, the new taxa will need to be parsed. Normally, if the new taxa can be found in the `preProcessedTaxonomy.txt`, you can easily parse the taxonomy info for those taxa by clicking on **Parse taxnomoy info** button in the Shiny App of *PhyloProfile*. In case your pre-processing NCBI taxonomy database is out-of-date and some of the new taxa are not in that old database, you will see the **Add taxonomy info** button instead. You have to either manually add those taxa using the **Add taxonomy info** button, or update the `preProcessedTaxonomy.txt` file by using this [script](https://gist.github.com/trvinh/2817efaee93e7920b3a0a54ddb0e92e7)
@@ -182,7 +187,31 @@ After update the local NCBI taxonomy database and restart *PhyloProfile*, you co
 Rscript manualTaxParser.R unknowTaxa.txt
 ```
 
-If all of the solutions above not work, please drop us a message with your input phylogenetic profile file.
+## Error when parsing taxa from the newTaxa.txt file
+
+If you encounter the following error immediately after clicking the **Get taxonomy info** button:
+
+```
+Listening on http://127.0.0.1:7707/
+Warning: Error in while: argument is of length zero
+  134: getTaxonomyInfo
+  133: getIDsRank
+  129: <reactive:invalidID> 
+...
+```
+
+the most likely cause is that one or more taxon IDs listed in your `newTaxa.txt` file are missing from PhyloProfile's taxonomy database.
+
+To resolve this issue, you can either: 
+- update the taxonomy database of PhyloProfile using [the script](https://gist.github.com/trvinh/e0821c889d5ea24f77838857fb64bffd) above, or 
+- check for the existing of those IDs in the `preProcessedTaxonomy.txt` file and manually resolve them
+
+## Other issues
+
+Most taxonomy-related issues can be resolved by updating the taxonomy database and resetting the taxonomy files. You can find the relevant options under menu **Functions -> NCBI taxonomy data**. 
+
+If none of the solutions above resolves the issue, please contact us and include your input phylogenetic profile file so that we can investigate further.
+
 
 # Issues with input files
 
